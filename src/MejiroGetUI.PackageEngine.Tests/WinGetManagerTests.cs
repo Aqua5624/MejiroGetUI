@@ -37,6 +37,13 @@ public sealed class WinGetManagerTests : IDisposable
     {
         Directory.CreateDirectory(_testRoot);
         CoreData.TEST_DataDirectoryOverride = Path.Combine(_testRoot, "Data");
+        // Tests in this process share the native WinGet statics: once any test
+        // activates the real WinGet COM factory it stays in ExternalFactory, and
+        // NativePackageHandler would then answer from the machine's real catalog
+        // (e.g. Spotify's elevation-prohibited installer metadata), which makes
+        // parameter-generation tests depend on the host machine and account.
+        NativeWinGetHelper.ExternalFactory = null;
+        NativeWinGetHelper.ExternalWinGetManager = null;
         SetNoPackagesHaveBeenLoaded(false);
         Settings.Set(Settings.K.EnableProxy, false);
         Settings.Set(Settings.K.EnableProxyAuth, false);
@@ -50,6 +57,8 @@ public sealed class WinGetManagerTests : IDisposable
     {
         SetNoPackagesHaveBeenLoaded(false);
         NativePackageHandler.Clear();
+        NativeWinGetHelper.ExternalFactory = null;
+        NativeWinGetHelper.ExternalWinGetManager = null;
         WinGetHelper.Instance = null!;
         CoreData.TEST_DataDirectoryOverride = null;
         if (Directory.Exists(_testRoot))
