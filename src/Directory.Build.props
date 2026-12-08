@@ -5,8 +5,8 @@
             TOGGLE THE LAST NUMBER OF THE LINE BELOW 1 UNIT UP OR DOWN, AND REBUILD-->
 
         <SdkVersion>10.0.403</SdkVersion>
-        <Authors>Devolutions Inc. and the contributors</Authors>
-        <PublisherName>Devolutions Inc.</PublisherName>
+        <Authors>Aqua5624 and the contributors</Authors>
+        <PublisherName>Aqua5624</PublisherName>
         <Nullable>enable</Nullable>
     </PropertyGroup>
 

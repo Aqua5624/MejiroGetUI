@@ -95,13 +95,13 @@ public class TuiAppHostTests
         try
         {
             var (code, output, error) = await RunHost(
-                "--fake-data-dir", sandbox, "--disable-setting", "DisableTelemetry",
-                "--enable-setting", "DisableTelemetry");
+                "--fake-data-dir", sandbox, "--disable-setting", "DisableAutoCheckforUpdates",
+                "--enable-setting", "DisableAutoCheckforUpdates");
             Assert.Equal(0, code);
             Assert.Contains("Done.", output);
             Assert.Equal("", error);
             Assert.True(File.Exists(
-                Path.Join(sandbox, "MejiroGetUIData", "Configuration", "DisableTelemetry")));
+                Path.Join(sandbox, "MejiroGetUIData", "Configuration", "DisableAutoCheckforUpdates")));
         }
         finally
         {

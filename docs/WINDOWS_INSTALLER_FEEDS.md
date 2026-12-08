@@ -34,7 +34,7 @@ are offered for it.
 A feed is a folder, a share or a web folder holding `.exe` and `.msi` files. In the Catalog Editor,
 select a catalog and choose **Package feed**: enter the folder or web address, then **Check feed**
 lists every package it publishes and every file it skips, with the reason. Or declare it as the
-`pkgFeed` of a catalog in the machine-wide catalog file, `%ProgramData%\Devolutions\MejiroGetUI\SoftwareCatalog.json`:
+`pkgFeed` of a catalog in the machine-wide catalog file, `%ProgramData%\Aqua5624\MejiroGetUI\SoftwareCatalog.json`:
 
 ```json
 {

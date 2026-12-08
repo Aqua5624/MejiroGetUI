@@ -84,7 +84,7 @@ param(
     [string] $PackageName   = 'mejirogetui',
     [string] $InstallPrefix = '/opt/mejirogetui',
     [string] $Description   = 'MejiroGetUI - GUI for package managers',
-    [string] $Maintainer    = 'Devolutions Inc. <support@devolutions.net>',
+    [string] $Maintainer    = 'Aqua5624',
     [string] $Url           = 'https://github.com/Aqua5624/MejiroGetUI',
     [string] $AppExecutableName = 'MejiroGetUI',
     [string] $LauncherName      = 'mejirogetui',

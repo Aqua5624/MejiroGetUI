@@ -26,9 +26,9 @@ namespace MejiroGetUI.Core.Data.Tests
         public void GlobalDirectoryResolvesToTheMachineWidePlatformPath()
         {
             string expected = OperatingSystem.IsWindows()
-                ? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), "Devolutions", "MejiroGetUI")
+                ? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), "Aqua5624", "MejiroGetUI")
                 : OperatingSystem.IsLinux() ? "/etc/MejiroGetUI"
-                : "/Library/Application Support/Devolutions/MejiroGetUI";
+                : "/Library/Application Support/Aqua5624/MejiroGetUI";
             Assert.Equal(expected, CoreData.MejiroGetUIGlobalDirectory);
             Assert.True(Path.IsPathFullyQualified(CoreData.MejiroGetUIGlobalDirectory));
         }
@@ -79,7 +79,7 @@ namespace MejiroGetUI.Core.Data.Tests
                 "https://api.github.com/repos/Aqua5624/MejiroGetUI/releases/tags/3.3.7-beta1",
                 CoreData.GetGitHubReleaseApiUrlFromTag("3.3.7-beta1")
             );
-            Assert.Equal("https://devolutions.net/data/UniGetUIChangeHistoryUpdate.htm", CoreData.ReleaseNotesUrl);
+            Assert.Equal("https://github.com/Aqua5624/MejiroGetUI/releases", CoreData.ReleaseNotesUrl);
             Assert.Equal(CoreData.ReleaseNotesUrl, CoreData.GetGitHubReleasePageUrl());
         }
     }

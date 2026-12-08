@@ -8,7 +8,7 @@ namespace MejiroGetUI.Core.Data
     {
         private const string GitHubReleasePageBaseUrl = "https://github.com/Aqua5624/MejiroGetUI/releases/tag/";
         private const string GitHubReleaseApiBaseUrl = "https://api.github.com/repos/Aqua5624/MejiroGetUI/releases/tags/";
-        public const string ReleaseNotesUrl = "https://devolutions.net/data/UniGetUIChangeHistoryUpdate.htm";
+        public const string ReleaseNotesUrl = "https://github.com/Aqua5624/MejiroGetUI/releases";
 
         private static int? __code_page;
         public static int CODE_PAGE
@@ -44,8 +44,8 @@ namespace MejiroGetUI.Core.Data
         public const string UserAgentString =
             $"MejiroGetUI/{VersionName} (https://devolutions.net/unigetui; unigetui@devolutions.net)";
 
-        public const string AppIdentifier = "MartiCliment.MejiroGetUI";
-        public const string MainWindowIdentifier = "MartiCliment.MejiroGetUI.MainInterface";
+        public const string AppIdentifier = "Aqua5624.MejiroGetUI";
+        public const string MainWindowIdentifier = "Aqua5624.MejiroGetUI.MainInterface";
 
         public static string GetGitHubReleaseTag()
         {
@@ -114,11 +114,11 @@ namespace MejiroGetUI.Core.Data
         /// </summary>
         public static string MejiroGetUIGlobalDirectory =>
             OperatingSystem.IsWindows()
-                ? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), "Devolutions", "MejiroGetUI")
+                ? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), "Aqua5624", "MejiroGetUI")
                 : OperatingSystem.IsLinux()
                     ? "/etc/MejiroGetUI"
                     : OperatingSystem.IsMacOS()
-                        ? "/Library/Application Support/Devolutions/MejiroGetUI"
+                        ? "/Library/Application Support/Aqua5624/MejiroGetUI"
                         : throw new PlatformNotSupportedException("No global MejiroGetUI directory is defined for this platform.");
 
         /// <summary>

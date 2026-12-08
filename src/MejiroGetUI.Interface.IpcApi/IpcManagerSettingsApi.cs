@@ -162,7 +162,6 @@ public static class IpcManagerSettingsApi
     private static readonly HashSet<Settings.K> HiddenSettings =
     [
         Settings.K.CurrentSessionToken,
-        Settings.K.TelemetryClientToken,
     ];
 
     public static IReadOnlyList<IpcManagerInfo> ListManagers()

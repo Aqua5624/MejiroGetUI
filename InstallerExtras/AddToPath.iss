@@ -6,7 +6,7 @@ const
   PathKeyRead = $20019;
   PathKeyWrite = $20006;
   PathKey64 = $100;
-  PathOwnerKey = 'Software\Devolutions\MejiroGetUI\InstallerPath';
+  PathOwnerKey = 'Software\Aqua5624\MejiroGetUI\InstallerPath';
 
 var
   UnigetPathUpdateFailed, UnigetPathChanged: Boolean;

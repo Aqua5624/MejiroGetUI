@@ -159,8 +159,6 @@ jobs:
     env:
       MEJIROGETUI_GITHUB_CLIENT_ID: ${{ secrets.MEJIROGETUI_GITHUB_CLIENT_ID }}
       MEJIROGETUI_GITHUB_CLIENT_SECRET: ${{ secrets.MEJIROGETUI_GITHUB_CLIENT_SECRET }}
-      MEJIROGETUI_OPENSEARCH_USERNAME: ${{ secrets.MEJIROGETUI_OPENSEARCH_USERNAME }}
-      MEJIROGETUI_OPENSEARCH_PASSWORD: ${{ secrets.MEJIROGETUI_OPENSEARCH_PASSWORD }}
     strategy:
       fail-fast: false
       matrix:
@@ -504,8 +502,6 @@ jobs:
     env:
       MEJIROGETUI_GITHUB_CLIENT_ID: ${{ secrets.MEJIROGETUI_GITHUB_CLIENT_ID }}
       MEJIROGETUI_GITHUB_CLIENT_SECRET: ${{ secrets.MEJIROGETUI_GITHUB_CLIENT_SECRET }}
-      MEJIROGETUI_OPENSEARCH_USERNAME: ${{ secrets.MEJIROGETUI_OPENSEARCH_USERNAME }}
-      MEJIROGETUI_OPENSEARCH_PASSWORD: ${{ secrets.MEJIROGETUI_OPENSEARCH_PASSWORD }}
       SIGNING_IDENTITY: 'Developer ID Application: Devolutions inc.'
     strategy:
       fail-fast: false
@@ -621,8 +617,6 @@ jobs:
             --env NUGET_PACKAGES=/source/.nuget/packages
             --env MEJIROGETUI_GITHUB_CLIENT_ID
             --env MEJIROGETUI_GITHUB_CLIENT_SECRET
-            --env MEJIROGETUI_OPENSEARCH_USERNAME
-            --env MEJIROGETUI_OPENSEARCH_PASSWORD
           )
 
           PUBLISH_ARGS=(
@@ -1025,20 +1019,20 @@ jobs:
           $OneDriveVersion = '${{ needs.preflight.outputs.onedrive-version }}'
 
           $Mappings = @{
-            "output/MejiroGetUI-release-x64/MejiroGetUI.Installer.x64.exe" = "Devolutions.MejiroGetUI.win-x64.$OneDriveVersion.exe"
-            "output/MejiroGetUI-release-arm64/MejiroGetUI.Installer.arm64.exe" = "Devolutions.MejiroGetUI.win-arm64.$OneDriveVersion.exe"
-            "output/MejiroGetUI-release-x64/MejiroGetUI.x64.zip" = "Devolutions.MejiroGetUI.win-x64.$OneDriveVersion.zip"
-            "output/MejiroGetUI-release-arm64/MejiroGetUI.arm64.zip" = "Devolutions.MejiroGetUI.win-arm64.$OneDriveVersion.zip"
-            "output/MejiroGetUI-macos-x64/MejiroGetUI.macos-x64.dmg" = "Devolutions.MejiroGetUI.macos-x64.$OneDriveVersion.dmg"
-            "output/MejiroGetUI-macos-arm64/MejiroGetUI.macos-arm64.dmg" = "Devolutions.MejiroGetUI.macos-arm64.$OneDriveVersion.dmg"
-            "output/MejiroGetUI-macos-x64/MejiroGetUI.macos-x64.tar.gz" = "Devolutions.MejiroGetUI.macos-x64.$OneDriveVersion.tar.gz"
-            "output/MejiroGetUI-macos-arm64/MejiroGetUI.macos-arm64.tar.gz" = "Devolutions.MejiroGetUI.macos-arm64.$OneDriveVersion.tar.gz"
-            "output/MejiroGetUI-linux-x64/MejiroGetUI.linux-x64.deb" = "Devolutions.MejiroGetUI.linux-x64.$OneDriveVersion.deb"
-            "output/MejiroGetUI-linux-arm64/MejiroGetUI.linux-arm64.deb" = "Devolutions.MejiroGetUI.linux-arm64.$OneDriveVersion.deb"
-            "output/MejiroGetUI-linux-x64/MejiroGetUI.linux-x64.rpm" = "Devolutions.MejiroGetUI.linux-x64.$OneDriveVersion.rpm"
-            "output/MejiroGetUI-linux-arm64/MejiroGetUI.linux-arm64.rpm" = "Devolutions.MejiroGetUI.linux-arm64.$OneDriveVersion.rpm"
-            "output/MejiroGetUI-linux-x64/MejiroGetUI.linux-x64.tar.gz" = "Devolutions.MejiroGetUI.linux-x64.$OneDriveVersion.tar.gz"
-            "output/MejiroGetUI-linux-arm64/MejiroGetUI.linux-arm64.tar.gz" = "Devolutions.MejiroGetUI.linux-arm64.$OneDriveVersion.tar.gz"
+            "output/MejiroGetUI-release-x64/MejiroGetUI.Installer.x64.exe" = "MejiroGetUI.win-x64.$OneDriveVersion.exe"
+            "output/MejiroGetUI-release-arm64/MejiroGetUI.Installer.arm64.exe" = "MejiroGetUI.win-arm64.$OneDriveVersion.exe"
+            "output/MejiroGetUI-release-x64/MejiroGetUI.x64.zip" = "MejiroGetUI.win-x64.$OneDriveVersion.zip"
+            "output/MejiroGetUI-release-arm64/MejiroGetUI.arm64.zip" = "MejiroGetUI.win-arm64.$OneDriveVersion.zip"
+            "output/MejiroGetUI-macos-x64/MejiroGetUI.macos-x64.dmg" = "MejiroGetUI.macos-x64.$OneDriveVersion.dmg"
+            "output/MejiroGetUI-macos-arm64/MejiroGetUI.macos-arm64.dmg" = "MejiroGetUI.macos-arm64.$OneDriveVersion.dmg"
+            "output/MejiroGetUI-macos-x64/MejiroGetUI.macos-x64.tar.gz" = "MejiroGetUI.macos-x64.$OneDriveVersion.tar.gz"
+            "output/MejiroGetUI-macos-arm64/MejiroGetUI.macos-arm64.tar.gz" = "MejiroGetUI.macos-arm64.$OneDriveVersion.tar.gz"
+            "output/MejiroGetUI-linux-x64/MejiroGetUI.linux-x64.deb" = "MejiroGetUI.linux-x64.$OneDriveVersion.deb"
+            "output/MejiroGetUI-linux-arm64/MejiroGetUI.linux-arm64.deb" = "MejiroGetUI.linux-arm64.$OneDriveVersion.deb"
+            "output/MejiroGetUI-linux-x64/MejiroGetUI.linux-x64.rpm" = "MejiroGetUI.linux-x64.$OneDriveVersion.rpm"
+            "output/MejiroGetUI-linux-arm64/MejiroGetUI.linux-arm64.rpm" = "MejiroGetUI.linux-arm64.$OneDriveVersion.rpm"
+            "output/MejiroGetUI-linux-x64/MejiroGetUI.linux-x64.tar.gz" = "MejiroGetUI.linux-x64.$OneDriveVersion.tar.gz"
+            "output/MejiroGetUI-linux-arm64/MejiroGetUI.linux-arm64.tar.gz" = "MejiroGetUI.linux-arm64.$OneDriveVersion.tar.gz"
           }
 
           foreach ($entry in $Mappings.GetEnumerator()) {
@@ -1058,7 +1052,7 @@ jobs:
           conflict_behavior: replace
           destination_path: /MejiroGetUI/${{ needs.preflight.outputs.onedrive-version }}
           remote: releases
-          source_path: Devolutions.MejiroGetUI.*
+          source_path: MejiroGetUI.*
           working_directory: onedrive-staging
 
   size-report:

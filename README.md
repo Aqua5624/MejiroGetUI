@@ -88,12 +88,6 @@ scoop bucket add extras
 scoop install extras/mejirogetui
 ```
 
-#### Install via Chocolatey:
-![Chocolatey Version](https://img.shields.io/chocolatey/v/unigetui?style=for-the-badge)
-```cmd
-choco install mejirogetui
-```
-
 ### NativeAOT builds
 
 Release packages are compiled with NativeAOT on all supported platforms (Windows, macOS, and Linux) for improved startup performance and a reduced attack surface. If you want to build the same configuration locally, the repository includes helper publish profiles and a script:
@@ -148,7 +142,7 @@ The `.zip` and `.tar.gz` downloads are portable in the sense that they need no i
 
 ## Update MejiroGetUI
 
-MejiroGetUI has a built-in autoupdater. On Windows, it can also be updated like any other package within MejiroGetUI when installed through WinGet, Scoop, or Chocolatey.
+MejiroGetUI has a built-in autoupdater. On Windows, it can also be updated like any other package within MejiroGetUI when installed through WinGet or Scoop.
 
 
 ## Features

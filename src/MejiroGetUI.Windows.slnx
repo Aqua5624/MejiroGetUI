@@ -141,10 +141,6 @@
       <Platform Solution="*|arm64" Project="arm64" />
       <Platform Solution="*|x64" Project="x64" />
     </Project>
-    <Project Path="MejiroGetUI.Interface.Telemetry/MejiroGetUI.Interface.Telemetry.csproj">
-      <Platform Solution="*|arm64" Project="arm64" />
-      <Platform Solution="*|x64" Project="x64" />
-    </Project>
   </Folder>
   <Folder Name="/MejiroGetUI.PackageEngine.PackageEngine/" />
   <Folder Name="/MejiroGetUI.PackageEngine/">
@@ -283,10 +279,6 @@
       <Platform Solution="*|x64" Project="x64" />
     </Project>
   </Folder>
-  <Project Path="MejiroGetUI.Interface.Telemetry.Tests/MejiroGetUI.Interface.Telemetry.Tests.csproj">
-    <Platform Solution="*|arm64" Project="arm64" />
-    <Platform Solution="*|x64" Project="x64" />
-  </Project>
   <Folder Name="/MejiroGetUI.Tui/">
     <Project Path="MejiroGetUI.Tui/MejiroGetUI.Tui.csproj">
       <Platform Solution="*|arm64" Project="arm64" />

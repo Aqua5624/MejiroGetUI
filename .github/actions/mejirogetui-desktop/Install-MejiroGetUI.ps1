@@ -28,7 +28,7 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
 # Must match AppId in MejiroGetUI.iss; Inno Setup appends "_is1" to the uninstall key.
-$uninstallKeyName = '{889610CC-4337-4BDB-AC3B-4F21806C0BDE}_is1'
+$uninstallKeyName = '{5BBBD3B6-FC55-4DF9-BE6F-86B5A51F60A5}_is1'
 
 function Invoke-Gh {
     param(

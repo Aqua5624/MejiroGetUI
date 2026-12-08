@@ -3,13 +3,13 @@
 
 #define MyAppVersion "3.3.7"
 #define MyAppName "MejiroGetUI"
-#define MyAppPublisher "Devolutions Inc."
+#define MyAppPublisher "Aqua5624"
 #define MyAppURL "https://github.com/Aqua5624/MejiroGetUI"
 #define MyAppExeName "MejiroGetUI.exe"
-#define MyAppPublisherURL "https://devolutions.net/unigetui/"
+#define MyAppPublisherURL "https://github.com/Aqua5624/MejiroGetUI"
 #define MyAppCopyright "Copyright 2021-2026 " + MyAppPublisher
-#define AutostartComponentKey "Software\Microsoft\Active Setup\Installed Components\Devolutions.MejiroGetUI.Autostart"
-#define AutostartRemovalKey "Software\Microsoft\Active Setup\Installed Components\Devolutions.MejiroGetUI.Autostart.Removal"
+#define AutostartComponentKey "Software\Microsoft\Active Setup\Installed Components\MejiroGetUI.Autostart"
+#define AutostartRemovalKey "Software\Microsoft\Active Setup\Installed Components\MejiroGetUI.Autostart.Removal"
 #define UserRunKey "Software\Microsoft\Windows\CurrentVersion\Run"
 #ifndef InstallerCompression
 #define InstallerCompression "lzma"
@@ -23,7 +23,7 @@
 ; NOTE: The value of AppId uniquely identifies this application. Do not use the same AppId value in installers for other applications.
 ; (To generate a new GUID, click Tools | Generate GUID inside the IDE.)
 UninstallDisplayName={#MyAppName}
-AppId={{889610CC-4337-4BDB-AC3B-4F21806C0BDE}
+AppId={{5BBBD3B6-FC55-4DF9-BE6F-86B5A51F60A5}
 AppName={#MyAppName}
 AppVersion={#MyAppVersion}
 AppVerName={#MyAppName} {#MyAppVersion}
@@ -511,7 +511,7 @@ Source: "InstallerExtras\ForceMejiroGetUIPortable"; DestDir: "{app}"; Tasks: por
 
 
 [Icons]
-Name: "{autoprograms}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; AppUserModelID: "Devolutions.MejiroGetUI"; Tasks: regularinstall\startmenuicon
+Name: "{autoprograms}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; AppUserModelID: "Aqua5624.MejiroGetUI"; Tasks: regularinstall\startmenuicon
 Name: "{autodesktop}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; Tasks: regularinstall\desktopicon; Check: not CmdLineParamExists('/NoDesktopShortcut')
 
 [Run]

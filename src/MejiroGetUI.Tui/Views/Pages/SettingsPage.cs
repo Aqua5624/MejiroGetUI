@@ -241,8 +241,6 @@ internal sealed class SettingsPage : UserControl, ITuiPage
             Check("Install MejiroGetUI updates automatically while it is idle in the background" + _desktopOnly, Settings.K.InstallMejiroGetUIUpdatesWhenIdle);
         Check("Install prerelease versions of MejiroGetUI" + _desktopOnly, Settings.K.EnableMejiroGetUIBeta);
         Check("Show the release notes after MejiroGetUI is updated" + _desktopOnly, Settings.K.DisableReleaseNotesOnUpdate, inverted: true);
-        Check("Share anonymous usage data" + _desktopOnly, Settings.K.DisableTelemetry, inverted: true);
-        _form.AddNote(CoreTools.Translate("The terminal UI never sends telemetry."));
         _form.AddCheck(CoreTools.Translate("Hide my username from the logs"), () => Settings.Get(Settings.K.RedactUsernameInLog), v =>
         {
             Settings.Set(Settings.K.RedactUsernameInLog, v);

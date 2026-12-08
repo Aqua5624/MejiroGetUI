@@ -24,7 +24,7 @@ identifier, version and app from the file itself, then checks the Mac:
 A feed is a location holding `.pkg`, `.dmg` and `.zip` files. In the Catalog Editor, select a
 catalog and choose **Package feed**: enter the folder or web address, then **Check feed** lists
 every package it publishes and every file it skips, with the reason. Or declare it as the
-`pkgFeed` of a catalog in the machine-wide catalog file, `/Library/Application Support/Devolutions/MejiroGetUI/SoftwareCatalog.json`:
+`pkgFeed` of a catalog in the machine-wide catalog file, `/Library/Application Support/Aqua5624/MejiroGetUI/SoftwareCatalog.json`:
 
 ```json
 {
