@@ -49,6 +49,7 @@ jobs:
     outputs:
       package-env: ${{ steps.info.outputs.package-env }}
       package-version: ${{ steps.info.outputs.package-version }}
+      stamp-version: ${{ steps.info.outputs.stamp-version }}
       release-version: ${{ steps.info.outputs.release-version }}
       onedrive-version: ${{ steps.info.outputs.onedrive-version }}
       release-channel: ${{ steps.info.outputs.release-channel }}
@@ -65,7 +66,7 @@ jobs:
         id: info
         shell: pwsh
         run: |
-          $IsProductionBranch = @('main', 'master') -contains '${{ github.ref_name }}'
+          $IsProductionBranch = @('main', 'master', 'winui-classic') -contains '${{ github.ref_name }}'
 
           try { $DraftRelease = [System.Boolean]::Parse('${{ inputs.draft-release }}') } catch { $DraftRelease = $false }
           try { $SkipPublish = [System.Boolean]::Parse('${{ inputs.skip-publish }}') } catch { $SkipPublish = $false }
@@ -116,7 +117,8 @@ jobs:
               $ReleaseChannel = "Beta"
             }
             'stable' {
-              $PrereleaseSuffix = ""
+              # MejiroGetUI fork convention: same numbers as upstream, with a -M suffix.
+              $PrereleaseSuffix = "-M"
               $IsPrerelease = $false
               $ReleaseChannel = "Current"
             }
@@ -127,10 +129,12 @@ jobs:
 
           $PackageVersion = $ThreePartBase
           $ReleaseVersion = "$ThreePartBase$PrereleaseSuffix"
+          $StampVersion = $ReleaseVersion
           $OneDriveVersion = $FourPartBase
 
           echo "package-env=$PackageEnv" >> $Env:GITHUB_OUTPUT
           echo "package-version=$PackageVersion" >> $Env:GITHUB_OUTPUT
+          echo "stamp-version=$StampVersion" >> $Env:GITHUB_OUTPUT
           echo "release-version=$ReleaseVersion" >> $Env:GITHUB_OUTPUT
           echo "onedrive-version=$OneDriveVersion" >> $Env:GITHUB_OUTPUT
           echo "release-channel=$ReleaseChannel" >> $Env:GITHUB_OUTPUT
@@ -149,7 +153,6 @@ jobs:
     name: Build & Sign (${{ matrix.platform }})
     runs-on: windows-latest
     needs: [preflight]
-    environment: ${{ needs.preflight.outputs.package-env }}
     permissions:
       contents: read
     env:
@@ -201,22 +204,10 @@ jobs:
           choco install innosetup -y --no-progress
           echo "C:\Program Files (x86)\Inno Setup 6" >> $Env:GITHUB_PATH
 
-      - name: Install code-signing tools
-        shell: pwsh
-        run: |
-          dotnet tool install --global AzureSignTool
-          Install-Module -Name Devolutions.Authenticode -Force
-
-          # Trust test code-signing CA
-          $TestCertsUrl = "https://raw.githubusercontent.com/Devolutions/devolutions-authenticode/master/data/certs"
-          Invoke-WebRequest -Uri "$TestCertsUrl/authenticode-test-ca.crt" -OutFile ".\authenticode-test-ca.crt"
-          Import-Certificate -FilePath ".\authenticode-test-ca.crt" -CertStoreLocation "cert:\LocalMachine\Root"
-          Remove-Item ".\authenticode-test-ca.crt" -ErrorAction SilentlyContinue | Out-Null
-
       - name: Set version
         shell: pwsh
         run: |
-          $PackageVersion = '${{ needs.preflight.outputs.package-version }}'
+          $PackageVersion = '${{ needs.preflight.outputs.stamp-version }}'
           .\scripts\set-version.ps1 -Version $PackageVersion
 
       - name: Restore dependencies
@@ -327,71 +318,6 @@ jobs:
             mejirogetui_bin/THIRD-PARTY-NOTICES.txt
             mejirogetui_bin/THIRD-PARTY-NOTICES.json
 
-      - name: Code-sign binaries
-        if: ${{ fromJSON(needs.preflight.outputs.dry-run) == false }}
-        shell: pwsh
-        run: |
-          $ListPath = Join-Path $PWD "signing-files.txt"
-          $files = Get-ChildItem "mejirogetui_bin" -Recurse -Include "*.exe", "*.dll" | Where-Object {
-            (Get-AuthenticodeSignature $_.FullName).Status -eq "NotSigned"
-          }
-          $files.FullName | Set-Content $ListPath
-          Write-Host "Signing list contains $($files.Count) files."
-
-          .\scripts\sign.ps1 `
-            -FileListPath $ListPath `
-            -AzureTenantId '${{ secrets.AZURE_TENANT_ID }}' `
-            -KeyVaultUrl '${{ secrets.CODE_SIGNING_KEYVAULT_URL }}' `
-            -ClientId '${{ secrets.CODE_SIGNING_CLIENT_ID }}' `
-            -ClientSecret '${{ secrets.CODE_SIGNING_CLIENT_SECRET }}' `
-            -CertificateName '${{ secrets.CODE_SIGNING_CERTIFICATE_NAME }}' `
-            -TimestampServer '${{ vars.CODE_SIGNING_TIMESTAMP_SERVER }}'
-
-          # The helper is the one binary whose signature is checked at runtime by the host before
-          # it is elevated, so an unsigned helper must fail the release rather than ship.
-          $HelperPath = Join-Path $PWD "mejirogetui_bin/Assets/Utilities/MejiroGetUI.PolicyElevator.exe"
-          $HelperSignature = Get-AuthenticodeSignature $HelperPath
-          if ($HelperSignature.Status -ne "Valid") {
-            throw "Elevated policy helper is not validly signed (status: $($HelperSignature.Status))."
-          }
-
-      - name: Validate staged policy signer binding (${{ matrix.platform }})
-        if: ${{ fromJSON(needs.preflight.outputs.dry-run) == false }}
-        shell: pwsh
-        run: |
-          $Platform = '${{ matrix.platform }}'
-          $HostPath = Join-Path $PWD "mejirogetui_bin/MejiroGetUI.exe"
-          $HelperPath = Join-Path $PWD "mejirogetui_bin/Assets/Utilities/MejiroGetUI.PolicyElevator.exe"
-          if (-not (Test-Path -LiteralPath $HostPath -PathType Leaf)) { throw "Windows app host was not staged at $HostPath" }
-          if (-not (Test-Path -LiteralPath $HelperPath -PathType Leaf)) { throw "Elevated policy helper was not staged at $HelperPath" }
-          # WinVerifyTrust validates PE files without executing them, so the x64 test host can inspect arm64.
-          $env:MEJIROGETUI_RELEASE_POLICY_ELEVATION_HOST_PATH = $HostPath
-          $env:MEJIROGETUI_RELEASE_POLICY_ELEVATION_HELPER_PATH = $HelperPath
-          Write-Host "Authenticode/SPKI binding validation for win-$Platform staged artifacts."
-          $ResultsDirectory = Join-Path $env:RUNNER_TEMP "policy-signer-binding-$Platform"
-          if (Test-Path -LiteralPath $ResultsDirectory) {
-            Remove-Item -LiteralPath $ResultsDirectory -Recurse -Force
-          }
-
-          dotnet test src/MejiroGetUI.PackageEngine.Tests/MejiroGetUI.PackageEngine.Tests.csproj `
-            --no-build --no-restore --verbosity q --nologo /p:Platform=x64 `
-            --framework net10.0-windows10.0.26100.0 `
-            --filter "FullyQualifiedName=MejiroGetUI.PackageEngine.Tests.PolicyWriteElevation.PolicyElevationTrustPolicyTests.ReleaseArtifacts_AreAuthenticodeBound_WhenProvidedByReleaseWorkflow" `
-            --results-directory $ResultsDirectory `
-            --logger "trx;LogFileName=policy-signer-binding.trx"
-          if ($LASTEXITCODE -ne 0) { throw "Staged policy elevation signer binding validation failed for win-$Platform." }
-
-          $TrxPath = Join-Path $ResultsDirectory "policy-signer-binding.trx"
-          if (-not (Test-Path -LiteralPath $TrxPath -PathType Leaf)) {
-            throw "Policy signer-binding test did not produce $TrxPath."
-          }
-
-          [xml]$Trx = Get-Content -LiteralPath $TrxPath -Raw
-          $ExecutedTests = @($Trx.SelectNodes("//*[local-name()='UnitTestResult']"))
-          if ($ExecutedTests.Count -ne 1 -or $ExecutedTests[0].outcome -ne "Passed") {
-            throw "Expected exactly one passing policy signer-binding test; observed $($ExecutedTests.Count)."
-          }
-
       - name: Build installer
         shell: pwsh
         run: |
@@ -461,20 +387,6 @@ jobs:
           Write-Host "Artifact sizes saved to $SizesFile"
           Get-Content $SizesFile
 
-      - name: Code-sign installer
-        if: ${{ fromJSON(needs.preflight.outputs.dry-run) == false }}
-        shell: pwsh
-        run: |
-          $Platform = '${{ matrix.platform }}'
-          .\scripts\sign.ps1 `
-            -InstallerPath "output/MejiroGetUI.Installer.$Platform.exe" `
-            -AzureTenantId '${{ secrets.AZURE_TENANT_ID }}' `
-            -KeyVaultUrl '${{ secrets.CODE_SIGNING_KEYVAULT_URL }}' `
-            -ClientId '${{ secrets.CODE_SIGNING_CLIENT_ID }}' `
-            -ClientSecret '${{ secrets.CODE_SIGNING_CLIENT_SECRET }}' `
-            -CertificateName '${{ secrets.CODE_SIGNING_CERTIFICATE_NAME }}' `
-            -TimestampServer '${{ vars.CODE_SIGNING_TIMESTAMP_SERVER }}'
-
       - name: Upload artifacts
         uses: actions/upload-artifact@v7
         with:
@@ -492,7 +404,6 @@ jobs:
     runs-on: ubuntu-latest
     needs: [preflight, build]
     if: ${{ fromJSON(needs.preflight.outputs.skip-publish) == false }}
-    environment: ${{ needs.preflight.outputs.package-env }}
     permissions:
       contents: write
 
@@ -605,57 +516,6 @@ jobs:
             & gh @ReleaseArgs
           }
 
-      - name: Check out Devolutions/actions
-        if: ${{ fromJSON(needs.preflight.outputs.dry-run) == false }}
-        uses: actions/checkout@v7
-        with:
-          repository: Devolutions/actions
-          ref: v1
-          token: ${{ secrets.DEVOLUTIONSBOT_TOKEN }}
-          path: ./.github/workflows
-
-      - name: Install Devolutions Toolbox
-        if: ${{ fromJSON(needs.preflight.outputs.dry-run) == false }}
-        uses: ./.github/workflows/toolbox-install
-        with:
-          github_token: ${{ secrets.DEVOLUTIONSBOT_TOKEN }}
-
-      - name: Stage files for OneDrive upload
-        if: ${{ fromJSON(needs.preflight.outputs.dry-run) == false }}
-        shell: pwsh
-        run: |
-          $PackageVersion = '${{ needs.preflight.outputs.package-version }}'
-          New-Item -Path "onedrive-staging" -ItemType Directory -Force | Out-Null
-
-          $OneDriveVersion = '${{ needs.preflight.outputs.onedrive-version }}'
-
-          $Mappings = @{
-            "output/MejiroGetUI-release-x64/MejiroGetUI.Installer.x64.exe" = "MejiroGetUI.win-x64.$OneDriveVersion.exe"
-            "output/MejiroGetUI-release-arm64/MejiroGetUI.Installer.arm64.exe" = "MejiroGetUI.win-arm64.$OneDriveVersion.exe"
-            "output/MejiroGetUI-release-x64/MejiroGetUI.x64.zip" = "MejiroGetUI.win-x64.$OneDriveVersion.zip"
-            "output/MejiroGetUI-release-arm64/MejiroGetUI.arm64.zip" = "MejiroGetUI.win-arm64.$OneDriveVersion.zip"
-          }
-
-          foreach ($entry in $Mappings.GetEnumerator()) {
-            if (-not (Test-Path $entry.Key)) {
-              throw "File not found: $($entry.Key)"
-            }
-            Copy-Item -Path $entry.Key -Destination "onedrive-staging/$($entry.Value)"
-            Write-Host "Staged: $($entry.Key) -> $($entry.Value)"
-          }
-
-      - name: Upload to OneDrive
-        if: ${{ fromJSON(needs.preflight.outputs.dry-run) == false }}
-        uses: ./.github/workflows/onedrive-upload
-        with:
-          azure_client_id: ${{ secrets.ONEDRIVE_AUTOMATION_CLIENT_ID }}
-          azure_client_secret: ${{ secrets.ONEDRIVE_AUTOMATION_CLIENT_SECRET }}
-          conflict_behavior: replace
-          destination_path: /MejiroGetUI/${{ needs.preflight.outputs.onedrive-version }}
-          remote: releases
-          source_path: MejiroGetUI.*
-          working_directory: onedrive-staging
-
   size-report:
     name: Consolidated Size Report
     runs-on: ubuntu-latest
@@ -707,73 +567,3 @@ jobs:
         with:
           name: MejiroGetUI-size-report
           path: output/sizes.md
-
-  commit-third-party-notices:
-    name: Commit third-party notices
-    runs-on: ubuntu-latest
-    needs: [preflight, publish]
-    if: ${{ fromJSON(needs.preflight.outputs.dry-run) == false && fromJSON(needs.preflight.outputs.is-prerelease) == false }}
-    environment: ${{ needs.preflight.outputs.package-env }}
-    permissions:
-      contents: read
-
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-        with:
-          token: ${{ secrets.DEVOLUTIONSBOT_TOKEN }}
-
-      - name: Download third-party notices
-        uses: actions/download-artifact@v8
-        with:
-          name: third-party-notices
-          path: notices
-
-      - name: Open a pull request when a component changed
-        shell: pwsh
-        env:
-          GH_TOKEN: ${{ secrets.DEVOLUTIONSBOT_TOKEN }}
-        run: |
-          if ([string]::IsNullOrWhiteSpace($env:GH_TOKEN)) {
-            throw 'DEVOLUTIONSBOT_TOKEN is not available to this job; pull requests opened with GITHUB_TOKEN would never run CI.'
-          }
-
-          $Target = 'src/MejiroGetUI/ThirdPartyNotices'
-          $ReleaseVersion = '${{ needs.preflight.outputs.release-version }}'
-
-          function Get-ComponentsKey([string] $Path) {
-            if (-not (Test-Path -LiteralPath $Path)) { return '' }
-            $Document = Get-Content -LiteralPath $Path -Raw | ConvertFrom-Json
-            $Document.PSObject.Properties.Remove('appVersion')
-            return $Document | ConvertTo-Json -Depth 10 -Compress
-          }
-
-          if ((Get-ComponentsKey "$Target/THIRD-PARTY-NOTICES.json") -eq (Get-ComponentsKey 'notices/THIRD-PARTY-NOTICES.json')) {
-            Write-Host 'No third-party component changed since the committed notices.'
-            return
-          }
-
-          New-Item -ItemType Directory -Force -Path $Target | Out-Null
-          Copy-Item -Path 'notices/THIRD-PARTY-NOTICES.txt', 'notices/THIRD-PARTY-NOTICES.json' -Destination $Target -Force
-
-          $Branch = "ci/third-party-notices-$ReleaseVersion"
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git switch -c $Branch
-          git add -- $Target
-          git commit -m "Update third-party notices for $ReleaseVersion"
-          if ($LASTEXITCODE -ne 0) { throw 'git commit failed' }
-          git push --force origin "HEAD:refs/heads/$Branch"
-          if ($LASTEXITCODE -ne 0) { throw 'git push failed' }
-
-          $Existing = gh pr list --head $Branch --state open --json url --jq '.[0].url'
-          if ($LASTEXITCODE -ne 0) { throw 'gh pr list failed' }
-          if ($Existing) {
-            Write-Host "Updated the existing pull request: $Existing"
-            return
-          }
-
-          gh pr create --base '${{ github.ref_name }}' --head $Branch `
-            --title "Update third-party notices for $ReleaseVersion" `
-            --body "THIRD-PARTY-NOTICES.txt and .json as generated by the $ReleaseVersion release (win-x64). Development builds ship this copy; release builds generate their own."
-          if ($LASTEXITCODE -ne 0) { throw 'gh pr create failed' }
