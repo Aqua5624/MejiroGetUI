@@ -1,0 +1,540 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <TargetFramework>$(WindowsTargetFramework)</TargetFramework>
+        <TargetFrameworks />
+        <OutputType>WinExe</OutputType>
+        <RootNamespace>MejiroGetUI</RootNamespace>
+        <ApplicationManifest>app.manifest</ApplicationManifest>
+        <UseWinUI>true</UseWinUI>
+        <EnableMsixTooling>true</EnableMsixTooling>
+        <StartupObject>MejiroGetUI.EntryPoint</StartupObject>
+        <SignAssembly>False</SignAssembly>
+        <ApplicationIcon>icon.ico</ApplicationIcon>
+
+        <!-- .NET & AppSdk publish options -->
+        <WindowsAppSDKWinUI>true</WindowsAppSDKWinUI>
+        <WindowsPackageType>None</WindowsPackageType>
+        <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+        <RuntimeIdentifiers>win-x64;win-arm64</RuntimeIdentifiers>
+        <RuntimeIdentifier
+            Condition="'$(Platform)' != '' and '$(Platform)' != 'AnyCPU' and '$(Platform)' != 'Any CPU'"
+            >win-$(Platform)</RuntimeIdentifier
+        >
+
+        <!--PublishAot>true</PublishAot-->
+        <PublishTrimmed>true</PublishTrimmed>
+        <TrimMode>partial</TrimMode>
+        <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+    </PropertyGroup>
+
+    <PropertyGroup>
+        <ElevatorPackageArchitecture Condition="'$(Platform)' == 'arm64'"
+            >arm64</ElevatorPackageArchitecture
+        >
+        <ElevatorPackageArchitecture Condition="'$(ElevatorPackageArchitecture)' == ''"
+            >x64</ElevatorPackageArchitecture
+        >
+        <ElevatorPackageNativePath>$(PkgDevolutions_UniGetUI_Elevator)\runtimes\win-$(ElevatorPackageArchitecture)\native</ElevatorPackageNativePath>
+        <ElevatorPackageExePath>$(ElevatorPackageNativePath)\UniGetUI Elevator.exe</ElevatorPackageExePath>
+        <ElevatorPackageDllPath>$(ElevatorPackageNativePath)\getfilesiginforedist.dll</ElevatorPackageDllPath>
+    </PropertyGroup>
+
+    <PropertyGroup>
+        <PingetCliRuntimeIdentifier Condition="'$(RuntimeIdentifier)' != ''">$(RuntimeIdentifier)</PingetCliRuntimeIdentifier>
+        <PingetCliRuntimeIdentifier Condition="'$(PingetCliRuntimeIdentifier)' == '' and '$(Platform)' == 'arm64'">win-arm64</PingetCliRuntimeIdentifier>
+        <PingetCliRuntimeIdentifier Condition="'$(PingetCliRuntimeIdentifier)' == ''">win-x64</PingetCliRuntimeIdentifier>
+        <PingetCliPackageNativePath>$(PkgDevolutions_Pinget_Cli_Rust)\runtimes\$(PingetCliRuntimeIdentifier)\native</PingetCliPackageNativePath>
+        <PingetCliExecutablePath>$(PingetCliPackageNativePath)\pinget.exe</PingetCliExecutablePath>
+    </PropertyGroup>
+
+    <PropertyGroup>
+        <GeneratedBuildInfoFile>$(IntermediateOutputPath)\Generated Files\Secrets.Generated.cs</GeneratedBuildInfoFile>
+    </PropertyGroup>
+
+    <Target Name="GenerateBuildInfo" BeforeTargets="BeforeBuild">
+        <Exec Command="pwsh -File Services/generate-secrets.ps1 $(IntermediateOutputPath)" />
+        <ItemGroup>
+            <Compile
+                Include="**/*$(DefaultLanguageSourceExtension)"
+                Exclude="$(DefaultItemExcludes);$(DefaultExcludesInProjectFolder);$(BaseIntermediateOutputPath)**;$(BaseOutputPath)**;@(Compile)"
+            />
+        </ItemGroup>
+    </Target>
+
+    <Target Name="PostBuildGenerateIntegrityTree" AfterTargets="PostBuildEvent">
+        <Exec Command="pwsh -NoProfile -File ../../scripts/generate-integrity-tree.ps1 -Path $(OutputPath) -MinOutput" />
+    </Target>
+
+    <Target Name="PostPublishGenerateIntegrityTree" AfterTargets="Publish">
+        <Exec
+            Command="pwsh -NoProfile -File ../../scripts/generate-integrity-tree.ps1 -Path $(PublishDir) -MinOutput"
+            Condition="'$(PublishDir)' != '' and Exists('$(PublishDir)')"
+        />
+    </Target>
+
+    <Target
+        Name="PublishBundledPingetCli"
+        BeforeTargets="PostBuildGenerateIntegrityTree;PostPublishGenerateIntegrityTree"
+        Condition="'$(DesignTimeBuild)' != 'true'"
+    >
+        <Error
+            Condition="!Exists('$(PingetCliExecutablePath)')"
+            Text="NuGet pinget executable not found at '$(PingetCliExecutablePath)'. Ensure package restore has completed for Devolutions.Pinget.Cli.Rust."
+        />
+        <Copy
+            SourceFiles="$(PingetCliExecutablePath)"
+            DestinationFolder="$(TargetDir)"
+            SkipUnchangedFiles="true"
+            Condition="'$(TargetDir)' != ''"
+        />
+        <Copy
+            SourceFiles="$(PingetCliExecutablePath)"
+            DestinationFolder="$(PublishDir)"
+            SkipUnchangedFiles="true"
+            Condition="'$(PublishDir)' != ''"
+        />
+    </Target>
+
+    <Target
+        Name="EnsureBundledElevatorFromNuGet"
+        BeforeTargets="PrepareForBuild"
+        Condition="'$(DesignTimeBuild)' != 'true'"
+    >
+        <Error
+            Condition="!Exists('$(ElevatorPackageExePath)')"
+            Text="NuGet elevator executable not found at '$(ElevatorPackageExePath)'. Ensure package restore has completed for Devolutions.UniGetUI.Elevator."
+        />
+        <Error
+            Condition="!Exists('$(ElevatorPackageDllPath)')"
+            Text="NuGet elevator dependency DLL not found at '$(ElevatorPackageDllPath)'. Ensure package restore has completed for Devolutions.UniGetUI.Elevator."
+        />
+    </Target>
+
+
+    <!--
+        The elevated policy-write helper is a separate NativeAOT executable. It is published on
+        its own and staged at the exact protected packaged path both peers authenticate against
+        (<install root>\Assets\Utilities\MejiroGetUI.PolicyElevator.exe). Staging happens during
+        publish, before the release pipeline code-signs the output tree and before the integrity
+        tree is regenerated, so the helper is signed and hashed like every other shipped binary.
+        (Ported from the former Avalonia app project, which hosted these targets until the
+        WinUI app became the only desktop UI again.)
+    -->
+    <Target
+        Name="PublishElevatedPolicyHelper"
+        AfterTargets="Publish"
+        Condition="'$(DesignTimeBuild)' != 'true' and '$(SkipElevatedPolicyHelper)' != 'true' and $([MSBuild]::IsOSPlatform('Windows')) and $([System.String]::Copy('$(RuntimeIdentifier)').StartsWith('win'))"
+    >
+        <PropertyGroup>
+            <_PolicyHelperProject>$(MSBuildThisFileDirectory)..\MejiroGetUI.AgentPolicy.ElevatedHelper\MejiroGetUI.AgentPolicy.ElevatedHelper.csproj</_PolicyHelperProject>
+            <_PolicyHelperPlatform Condition="'$(RuntimeIdentifier)' == 'win-x64'">x64</_PolicyHelperPlatform>
+            <_PolicyHelperPlatform Condition="'$(RuntimeIdentifier)' == 'win-arm64'">arm64</_PolicyHelperPlatform>
+            <!--
+                PublishDir is resolved relative to the helper project, not to this one, so it has to
+                be absolute. It is also passed without a trailing separator: a trailing backslash in
+                front of a quote is consumed as an escape by the command line parser.
+            -->
+            <_PolicyHelperIntermediateDir>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)$(BaseIntermediateOutputPath)policy-elevator\$(Configuration)\$(RuntimeIdentifier)'))</_PolicyHelperIntermediateDir>
+            <_PolicyHelperExecutable>$(_PolicyHelperIntermediateDir)\MejiroGetUI.PolicyElevator.exe</_PolicyHelperExecutable>
+            <_PolicyHelperDestination>$(PublishDir)Assets\Utilities\</_PolicyHelperDestination>
+        </PropertyGroup>
+        <Error
+            Condition="'$(_PolicyHelperPlatform)' == ''"
+            Text="The elevated policy helper only supports the win-x64 and win-arm64 runtime identifiers, but '$(RuntimeIdentifier)' was requested."
+        />
+        <!--
+            The framework must be named explicitly: Directory.Build.props seeds TargetFrameworks for
+            every project, so a publish without -f resolves to an outer build that silently skips
+            NativeAOT and emits a framework-dependent layout instead of the native executable.
+        -->
+        <Exec
+            Command="dotnet publish &quot;$(_PolicyHelperProject)&quot; --configuration $(Configuration) --framework $(WindowsTargetFramework) --runtime $(RuntimeIdentifier) --self-contained true --nologo /p:Platform=$(_PolicyHelperPlatform) /p:PublishAot=true /p:PublishReadyToRun=false /p:PublishDir=&quot;$(_PolicyHelperIntermediateDir)&quot;"
+            WorkingDirectory="$(MSBuildThisFileDirectory)"
+        />
+        <Error
+            Condition="!Exists('$(_PolicyHelperExecutable)')"
+            Text="The elevated policy helper was not produced at '$(_PolicyHelperExecutable)'."
+        />
+        <MakeDir Directories="$(_PolicyHelperDestination)" />
+        <Copy
+            SourceFiles="$(_PolicyHelperExecutable)"
+            DestinationFolder="$(_PolicyHelperDestination)"
+            SkipUnchangedFiles="true"
+        />
+        <Error
+            Condition="!Exists('$(_PolicyHelperDestination)MejiroGetUI.PolicyElevator.exe')"
+            Text="The elevated policy helper was not staged at '$(_PolicyHelperDestination)MejiroGetUI.PolicyElevator.exe'."
+        />
+    </Target>
+
+    <Target
+        Name="PublishCliLauncher"
+        AfterTargets="Publish"
+        Condition="'$(DesignTimeBuild)' != 'true' and '$(SkipCliLauncher)' != 'true' and '$(RuntimeIdentifier)' != ''"
+    >
+        <PropertyGroup>
+            <_CliLauncherProject>$([System.IO.Path]::Combine('$(MSBuildThisFileDirectory)', '..', 'MejiroGetUI.CliLauncher', 'MejiroGetUI.CliLauncher.csproj'))</_CliLauncherProject>
+            <_CliLauncherTargetFramework Condition="'$(RuntimeIdentifier)' == 'win-x64' or '$(RuntimeIdentifier)' == 'win-arm64'">$(WindowsTargetFramework)</_CliLauncherTargetFramework>
+            <_CliLauncherPlatform Condition="'$(RuntimeIdentifier)' == 'win-x64'">x64</_CliLauncherPlatform>
+            <_CliLauncherPlatform Condition="'$(RuntimeIdentifier)' == 'win-arm64'">arm64</_CliLauncherPlatform>
+            <_CliLauncherExecutableName>uniget.exe</_CliLauncherExecutableName>
+            <_CliLauncherIntermediateDir>$([System.IO.Path]::GetFullPath($([System.IO.Path]::Combine('$(MSBuildThisFileDirectory)', '$(BaseIntermediateOutputPath)', 'cli-launcher', '$(Configuration)', '$(RuntimeIdentifier)'))))</_CliLauncherIntermediateDir>
+            <_CliLauncherExecutable>$([System.IO.Path]::Combine('$(_CliLauncherIntermediateDir)', '$(_CliLauncherExecutableName)'))</_CliLauncherExecutable>
+            <_CliLauncherSysRootArg Condition="'$(SysRoot)' != ''">/p:SysRoot=&quot;$(SysRoot)&quot;</_CliLauncherSysRootArg>
+            <_CliLauncherLinkerFlavorArg Condition="'$(LinkerFlavor)' != ''">/p:LinkerFlavor=$(LinkerFlavor)</_CliLauncherLinkerFlavorArg>
+        </PropertyGroup>
+        <Error Condition="'$(_CliLauncherPlatform)' == ''"
+               Text="The CLI launcher does not support runtime identifier '$(RuntimeIdentifier)'." />
+        <Exec
+            Command="dotnet publish &quot;$(_CliLauncherProject)&quot; --configuration $(Configuration) --framework $(_CliLauncherTargetFramework) --runtime $(RuntimeIdentifier) --self-contained true --nologo /p:Platform=$(_CliLauncherPlatform) /p:PublishAot=true /p:PublishReadyToRun=false /p:PublishDir=&quot;$(_CliLauncherIntermediateDir)&quot; $(_CliLauncherSysRootArg) $(_CliLauncherLinkerFlavorArg)"
+            WorkingDirectory="$(MSBuildThisFileDirectory)"
+        />
+        <Error Condition="!Exists('$(_CliLauncherExecutable)')"
+               Text="The CLI launcher was not produced at '$(_CliLauncherExecutable)'." />
+        <Copy SourceFiles="$(_CliLauncherExecutable)"
+              DestinationFolder="$(PublishDir)"
+              SkipUnchangedFiles="true" />
+        <Error Condition="!Exists('$(PublishDir)$(_CliLauncherExecutableName)')"
+               Text="The CLI launcher was not staged at '$(PublishDir)$(_CliLauncherExecutableName)'." />
+    </Target>
+
+    <ItemGroup>
+        <Content Include="icon.ico" />
+        <Content Include="ThirdPartyNotices\THIRD-PARTY-NOTICES.*" Link="%(Filename)%(Extension)"
+                 CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    </ItemGroup>
+    <ItemGroup>
+        <Compile Remove="Intereface\**" />
+        <EmbeddedResource Remove="Intereface\**" />
+        <None Remove="Intereface\**" />
+        <Page Remove="Intereface\**" />
+        <Page Update="Pages\MainView.xaml">
+            <SubType>Designer</SubType>
+        </Page>
+    </ItemGroup>
+    <ItemGroup>
+        <None Remove="Interface\Dialogs\HelpInterface.xaml" />
+        <None Remove="Interface\Dialogs\InstallOptions.xaml" />
+        <None Remove="Interface\Dialogs\PackageDetailsPage.xaml" />
+        <None Remove="Interface\Dialogs\ReleaseNotes.xaml" />
+        <None Remove="Interface\DiscoverPackages.xaml" />
+        <None Remove="Interface\IgnoredUpdates.xaml" />
+        <None Remove="Interface\InstalledPackages.xaml" />
+        <None Remove="Interface\MainView.xaml" />
+        <None Remove="Interface\Pages\AboutPages\AboutMejiroGetUI.xaml" />
+        <None Remove="Interface\Pages\AboutPages\Contributors.xaml" />
+        <None Remove="Interface\Pages\AboutPages\ThirdPartyLicenses.xaml" />
+        <None Remove="Interface\Pages\AboutPages\Translators.xaml" />
+        <None Remove="Interface\Pages\LogPage.xaml" />
+        <None Remove="Interface\Pages\PackageBundle.xaml" />
+        <None Remove="Interface\SoftwarePages\AbstractPackagesPage.xaml" />
+        <None Remove="Interface\SoftwareUpdates.xaml" />
+        <None Remove="Interface\Widgets\DialogCloseButton.xaml" />
+        <None Remove="Interface\Widgets\NavButton.xaml" />
+        <None Remove="MainWindow.xaml" />
+        <None Remove="PackageEngine\OperationControl.xaml" />
+        <None Remove="Pages\DialogPages\InstallOptions_Manager.xaml" />
+        <None Remove="Pages\DialogPages\OperationFailedDialog.xaml" />
+        <None Remove="Pages\SettingsPages\GeneralPages\Administrator.xaml" />
+        <None Remove="Pages\SettingsPages\GeneralPages\Backup.xaml" />
+        <None Remove="Pages\SettingsPages\GeneralPages\Experimental.xaml" />
+        <None Remove="Pages\SettingsPages\GeneralPages\General.xaml" />
+        <None Remove="Pages\SettingsPages\GeneralPages\Notifications.xaml" />
+        <None Remove="Pages\SettingsPages\GeneralPages\Operations.xaml" />
+        <None Remove="Pages\SettingsPages\GeneralPages\PackageManager.xaml" />
+        <None Remove="Pages\SettingsPages\SettingsHomepage.xaml" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="CommunityToolkit.Common" Version="8.4.0" />
+        <PackageReference Include="CommunityToolkit.WinUI.Animations" Version="8.2.250402" />
+        <PackageReference
+            Include="CommunityToolkit.WinUI.Controls.Primitives"
+            Version="8.2.250402"
+        />
+        <PackageReference
+            Include="CommunityToolkit.WinUI.Controls.Segmented"
+            Version="8.2.250402"
+        />
+        <PackageReference
+            Include="CommunityToolkit.WinUI.Controls.SettingsControls"
+            Version="8.2.250402"
+        />
+        <PackageReference Include="CommunityToolkit.WinUI.Controls.Sizers" Version="8.2.250402" />
+        <PackageReference
+            Include="CommunityToolkit.WinUI.Controls.TokenizingTextBox"
+            Version="8.2.250402"
+        />
+        <PackageReference Include="CommunityToolkit.WinUI.Converters" Version="8.2.250402" />
+        <PackageReference Include="CommunityToolkit.WinUI.Media" Version="8.2.250402" />
+        <PackageReference Include="H.NotifyIcon.WinUI" Version="2.3.0" />
+        <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.5" />
+        <PackageReference Include="Microsoft.Windows.CsWinRT" Version="2.2.0" />
+        <PackageReference Include="Microsoft.WindowsAppSDK" Version="1.7.250606001" />
+        <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.26100.4948" />
+        <PackageReference Include="PhotoSauce.MagicScaler" Version="0.15.0" />
+        <PackageReference Include="System.Drawing.Common" Version="9.0.8" Aliases="DrawingCommon" />
+        <PackageReference Include="YamlDotNet" Version="17.0.1" />
+        <PackageReference Include="IdentityModel.OidcClient" Version="6.0.0" />
+        <PackageReference Include="Octokit" Version="14.0.0" />
+        <PackageReference Include="Devolutions.UniGetUI.Elevator" Version="2.6.1.3" GeneratePathProperty="true" ExcludeAssets="build;buildTransitive;native" />
+        <PackageReference Include="Devolutions.Pinget.Cli.Rust" Version="0.14.0" GeneratePathProperty="true" ExcludeAssets="build;buildTransitive;native" />
+
+        <Manifest Include="$(ApplicationManifest)" />
+    </ItemGroup>
+
+    <ItemGroup Condition="'$(DisableMsixProjectCapabilityAddedByProject)'!='true' and '$(EnableMsixTooling)'=='true'">
+        <ProjectCapability Include="Msix" />
+    </ItemGroup>
+    <ItemGroup>
+        <Page Update="Interface\Dialogs\HelpInterface.xaml">
+            <XamlRuntime>$(DefaultXamlRuntime)</XamlRuntime>
+            <SubType>Designer</SubType>
+        </Page>
+        <Page Update="Interface\InstalledPackages.xaml">
+            <XamlRuntime>$(DefaultXamlRuntime)</XamlRuntime>
+            <SubType>Designer</SubType>
+        </Page>
+        <Page Update="Interface\Pages\PackageBundle.xaml">
+            <XamlRuntime>$(DefaultXamlRuntime)</XamlRuntime>
+        </Page>
+        <Page Update="Interface\SoftwareUpdates.xaml">
+            <XamlRuntime>$(DefaultXamlRuntime)</XamlRuntime>
+            <SubType>Designer</SubType>
+        </Page>
+        <Page Update="Pages\SettingsPages\GeneralPages\Internet.xaml">
+            <SubType>Designer</SubType>
+        </Page>
+        <Page Update="SettingsTab\Widgets\SourceManager.xaml">
+            <Generator>MSBuild:Compile</Generator>
+        </Page>
+    </ItemGroup>
+    <ItemGroup>
+        <Page Update="SettingsTab\Widgets\TranslatedTextBlock.xaml">
+            <Generator>MSBuild:Compile</Generator>
+        </Page>
+    </ItemGroup>
+    <ItemGroup>
+        <Page Update="MainInterface.xaml">
+            <Generator>MSBuild:Compile</Generator>
+        </Page>
+    </ItemGroup>
+    <!--
+    Defining the "HasPackageAndPublishMenuAddedByProject" property here allows the Solution
+    Explorer "Package and Publish" context menu entry to be enabled for this project even if
+    the Windows App SDK Nuget package has not yet been restored.
+  -->
+    <PropertyGroup Condition="'$(DisableHasPackageAndPublishMenuAddedByProject)'!='true' and '$(EnableMsixTooling)'=='true'">
+        <HasPackageAndPublishMenu>true</HasPackageAndPublishMenu>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x86'">
+        <DefineConstants>$(DefineConstants);DISABLE_XAML_GENERATED_MAIN</DefineConstants>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+        <DefineConstants>$(DefineConstants);DISABLE_XAML_GENERATED_MAIN</DefineConstants>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x86'">
+        <DefineConstants>$(DefineConstants);DISABLE_XAML_GENERATED_MAIN</DefineConstants>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+        <DefineConstants>$(DefineConstants);DISABLE_XAML_GENERATED_MAIN</DefineConstants>
+    </PropertyGroup>
+    <ItemGroup>
+        <PRIResource Remove="Intereface\**" />
+    </ItemGroup>
+    <ItemGroup>
+        <!-- WinUI default content deploys these to the build output but not to publish, leaving the
+             installed (unpackaged) app with no splash image. Force them into the publish output. -->
+        <Content Update="Assets\SplashScreen.png" CopyToPublishDirectory="PreserveNewest" />
+        <Content Update="Assets\SplashScreen.theme-dark.png" CopyToPublishDirectory="PreserveNewest" />
+    </ItemGroup>
+    <ItemGroup>
+        <None Update="Assets\Images\*.png">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </None>
+        <None Update="Assets\Images\*.ico">
+            <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </None>
+        <None Update="Assets\Utilities\install_scoop.cmd">
+            <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </None>
+        <None Update="Assets\Utilities\install_scoop.ps1">
+            <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </None>
+        <None Update="Assets\Utilities\reset_winget_sources.cmd">
+            <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </None>
+        <None Update="Assets\Utilities\scoop_cleanup.cmd">
+            <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </None>
+        <None Update="Assets\Utilities\uninstall_scoop.cmd">
+            <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </None>
+        <Page Update="Pages\DialogPages\InstallOptions_Manager.xaml">
+            <Generator>MSBuild:Compile</Generator>
+        </Page>
+        <Page Update="Pages\DialogPages\OperationFailedDialog.xaml">
+            <Generator>MSBuild:Compile</Generator>
+        </Page>
+        <Page Update="Pages\DialogPages\OperationLiveLogPage.xaml">
+            <Generator>MSBuild:Compile</Generator>
+        </Page>
+        <Page Update="Pages\SettingsPages\GeneralPages\PackageManager.xaml">
+            <Generator>MSBuild:Compile</Generator>
+        </Page>
+        <Page Update="Pages\SettingsPages\GeneralPages\Experimental.xaml">
+            <Generator>MSBuild:Compile</Generator>
+        </Page>
+        <Page Update="Pages\SettingsPages\GeneralPages\Administrator.xaml">
+            <Generator>MSBuild:Compile</Generator>
+        </Page>
+        <Page Update="Pages\SettingsPages\GeneralPages\Operations.xaml">
+            <Generator>MSBuild:Compile</Generator>
+        </Page>
+        <Page Update="Pages\SettingsPages\GeneralPages\Backup.xaml">
+            <Generator>MSBuild:Compile</Generator>
+        </Page>
+        <Page Update="Pages\SettingsPages\GeneralPages\Updates.xaml">
+            <Generator>MSBuild:Compile</Generator>
+        </Page>
+        <Page Update="Pages\SettingsPages\GeneralPages\Notifications.xaml">
+            <Generator>MSBuild:Compile</Generator>
+        </Page>
+        <Page Update="Pages\SettingsPages\GeneralPages\Interface_P.xaml">
+            <Generator>MSBuild:Compile</Generator>
+        </Page>
+        <Page Update="Pages\SettingsPages\GeneralPages\General.xaml">
+            <Generator>MSBuild:Compile</Generator>
+        </Page>
+        <Page Update="Pages\SettingsPages\SettingsHomepage.xaml">
+            <Generator>MSBuild:Compile</Generator>
+        </Page>
+        <Page Update="Pages\SettingsPages\SettingsBasePage.xaml">
+            <Generator>MSBuild:Compile</Generator>
+        </Page>
+    </ItemGroup>
+    <ItemGroup>
+        <Page Update="Interface\Dialogs\PackageDetailsPage.xaml">
+            <Generator>MSBuild:Compile</Generator>
+        </Page>
+    </ItemGroup>
+    <ItemGroup>
+        <Page Update="Interface\Dialogs\ReleaseNotes.xaml">
+            <Generator>MSBuild:Compile</Generator>
+        </Page>
+    </ItemGroup>
+    <ItemGroup>
+        <Page Update="Interface\IgnoredUpdates.xaml">
+            <Generator>MSBuild:Compile</Generator>
+        </Page>
+    </ItemGroup>
+    <ItemGroup>
+        <Page Update="Interface\AboutWingetUI.xaml">
+            <Generator>MSBuild:Compile</Generator>
+        </Page>
+    </ItemGroup>
+    <ItemGroup>
+        <Page Update="PackageEngine\OperationControl.xaml">
+            <Generator>MSBuild:Compile</Generator>
+        </Page>
+    </ItemGroup>
+    <ItemGroup>
+        <Page Update="Interface\DiscoverPackages.xaml">
+            <Generator>MSBuild:Compile</Generator>
+        </Page>
+    </ItemGroup>
+    <ItemGroup>
+        <Page Update="Interface\Dialogs\InstallOptions.xaml">
+            <Generator>MSBuild:Compile</Generator>
+        </Page>
+    </ItemGroup>
+    <ItemGroup>
+        <Page Update="Interface\Pages\LogPage.xaml">
+            <Generator>MSBuild:Compile</Generator>
+        </Page>
+    </ItemGroup>
+    <ItemGroup>
+        <ProjectReference Include="..\ExternalLibraries.Clipboard\ExternalLibraries.Clipboard.csproj" />
+        <ProjectReference Include="..\ExternalLibraries.FilePickers\ExternalLibraries.FilePickers.csproj" />
+        <ProjectReference Include="..\MejiroGetUI.Core.Classes\MejiroGetUI.Core.Classes.csproj" />
+        <ProjectReference Include="..\MejiroGetUI.Core.Data\MejiroGetUI.Core.Data.csproj" />
+        <ProjectReference Include="..\MejiroGetUI.Core.IconStore\MejiroGetUI.Core.IconEngine.csproj" />
+        <ProjectReference Include="..\MejiroGetUI.Core.LanguageEngine\MejiroGetUI.Core.LanguageEngine.csproj" />
+        <ProjectReference Include="..\MejiroGetUI.Core.Logger\MejiroGetUI.Core.Logging.csproj" />
+        <ProjectReference Include="..\MejiroGetUI.Core.SecureSettings\MejiroGetUI.Core.SecureSettings.csproj" />
+        <ProjectReference Include="..\MejiroGetUI.Core.Settings\MejiroGetUI.Core.Settings.csproj" />
+        <ProjectReference Include="..\MejiroGetUI.Core.Tools\MejiroGetUI.Core.Tools.csproj" />
+        <ProjectReference Include="..\MejiroGetUI.AgentSkills.Cli\MejiroGetUI.AgentSkills.Cli.csproj" />
+        <ProjectReference Include="..\MejiroGetUI.Interface.IpcApi\MejiroGetUI.Interface.IpcApi.csproj" />
+        <ProjectReference Include="..\MejiroGetUI.Tui\MejiroGetUI.Tui.csproj" />
+        <ProjectReference Include="..\MejiroGetUI.Interface.Enums\MejiroGetUI.Interface.Enums.csproj" />
+        <ProjectReference Include="..\MejiroGetUI.PackageEngine.Enums\MejiroGetUI.PackageEngine.Structs.csproj" />
+        <ProjectReference Include="..\MejiroGetUI.PackageEngine.Managers.Cargo\MejiroGetUI.PackageEngine.Managers.Cargo.csproj" />
+        <ProjectReference Include="..\MejiroGetUI.PackageEngine.Managers.Chocolatey\MejiroGetUI.PackageEngine.Managers.Chocolatey.csproj" />
+        <ProjectReference Include="..\MejiroGetUI.PackageEngine.Managers.Dotnet\MejiroGetUI.PackageEngine.Managers.Dotnet.csproj" />
+        <ProjectReference Include="..\MejiroGetUI.PackageEngine.Managers.Npm\MejiroGetUI.PackageEngine.Managers.Npm.csproj" />
+        <ProjectReference Include="..\MejiroGetUI.PackageEngine.Managers.Pip\MejiroGetUI.PackageEngine.Managers.Pip.csproj" />
+        <ProjectReference Include="..\MejiroGetUI.PackageEngine.Managers.PowerShell\MejiroGetUI.PackageEngine.Managers.PowerShell.csproj" />
+        <ProjectReference Include="..\MejiroGetUI.PackageEngine.Managers.Scoop\MejiroGetUI.PackageEngine.Managers.Scoop.csproj" />
+        <ProjectReference Include="..\MejiroGetUI.PackageEngine.Managers.WinGet\MejiroGetUI.PackageEngine.Managers.WinGet.csproj" />
+        <ProjectReference Include="..\MejiroGetUI.PackageEngine.PackageEngine\MejiroGetUI.PackageEngine.PEInterface.csproj" />
+        <ProjectReference Include="..\MejiroGetUI.PackageEngine.PackageLoader\MejiroGetUI.PackageEngine.PackageLoaders.csproj" />
+        <ProjectReference Include="..\MejiroGetUI.PackageEngine.PackageManagerClasses\MejiroGetUI.PackageEngine.Classes.csproj" />
+    </ItemGroup>
+    <ItemGroup>
+        <Content Update="Assets\Symbols\Font\fonts\UniGetUI-Symbols.ttf">
+            <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </Content>
+        <Content
+            Include="$(ElevatorPackageExePath)"
+            Link="Assets\Utilities\MejiroGetUI Elevator.exe"
+            Condition="Exists('$(ElevatorPackageExePath)')"
+        >
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+            <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+            <Visible>false</Visible>
+            <Pack>false</Pack>
+        </Content>
+        <Content
+            Include="$(ElevatorPackageDllPath)"
+            Link="Assets\Utilities\getfilesiginforedist.dll"
+            Condition="Exists('$(ElevatorPackageDllPath)')"
+        >
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+            <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+            <Visible>false</Visible>
+            <Pack>false</Pack>
+        </Content>
+        <Content Update="Assets\Utilities\install_scoop.cmd">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </Content>
+        <Content Update="Assets\Utilities\install_scoop.ps1">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </Content>
+        <Content Update="Assets\Utilities\scoop_cleanup.cmd">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </Content>
+        <Content Update="Assets\Utilities\uninstall_scoop.cmd">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </Content>
+    </ItemGroup>
+
+    <ItemGroup>
+        <Compile Include="..\SharedAssemblyInfo.cs" Link="SharedAssemblyInfo.cs" />
+        <Compile Include="..\Shared\SharedPreUiCommandDispatcher.cs" Link="Shared\SharedPreUiCommandDispatcher.cs" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <CustomAdditionalCompileInputs Remove="Interface\Widgets\DialogCloseButton.xaml" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <Resource Remove="Interface\Widgets\DialogCloseButton.xaml" />
+        <Resource Remove="SoftwarePages\AbstractPackagesPage.xaml" />
+        <Resource Remove="PackageOperations\OperationControl.xaml" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <Folder Include="Generated Files\" />
+    </ItemGroup>
+</Project>

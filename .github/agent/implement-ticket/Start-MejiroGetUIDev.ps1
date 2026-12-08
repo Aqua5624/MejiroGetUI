@@ -17,7 +17,7 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
 $repoRoot = (Resolve-Path (Join-Path $PSScriptRoot '..\..\..')).Path
-$project = Join-Path $repoRoot 'src\MejiroGetUI.Avalonia\MejiroGetUI.Avalonia.csproj'
+$project = Join-Path $repoRoot 'src\MejiroGetUI\MejiroGetUI.csproj'
 $logDir = if ([string]::IsNullOrWhiteSpace($env:DESKTOP_SESSION_ARTIFACTS)) { Join-Path $repoRoot 'artifacts' } else { $env:DESKTOP_SESSION_ARTIFACTS }
 New-Item -Path $logDir -ItemType Directory -Force | Out-Null
 $buildLog = Join-Path $logDir 'mejirogetui-dev-build.log'
@@ -42,7 +42,7 @@ function Get-RestoreState {
     return (@($inputHashes) + @($assets)) -join "`n"
 }
 
-$restoreStamp = Join-Path $repoRoot "src\MejiroGetUI.Avalonia\obj\agent-restore-$Configuration.txt"
+$restoreStamp = Join-Path $repoRoot "src\MejiroGetUI\obj\agent-restore-$Configuration.txt"
 $restoreArgs = @()
 if ((Test-Path -LiteralPath $restoreStamp) -and (Get-Content -LiteralPath $restoreStamp -Raw) -eq (Get-RestoreState)) {
     $restoreArgs = @('--no-restore')
@@ -59,12 +59,12 @@ if ($LASTEXITCODE -ne 0) {
 }
 Set-Content -LiteralPath $restoreStamp -Value (Get-RestoreState) -NoNewline -Encoding utf8NoBOM
 
-$exe = Get-ChildItem -Path (Join-Path $repoRoot "src\MejiroGetUI.Avalonia\bin\x64\$Configuration") -Filter 'MejiroGetUI.exe' -Recurse -File |
+$exe = Get-ChildItem -Path (Join-Path $repoRoot "src\MejiroGetUI\bin\x64\$Configuration") -Filter 'MejiroGetUI.exe' -Recurse -File |
     Where-Object { $_.DirectoryName -like '*\win-x64' } |
     Sort-Object -Property LastWriteTime -Descending |
     Select-Object -First 1
 if ($null -eq $exe) {
-    throw "dotnet build succeeded but MejiroGetUI.exe was not found under src\MejiroGetUI.Avalonia\bin\x64\$Configuration"
+    throw "dotnet build succeeded but MejiroGetUI.exe was not found under src\MejiroGetUI\bin\x64\$Configuration"
 }
 Write-Host "Built $($exe.FullName)"
 

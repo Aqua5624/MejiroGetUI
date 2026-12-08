@@ -18,7 +18,7 @@ Build or publish MejiroGetUI in Release for one runtime, then:
 ./scripts/generate-third-party-notices.ps1 -PublishDir <publish folder> -RuntimeIdentifier win-x64 -OutputDir <folder>
 ```
 
-The wrapper reads `MejiroGetUI.deps.json` from the build folder under `src/MejiroGetUI.Avalonia/bin`
+The wrapper reads `MejiroGetUI.deps.json` from the build folder under `src/MejiroGetUI/bin`
 (a NativeAOT publish folder has none), the shipped native files from `-PublishDir`, and the
 version from `CoreData.VersionName`. On Windows runtimes it also merges `config/pinget-crates.json`
 and `config/manual-components.windows.json`. It exits with 1 when a component has an error; the
@@ -30,7 +30,7 @@ files are written either way.
   (each runtime gets its own, since their native libraries differ). The step may fail on license
   errors without stopping the release; a missing file does stop it.
 - After a stable release is published, `commit-third-party-notices` opens a pull request that
-  copies the win-x64 files to `src/MejiroGetUI.Avalonia/ThirdPartyNotices/` when a component changed.
+  copies the win-x64 files to `src/MejiroGetUI/ThirdPartyNotices/` when a component changed.
   It uses `DEVOLUTIONSBOT_TOKEN`, since GitHub runs no checks on pull requests opened with
   `GITHUB_TOKEN`; a re-run updates the same branch and pull request. Development builds ship that
   copy; never commit one generated locally.

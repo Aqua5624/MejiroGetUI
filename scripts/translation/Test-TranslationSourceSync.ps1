@@ -42,8 +42,8 @@ internal static class Strings
 '@
 
     New-Utf8File -Path (Join-Path $sourceDir 'View.axaml') -Content @'
-<UserControl xmlns:t="clr-namespace:MejiroGetUI.Avalonia.MarkupExtensions"
-                         xmlns:settings="clr-namespace:MejiroGetUI.Avalonia.Views.Controls.Settings">
+<UserControl xmlns:t="clr-namespace:Sample.MarkupExtensions"
+                         xmlns:settings="clr-namespace:Sample.Views.Controls.Settings">
   <StackPanel>
         <TextBlock Text="{t:Translate About MejiroGetUI}" />
         <TextBlock Text="{t:Translate Text='A, B, C'}" />

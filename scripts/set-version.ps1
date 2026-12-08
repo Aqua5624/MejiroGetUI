@@ -89,7 +89,7 @@ Set-LinesByPrefix -FilePath (Join-Path $RepoRoot "MejiroGetUI.iss") -Replacement
 }
 
 # --- app.manifest (only the assemblyIdentity version, not manifestVersion) ---
-$ManifestPath = Join-Path $RepoRoot "src" "MejiroGetUI.Avalonia" "app.manifest"
+$ManifestPath = Join-Path $RepoRoot "src" "MejiroGetUI" "app.manifest"
 if (Test-Path $ManifestPath) {
     $content = Get-Content $ManifestPath -Raw -Encoding utf8BOM
     $content = $content -Replace '(?s)(<assemblyIdentity\b.*?\bversion\s*=\s*")[^"]*(")', "`${1}$FourPartVersion`${2}"

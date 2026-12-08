@@ -6,6 +6,7 @@ on:
       - 'global.json'
       - '**.cs'
       - '**.axaml'
+      - '**.xaml'
       - '**.csproj'
       - '**.props'
       - '**.targets'
@@ -20,6 +21,7 @@ on:
       - 'global.json'
       - '**.cs'
       - '**.axaml'
+      - '**.xaml'
       - '**.csproj'
       - '**.props'
       - '**.targets'
@@ -67,11 +69,11 @@ jobs:
     - name: Check whitespace formatting
       run: dotnet format whitespace src --folder --verify-no-changes --verbosity minimal
 
-    - name: Check code style formatting (Avalonia Windows solution)
+    - name: Check code style formatting (Windows solution)
       working-directory: src
       run: dotnet format style MejiroGetUI.Windows.slnx --no-restore --verify-no-changes --verbosity minimal
 
-    - name: Build Avalonia Windows solution
+    - name: Build Windows solution
       working-directory: src
       run: dotnet build MejiroGetUI.Windows.slnx --no-restore --verbosity minimal /p:Platform=x64 /m:2
 
@@ -82,7 +84,7 @@ jobs:
       # Keep test hosts serial: several suites share on-disk settings and package-manager state.
       run: dotnet test MejiroGetUI.Windows.slnx --no-build --no-restore --verbosity q --nologo /p:Platform=x64 /m:1
 
-  publish-nativeaot:
+  publish-winui:
     runs-on: windows-latest
     steps:
     - name: Checkout the repository
@@ -101,43 +103,38 @@ jobs:
         restore-keys: |
           ${{ runner.os }}-nuget-
 
-    # NativeAOT already uses TrimMode=full; a second warning-only publish adds no gate.
-    - name: Report NativeAOT publish warnings
+    # Smoke check: the WinUI app must restore and publish self-contained for win-x64.
+    - name: Publish WinUI app (win-x64)
       working-directory: src
       shell: pwsh
       run: |
-        dotnet restore MejiroGetUI.Avalonia/MejiroGetUI.Avalonia.csproj `
+        dotnet restore MejiroGetUI/MejiroGetUI.csproj `
           --runtime win-x64 `
           /p:Configuration=Release `
-          /p:Platform=x64 `
-          /p:PublishAot=true `
-          /p:SelfContained=true
+          /p:Platform=x64
         if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-        dotnet publish MejiroGetUI.Avalonia/MejiroGetUI.Avalonia.csproj `
+        dotnet publish MejiroGetUI/MejiroGetUI.csproj `
           --no-restore `
           --configuration Release `
           --runtime win-x64 `
           --self-contained true `
-          --output "${{ runner.temp }}\mejirogetui-nativeaot-publish" `
+          --output "${{ runner.temp }}\mejirogetui-winui-publish" `
           /m:1 `
           /p:Platform=x64 `
-          /p:PublishProfile=Win-x64-NativeAot `
-          /p:TrimmerSingleWarn=false `
-          /p:UseSharedCompilation=false `
           --verbosity minimal
         if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-        if (-not (Test-Path "${{ runner.temp }}\mejirogetui-nativeaot-publish\MejiroGetUI.exe")) {
-          throw "NativeAOT publish did not produce MejiroGetUI.exe."
+        if (-not (Test-Path "${{ runner.temp }}\mejirogetui-winui-publish\MejiroGetUI.exe")) {
+          throw "WinUI publish did not produce MejiroGetUI.exe."
         }
 
-  # Preserve the existing required check: neither tests nor NativeAOT may fail or be skipped.
+  # Preserve the existing required check: neither tests nor the WinUI publish may fail or be skipped.
   test-codebase:
-    needs: [test-windows, publish-nativeaot]
+    needs: [test-windows, publish-winui]
     if: always()
     runs-on: ubuntu-latest
     steps:
-    - name: Require tests and NativeAOT publish
+    - name: Require tests and WinUI publish
       env:
         TEST_RESULT: ${{ needs.test-windows.result }}
-        PUBLISH_RESULT: ${{ needs.publish-nativeaot.result }}
+        PUBLISH_RESULT: ${{ needs.publish-winui.result }}
       run: test "$TEST_RESULT" = success && test "$PUBLISH_RESULT" = success

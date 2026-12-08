@@ -2,24 +2,23 @@
 
 ## Project Overview
 
-MejiroGetUI is an Avalonia desktop app (C#/.NET 10) providing a GUI for CLI package managers (WinGet, Scoop, Chocolatey, Pip, Npm, .NET Tool, PowerShell Gallery, Cargo, Vcpkg).
+MejiroGetUI is a WinUI 3 desktop app (C#/.NET 10, Windows only) providing a GUI for CLI package managers (WinGet, Scoop, Chocolatey, Pip, Npm, .NET Tool, PowerShell Gallery, Cargo, Vcpkg).
 
 Solution entry points:
-- `src/MejiroGetUI.Windows.slnx` - official Windows solution; builds the Avalonia app and Windows-specific package-manager integrations
-- `src/MejiroGetUI.Avalonia.slnx` - cross-platform Avalonia solution
+- `src/MejiroGetUI.Windows.slnx` - the solution; builds the WinUI app (`src/MejiroGetUI/MejiroGetUI.csproj`) and the Windows package-manager integrations
 
 ## Architecture
 
 The codebase follows a **layered, modular structure** with ~40 projects:
 
-- **`MejiroGetUI.Avalonia/`** - Avalonia entry point, AXAML pages, controls, and app shell (`Program.cs`, `Views/MainWindow.axaml`)
+- **`MejiroGetUI/`** - WinUI 3 entry point, XAML pages, controls, and app shell (`EntryPoint.cs`, `Views/MainWindow.xaml`); also hosts the pre-UI commands (`skills`, `tui`, `pkg-index`, IPC/CLI, headless)
 - **`SharedAssets/`** - shared app icons, symbols, and utility scripts used by packaging
 - **`MejiroGetUI.Core.*`** - Shared infrastructure: `Logger`, `Settings`, `Tools` (includes `CoreTools.Translate()`), `IconEngine`, `LanguageEngine`
 - **`MejiroGetUI.PackageEngine.Interfaces`** - Contracts: `IPackageManager`, `IPackage`, `IManagerSource`, `IPackageDetails`
 - **`MejiroGetUI.PackageEngine.PackageManagerClasses`** - Base implementations: `PackageManager` (abstract), `Package`, helpers (`BasePkgDetailsHelper`, `BasePkgOperationHelper`, `BaseSourceHelper`)
 - **`MejiroGetUI.PackageEngine.Managers.*`** - Concrete manager implementations (one project per manager: `WinGet`, `Scoop`, `Chocolatey`, `Pip`, `npm`, etc.)
 - **`MejiroGetUI.PackageEngine.Operations`** - Install/update/uninstall operation orchestration
-- **`MejiroGetUI.Interface.*`** - Enums, telemetry, background API
+- **`MejiroGetUI.Interface.*`** - Enums, IPC API, background API
 
 ## Adding a New Package Manager
 
@@ -288,7 +287,7 @@ JSON through `ThirdPartyNotices` in `MejiroGetUI.Core.Data`; there is no hand-ma
   set, a file copied without metadata) goes in `config/manual-components*.json`.
 - Bumping `Devolutions.Pinget.Cli.Rust` requires running `Update-PingetCrates.ps1`, or the release
   fails: pinget's Rust crates are listed from a file generated for its exact version.
-- Never commit a notices file generated locally to `src/MejiroGetUI.Avalonia/ThirdPartyNotices/`; a
+- Never commit a notices file generated locally to `src/MejiroGetUI/ThirdPartyNotices/`; a
   release opens the pull request that updates it.
 
 ## Build & Test
@@ -337,24 +336,16 @@ Release packages are self-contained, fully trimmed NativeAOT binaries on every s
 - Audit all new or changed startup, XAML/view-loading, dependency-injection, serialization, COM/WinRT, P/Invoke, and package-manager code against the publish output, not only a Debug build. Run the relevant NativeAOT publish profile, for example:
 
   ```shell
-  dotnet publish src/MejiroGetUI.Avalonia/MejiroGetUI.Avalonia.csproj --configuration Release --runtime win-x64 --self-contained true /p:Platform=x64 /p:PublishProfile=Win-x64-NativeAot
+  dotnet publish src/MejiroGetUI.CliLauncher/MejiroGetUI.CliLauncher.csproj --configuration Release --runtime win-x64 --self-contained true /p:Platform=x64
   ```
 
 - When modifying a shared or portable path, retain the same safety guarantees for all checked-in NativeAOT publish profiles: `win-x64` and `win-arm64`. Record unsupported runtime-matrix coverage as a gap, never as a pass.
 
-## Avalonia DevTools (Developer-Only)
+## Desktop UI
 
-Use these rules when changing Avalonia diagnostics/devtools behavior:
-
-- Build-time switch is `EnableAvaloniaDiagnostics` in `src/Directory.Build.props`.
-- Default policy: enabled in `Debug`, disabled in `Release`.
-- `src/MejiroGetUI.Avalonia/MejiroGetUI.Avalonia.csproj` must condition `AvaloniaUI.DiagnosticsSupport` on `$(EnableAvaloniaDiagnostics)`.
-- Compile-time diagnostics code in `src/MejiroGetUI.Avalonia/Program.cs` must be gated by `#if AVALONIA_DIAGNOSTICS_ENABLED` (not `#if DEBUG`).
-- Runtime controls are developer-only and intentionally not listed in `docs/CLI.md`.
-- Runtime precedence in `Program.cs`: CLI flags > `MEJIROGETUI_AVALONIA_DEVTOOLS` environment variable > `Auto` default.
-- Accepted runtime env/CLI values for mode parsing: `auto`, `enabled`, `disabled`, `on`, `off`, `true`, `false`, `1`, `0`.
-- `Auto` mode must remain WSL-safe (DevTools disabled by default on WSL).
-- If diagnostics were excluded at build time, runtime toggle requests should log a no-op warning.
+The desktop UI is the WinUI 3 app in `src/MejiroGetUI/`. There is no Avalonia desktop app:
+Avalonia remains only as a library dependency of the Consolonia-based terminal UI
+(`src/MejiroGetUI.Tui`), which the WinUI executable hosts through its `tui` command.
 
 ## Key Patterns & Conventions
 
@@ -382,7 +373,7 @@ Use `CoreTools.Translate("text")` for all user-facing strings. Parameterized: `C
 ## Terminal UI
 
 - `src/MejiroGetUI.Tui` is the Consolonia terminal front-end library, hosted by the main executable's `tui` command (`mejirogetui tui` or `uniget tui`). Pages must reach the engine through `TuiEngine` (never `PEInterface` directly), so that `--fake-data` can swap in the fake managers from `FakeData/`.
-- Run it with fake data: `dotnet run --project src/MejiroGetUI.Avalonia/MejiroGetUI.Avalonia.csproj -- tui --fake-data`. Nothing real is installed; all state lives in a sandbox.
+- Run it with fake data: `dotnet run --project src/MejiroGetUI/MejiroGetUI.csproj -- tui --fake-data`. Nothing real is installed; all state lives in a sandbox.
 - Dialogs are in-window overlays (`Views/Dialogs/TuiModal`), not Avalonia popups. Popups capture input unreliably in Windows console hosts.
 - Colours come from the active theme: use `TuiPalette` brushes (`Theme/TuiPalette.cs`), never `Color.Parse` in a control, so themes and live theme switching reach it.
 - End-to-end tests in `src/MejiroGetUI.Tui.Tests/E2E` drive the real UI by keystrokes against the fake data set. Add a test for any new page action.
@@ -392,7 +383,7 @@ Use `CoreTools.Translate("text")` for all user-facing strings. Parameterized: `C
 | Purpose | Path |
 |---|---|
 | Windows solution | `src/MejiroGetUI.Windows.slnx` |
-| Cross-platform solution | `src/MejiroGetUI.Avalonia.slnx` |
+| WinUI app project | `src/MejiroGetUI/MejiroGetUI.csproj` |
 | Shared build props | `src/Directory.Build.props` |
 | Version info | `src/SharedAssemblyInfo.cs` |
 | Manager interface | `src/MejiroGetUI.PackageEngine.Interfaces/IPackageManager.cs` |

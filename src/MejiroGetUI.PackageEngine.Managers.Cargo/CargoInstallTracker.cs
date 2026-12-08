@@ -2,9 +2,9 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
+using MejiroGetUI.Core.Logging;
 using Tomlyn;
 using Tomlyn.Model;
-using MejiroGetUI.Core.Logging;
 
 namespace MejiroGetUI.PackageEngine.Managers.CargoManager;
 

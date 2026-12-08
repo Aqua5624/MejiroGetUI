@@ -27,17 +27,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - name: Windows (Avalonia)
+          - name: Windows (WinUI)
             os: windows-latest
             solution: MejiroGetUI.Windows.slnx
-            daemon_project: MejiroGetUI.Avalonia/MejiroGetUI.Avalonia.csproj
-            daemon_build_args: '-p:Platform=x64'
-            manifest: testing/automation/cli-e2e.manifest.windows.json
-          - name: Windows (NativeAOT)
-            os: windows-latest
-            solution: MejiroGetUI.Windows.slnx
-            daemon_project: MejiroGetUI.Avalonia/MejiroGetUI.Avalonia.csproj
-            daemon_publish_profile: Win-x64-NativeAot
+            daemon_project: MejiroGetUI/MejiroGetUI.csproj
             daemon_build_args: '-p:Platform=x64'
             manifest: testing/automation/cli-e2e.manifest.windows.json
     name: ${{ matrix.name }}

@@ -242,7 +242,7 @@ jobs:
         run: |
           $Platform = '${{ matrix.platform }}'
           $TargetFramework = (
-            dotnet msbuild src/MejiroGetUI.Avalonia/MejiroGetUI.Avalonia.csproj `
+            dotnet msbuild src/MejiroGetUI/MejiroGetUI.csproj `
               /nologo `
               -getProperty:TargetFramework `
               /p:Configuration=Release `
@@ -252,23 +252,22 @@ jobs:
           ).Trim()
 
           if ([string]::IsNullOrWhiteSpace($TargetFramework)) {
-            throw "Could not resolve the Avalonia target framework from MSBuild"
+            throw "Could not resolve the WinUI target framework from MSBuild"
           }
 
-          dotnet publish src/MejiroGetUI.Avalonia/MejiroGetUI.Avalonia.csproj `
+          dotnet publish src/MejiroGetUI/MejiroGetUI.csproj `
             /noLogo `
             /p:Configuration=Release `
             /p:Platform=$Platform `
             /p:RuntimeIdentifier=win-$Platform `
-            /p:PublishProfile=Win-$Platform-NativeAot `
             /p:UseSharedCompilation=false `
             /p:BuildInParallel=false `
             /m:1 `
             -v m
-          if ($LASTEXITCODE -ne 0) { throw "dotnet publish Avalonia failed" }
+          if ($LASTEXITCODE -ne 0) { throw "dotnet publish WinUI failed" }
 
           # Stage binaries
-          $PublishDir = "src/MejiroGetUI.Avalonia/bin/$Platform/Release/$TargetFramework/win-$Platform/publish"
+          $PublishDir = "src/MejiroGetUI/bin/$Platform/Release/$TargetFramework/win-$Platform/publish"
           if (Test-Path "mejirogetui_bin") { Remove-Item "mejirogetui_bin" -Recurse -Force }
           New-Item "mejirogetui_bin" -ItemType Directory | Out-Null
           Get-ChildItem $PublishDir | Move-Item -Destination "mejirogetui_bin" -Force
@@ -739,7 +738,7 @@ jobs:
             throw 'DEVOLUTIONSBOT_TOKEN is not available to this job; pull requests opened with GITHUB_TOKEN would never run CI.'
           }
 
-          $Target = 'src/MejiroGetUI.Avalonia/ThirdPartyNotices'
+          $Target = 'src/MejiroGetUI/ThirdPartyNotices'
           $ReleaseVersion = '${{ needs.preflight.outputs.release-version }}'
 
           function Get-ComponentsKey([string] $Path) {

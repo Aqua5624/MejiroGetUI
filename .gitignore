@@ -85,7 +85,7 @@ src/MejiroGetUI/choco-cli/extensions/chocolatey-dotnetfx/
 
 *.user
 /src/MejiroGetUI/Generated Files
-/src/MejiroGetUI.Avalonia/Infrastructure/Generated Files
+/src/MejiroGetUI/Infrastructure/Generated Files
 /InstallerExtras/MsiCreator/.vs/MsiInstallerWrapper/CopilotIndices
 /InstallerExtras/MsiCreator/.vs
 InstallerExtras/MsiCreator/setup.exe
@@ -99,4 +99,4 @@ src/MejiroGetUI.v3.ncrunchsolution
 
 # macOS Finder metadata
 .DS_Store
-/src/MejiroGetUI.Avalonia/Generated Files
+/src/MejiroGetUI/Generated Files

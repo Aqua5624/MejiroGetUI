@@ -28,12 +28,12 @@ $NoticesPath = Join-Path $OutputDir 'THIRD-PARTY-NOTICES.txt'
 Remove-Item -LiteralPath $NoticesPath, ([IO.Path]::ChangeExtension($NoticesPath, '.json')) -ErrorAction SilentlyContinue
 
 if (-not $DepsJson) {
-    $DepsJson = Get-ChildItem (Join-Path $RepoRoot 'src/MejiroGetUI.Avalonia/bin') -Recurse -File -Filter 'MejiroGetUI.deps.json' |
+    $DepsJson = Get-ChildItem (Join-Path $RepoRoot 'src/MejiroGetUI/bin') -Recurse -File -Filter 'MejiroGetUI.deps.json' |
         Where-Object { $_.Directory.Name -eq $RuntimeIdentifier -and $_.FullName -match '[\\/]Release[\\/]' } |
         Sort-Object LastWriteTimeUtc -Descending |
         Select-Object -First 1 -ExpandProperty FullName
     if (-not $DepsJson) {
-        throw "No Release MejiroGetUI.deps.json found for $RuntimeIdentifier under src/MejiroGetUI.Avalonia/bin. Build or publish MejiroGetUI for that runtime first."
+        throw "No Release MejiroGetUI.deps.json found for $RuntimeIdentifier under src/MejiroGetUI/bin. Build or publish MejiroGetUI for that runtime first."
     }
 }
 

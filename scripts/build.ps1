@@ -41,7 +41,7 @@ $ErrorActionPreference = 'Stop'
 $RepoRoot = Resolve-Path (Join-Path $PSScriptRoot "..")
 $SrcDir = Join-Path $RepoRoot "src"
 $WindowsSolution = Join-Path $SrcDir "MejiroGetUI.Windows.slnx"
-$PublishProject = Join-Path $SrcDir "MejiroGetUI.Avalonia" "MejiroGetUI.Avalonia.csproj"
+$PublishProject = Join-Path $SrcDir "MejiroGetUI" "MejiroGetUI.csproj"
 $BinDir = Join-Path $RepoRoot "mejirogetui_bin"
 $BuildPropsPath = Join-Path $SrcDir "Directory.Build.props"
 [xml] $BuildProps = Get-Content $BuildPropsPath
@@ -53,7 +53,7 @@ if ([string]::IsNullOrWhiteSpace($PortableTargetFramework) -or [string]::IsNullO
 }
 
 $TargetFramework = "$PortableTargetFramework-windows$WindowsTargetPlatformVersion"
-$PublishDir = Join-Path $SrcDir "MejiroGetUI.Avalonia" "bin" $Platform $Configuration $TargetFramework "win-$Platform" "publish"
+$PublishDir = Join-Path $SrcDir "MejiroGetUI" "bin" $Platform $Configuration $TargetFramework "win-$Platform" "publish"
 
 # --- Version stamping ---
 if ($Version) {
@@ -82,7 +82,7 @@ dotnet clean $WindowsSolution -v m --nologo /p:Platform=$Platform
 
 dotnet publish $PublishProject /noLogo /p:Configuration=$Configuration /p:Platform=$Platform -p:RuntimeIdentifier=win-$Platform --ignore-failed-sources -v m
 if ($LASTEXITCODE -ne 0) {
-    throw "dotnet publish Avalonia failed with exit code $LASTEXITCODE"
+    throw "dotnet publish WinUI failed with exit code $LASTEXITCODE"
 }
 
 # --- Stage binaries ---

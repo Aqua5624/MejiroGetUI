@@ -48,4 +48,4 @@ translations:
 
 appearance:
   - changed-files:
-      - any-glob-to-any-file: src/MejiroGetUI.Avalonia/Assets/Styles/**
+      - any-glob-to-any-file: src/MejiroGetUI/Themes/**

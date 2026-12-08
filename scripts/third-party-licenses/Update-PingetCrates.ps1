@@ -32,7 +32,7 @@ $packageReference = 'Devolutions.Pinget.Cli.Rust'
 
 if (-not $Version)
 {
-    $project = Get-Content (Join-Path $repoRoot 'src/MejiroGetUI.Avalonia/MejiroGetUI.Avalonia.csproj') -Raw
+    $project = Get-Content (Join-Path $repoRoot 'src/MejiroGetUI/MejiroGetUI.csproj') -Raw
     if ($project -notmatch "Include=`"$([regex]::Escape($packageReference))`"\s+Version=`"([^`"]+)`"") { throw "No $packageReference reference found." }
     $Version = $Matches[1]
 }

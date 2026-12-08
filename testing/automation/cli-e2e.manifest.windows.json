@@ -1,8 +1,8 @@
 {
   "name": "windows-headless-ipc",
   "daemon": {
-    "kind": "avalonia-dll",
-    "project": "MejiroGetUI.Avalonia\\MejiroGetUI.Avalonia.csproj",
+    "kind": "windows-exe",
+    "project": "MejiroGetUI\\MejiroGetUI.csproj",
     "assemblyName": "MejiroGetUI"
   },
   "transport": {

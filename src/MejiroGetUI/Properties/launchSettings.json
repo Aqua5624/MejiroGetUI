@@ -1,0 +1,11 @@
+{
+  "profiles": {
+    "MejiroGetUI (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "MejiroGetUI (Unpackaged)": {
+      "commandName": "Project",
+      "commandLineArgs": ""
+    }
+  }
+}
