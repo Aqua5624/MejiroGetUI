@@ -1,0 +1,35 @@
+<Project>
+    <!-- MejiroGetUI.Tui.Tests references the WinUI host app so the built
+         MejiroGetUI.exe lands next to the test assembly (TuiProcessHost launches
+         it). That makes the Windows App SDK's MrtCore.PriGen.targets redefine
+         CopyLocalFilesOutputGroup in this project with a version that calls
+         Microsoft.Build.AppxPackage.RemovePayloadDuplicates — a task assembly
+         that ships with Visual Studio, not with the standalone .NET SDK used
+         by CI (MSB4062). Replace it, for this project only, with the plain
+         Microsoft.Build.Msix.Packaging version of the same output group, which
+         returns the same copy-local items without the AppxPackage tasks. -->
+    <Target Name="CopyLocalFilesOutputGroup"
+            Condition="'$(MSBuildProjectName)' == 'MejiroGetUI.Tui.Tests'"
+            DependsOnTargets="$(CopyLocalFilesOutputGroupDependsOn)"
+            Returns="@(CopyLocalFilesOutputGroupOutput)">
+        <ItemGroup>
+            <CopyLocalFilesOutputGroupOutput Include="@(ReferenceCopyLocalPaths)" Condition="'%(ReferenceCopyLocalPaths.Extension)' != '.xml' or '$(AppxCopyLocalFilesOutputGroupIncludeXmlFiles)' == 'true'">
+                <TargetPath>%(ReferenceCopyLocalPaths.DestinationSubDirectory)%(ReferenceCopyLocalPaths.Filename)%(ReferenceCopyLocalPaths.Extension)</TargetPath>
+            </CopyLocalFilesOutputGroupOutput>
+        </ItemGroup>
+        <ItemGroup>
+            <_WinmdWithImplementation Include="@(CopyLocalFilesOutputGroupOutput)" Condition="'%(CopyLocalFilesOutputGroupOutput.Extension)' == '.winmd' AND '%(CopyLocalFilesOutputGroupOutput.Filename)' != 'platform' AND '%(CopyLocalFilesOutputGroupOutput.Implementation)' != ''" />
+            <_WinmdWithImplementationTargetPath Include="@(_WinmdWithImplementation->'%(DestinationSubDirectory)%(Implementation)')">
+                <OriginalItemSpec>%(Identity)</OriginalItemSpec>
+            </_WinmdWithImplementationTargetPath>
+            <_CopyLocalFilesOutputGroupOutputTargetPath Include="@(CopyLocalFilesOutputGroupOutput->'%(TargetPath)')" />
+            <_WinmdSatifiedImplementation Include="@(_WinmdWithImplementationTargetPath)" Condition="'@(_WinmdWithImplementationTargetPath)' == '@(_CopyLocalFilesOutputGroupOutputTargetPath)' AND '%(Identity)' != ''" />
+            <_WinmdWithImplementation Remove="@(_WinmdSatifiedImplementation->'%(OriginalItemSpec)')" />
+        </ItemGroup>
+        <ItemGroup>
+            <CopyLocalFilesOutputGroupOutput Include="%(_WinmdWithImplementation.RootDir)%(_WinmdWithImplementation.Directory)%(_WinmdWithImplementation.Implementation)">
+                <TargetPath>%(_WinmdWithImplementation.DestinationSubDirectory)%(_WinmdWithImplementation.Implementation)</TargetPath>
+            </CopyLocalFilesOutputGroupOutput>
+        </ItemGroup>
+    </Target>
+</Project>
