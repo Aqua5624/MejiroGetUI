@@ -1,3 +1,10 @@
+> [!IMPORTANT]
+> **個人用フォークです — Personal-use fork**
+>
+> このリポジトリは作者個人が使うために fork したものです。Issue や Pull Request をいただいても、対応や修正は行いません。公式の UniGetUI は [Devolutions/UniGetUI](https://github.com/Devolutions/UniGetUI) をご利用ください。
+>
+> This repository is a personal-use fork of UniGetUI. Issues and pull requests will not be addressed or fixed. For the official UniGetUI, see [Devolutions/UniGetUI](https://github.com/Devolutions/UniGetUI).
+
 # WARNING: **wingetui<sub>•</sub>com** and **mejirogetui<sub>•</sub>com** are fake websites hosted by a third-party. please do NOT trust them
 <br>
 
