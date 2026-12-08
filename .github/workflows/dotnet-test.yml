@@ -84,7 +84,7 @@ jobs:
       # Keep test hosts serial: several suites share on-disk settings and package-manager state.
       # The TRX logger keeps per-test failure messages available as an artifact;
       # the console log runs at verbosity q and does not include them.
-      run: dotnet test MejiroGetUI.Windows.slnx --no-build --no-restore --verbosity q --nologo /p:Platform=x64 /m:1 --logger "trx;LogFileName=test-results.trx" --results-directory ${{ runner.temp }}/test-results
+      run: dotnet test MejiroGetUI.Windows.slnx --no-build --no-restore --verbosity q --nologo /p:Platform=x64 /m:1 --logger trx --results-directory ${{ runner.temp }}/test-results
 
     - name: Upload test results
       if: failure()
