@@ -20,6 +20,11 @@ on:
         required: false
         type: number
         default: 1
+      fork-revision:
+        description: 'Fork revision for stable builds (1 = -M, 2 = -M2, ...)'
+        required: false
+        type: number
+        default: 1
       draft-release:
         description: 'Create the GitHub Release as a draft'
         required: true
@@ -117,8 +122,13 @@ jobs:
               $ReleaseChannel = "Beta"
             }
             'stable' {
-              # MejiroGetUI fork convention: same numbers as upstream, with a -M suffix.
-              $PrereleaseSuffix = "-M"
+              # MejiroGetUI fork convention: same numbers as upstream, with a -M suffix;
+              # later builds of the same base version bump the fork revision (-M2, -M3, ...).
+              $ForkRevision = 0
+              if (-not [int]::TryParse('${{ inputs.fork-revision }}', [ref]$ForkRevision) -or $ForkRevision -lt 1) {
+                $ForkRevision = 1
+              }
+              $PrereleaseSuffix = if ($ForkRevision -le 1) { "-M" } else { "-M$ForkRevision" }
               $IsPrerelease = $false
               $ReleaseChannel = "Current"
             }
