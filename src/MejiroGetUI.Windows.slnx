@@ -152,14 +152,6 @@
       <Platform Solution="*|arm64" Project="arm64" />
       <Platform Solution="*|x64" Project="x64" />
     </Project>
-    <Project Path="MejiroGetUI.PackageEngine.Managers.Homebrew/MejiroGetUI.PackageEngine.Managers.Homebrew.csproj">
-      <Platform Solution="*|arm64" Project="arm64" />
-      <Platform Solution="*|x64" Project="x64" />
-    </Project>
-    <Project Path="MejiroGetUI.PackageEngine.Managers.MacPkg/MejiroGetUI.PackageEngine.Managers.MacPkg.csproj">
-      <Platform Solution="*|arm64" Project="arm64" />
-      <Platform Solution="*|x64" Project="x64" />
-    </Project>
     <Project Path="MejiroGetUI.PackageEngine.Operations/MejiroGetUI.PackageEngine.Operations.csproj">
       <Platform Solution="*|arm64" Project="arm64" />
       <Platform Solution="*|x64" Project="x64" />
@@ -186,10 +178,6 @@
     </Project>
   </Folder>
   <Folder Name="/MejiroGetUI.PackageEngine/Managers/">
-    <Project Path="MejiroGetUI.PackageEngine.Managers.Apt/MejiroGetUI.PackageEngine.Managers.Apt.csproj">
-      <Platform Solution="*|arm64" Project="arm64" />
-      <Platform Solution="*|x64" Project="x64" />
-    </Project>
     <Project Path="MejiroGetUI.PackageEngine.Managers.Bun/MejiroGetUI.PackageEngine.Managers.Bun.csproj">
       <Platform Solution="*|arm64" Project="arm64" />
       <Platform Solution="*|x64" Project="x64" />
@@ -202,23 +190,11 @@
       <Platform Solution="*|arm64" Project="arm64" />
       <Platform Solution="*|x64" Project="x64" />
     </Project>
-    <Project Path="MejiroGetUI.PackageEngine.Managers.Dnf/MejiroGetUI.PackageEngine.Managers.Dnf.csproj">
-      <Platform Solution="*|arm64" Project="arm64" />
-      <Platform Solution="*|x64" Project="x64" />
-    </Project>
     <Project Path="MejiroGetUI.PackageEngine.Managers.Dotnet/MejiroGetUI.PackageEngine.Managers.Dotnet.csproj">
       <Platform Solution="*|arm64" Project="arm64" />
       <Platform Solution="*|x64" Project="x64" />
     </Project>
     <Project Path="MejiroGetUI.PackageEngine.Managers.Npm/MejiroGetUI.PackageEngine.Managers.Npm.csproj">
-      <Platform Solution="*|arm64" Project="arm64" />
-      <Platform Solution="*|x64" Project="x64" />
-    </Project>
-    <Project Path="MejiroGetUI.PackageEngine.Managers.Pacman/MejiroGetUI.PackageEngine.Managers.Pacman.csproj">
-      <Platform Solution="*|arm64" Project="arm64" />
-      <Platform Solution="*|x64" Project="x64" />
-    </Project>
-    <Project Path="MejiroGetUI.PackageEngine.Managers.Aur/MejiroGetUI.PackageEngine.Managers.Aur.csproj">
       <Platform Solution="*|arm64" Project="arm64" />
       <Platform Solution="*|x64" Project="x64" />
     </Project>
@@ -235,14 +211,6 @@
       <Platform Solution="*|x64" Project="x64" />
     </Project>
     <Project Path="MejiroGetUI.PackageEngine.Managers.Scoop/MejiroGetUI.PackageEngine.Managers.Scoop.csproj">
-      <Platform Solution="*|arm64" Project="arm64" />
-      <Platform Solution="*|x64" Project="x64" />
-    </Project>
-    <Project Path="MejiroGetUI.PackageEngine.Managers.Snap/MejiroGetUI.PackageEngine.Managers.Snap.csproj">
-      <Platform Solution="*|arm64" Project="arm64" />
-      <Platform Solution="*|x64" Project="x64" />
-    </Project>
-    <Project Path="MejiroGetUI.PackageEngine.Managers.Flatpak/MejiroGetUI.PackageEngine.Managers.Flatpak.csproj">
       <Platform Solution="*|arm64" Project="arm64" />
       <Platform Solution="*|x64" Project="x64" />
     </Project>

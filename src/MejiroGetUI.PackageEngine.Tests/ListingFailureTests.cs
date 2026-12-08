@@ -2,10 +2,7 @@ using MejiroGetUI.Core.Classes;
 using MejiroGetUI.Core.Data;
 using MejiroGetUI.PackageEngine.Classes.Manager.ManagerHelpers;
 using MejiroGetUI.PackageEngine.Interfaces;
-using MejiroGetUI.PackageEngine.Managers.AptManager;
-using MejiroGetUI.PackageEngine.Managers.DnfManager;
 using MejiroGetUI.PackageEngine.Managers.InstallerFeeds;
-using MejiroGetUI.PackageEngine.Managers.PacmanManager;
 using MejiroGetUI.PackageEngine.Managers.VcpkgManager;
 using MejiroGetUI.PackageEngine.PackageClasses;
 using MejiroGetUI.PackageEngine.Tests.Infrastructure.Fakes;
@@ -46,13 +43,6 @@ public sealed class ListingFailureTests : IDisposable
             ExecutablePath = FailingCommandScript.Create(_testRoot, exitCode, stderr),
             ExecutableCallArgs = "",
         };
-
-    private sealed class ListingApt : Apt
-    {
-        public IReadOnlyList<Package> ListInstalled() => GetInstalledPackages_UnSafe();
-
-        public IReadOnlyList<Package> ListUpdates() => GetAvailableUpdates_UnSafe();
-    }
 
     private sealed class ListingVcpkg : Vcpkg
     {
@@ -251,18 +241,6 @@ public sealed class ListingFailureTests : IDisposable
 #endif
 
     [Fact]
-    public void AFailingAptListingIsAFailedListingRatherThanAnEmptyOne()
-    {
-        var apt = new ListingApt { Status = FailingStatus(100, "Could not open lock file") };
-
-        Assert.Empty(apt.ListInstalled());
-        Assert.Empty(apt.ListUpdates());
-        using var scope = PackageListingScope.EnterListingOnly();
-        Assert.Throws<InvalidOperationException>(apt.ListInstalled);
-        Assert.Throws<InvalidOperationException>(apt.ListUpdates);
-    }
-
-    [Fact]
     public void AFailingVcpkgListingIsAFailedListingRatherThanAnEmptyOne()
     {
         var vcpkg = new ListingVcpkg { Status = FailingStatus(1, "Could not locate a manifest") };
@@ -272,25 +250,6 @@ public sealed class ListingFailureTests : IDisposable
         using var scope = PackageListingScope.EnterListingOnly();
         Assert.Throws<InvalidOperationException>(vcpkg.ListInstalled);
         Assert.Throws<InvalidOperationException>(vcpkg.ListUpdates);
-    }
-
-    [Fact]
-    public void NormalAptListingKeepsRowsFromAFailedCommandButListingOnlyFails()
-    {
-        var apt = new ListingApt
-        {
-            Status = new ManagerStatus
-            {
-                Found = true,
-                ExecutablePath = FailingCommandScript.Create(
-                    _testRoot, 100, "repository failed", "git/stable 2.45.0 amd64 [installed]"),
-                ExecutableCallArgs = "",
-            },
-        };
-
-        Assert.Equal("git", Assert.Single(apt.ListInstalled()).Id);
-        using var scope = PackageListingScope.EnterListingOnly();
-        Assert.Throws<InvalidOperationException>(apt.ListInstalled);
     }
 
     [Theory]
@@ -327,27 +286,6 @@ public sealed class ListingFailureTests : IDisposable
         Assert.Equal(0, manager.AttemptFastRepairCalls);
     }
 
-    [Theory]
-    [InlineData(0, "", 0, false)]
-    [InlineData(100, "", 3, true)]
-    [InlineData(1, "Error: No matching Packages to list\n", 0, false)]
-    [InlineData(1, "No matching packages to list\n", 2, true)]
-    [InlineData(1, "Error: Failed to download metadata for repo 'fedora'\n", 0, true)]
-    public void DnfOnlyAcceptsNoMatchingPackagesAsAnEmptyListing(int exitCode, string stderr, int parsed, bool failed)
-    {
-        Assert.Equal(failed, Dnf.IsListingFailure(exitCode, stderr, parsed));
-    }
-
-    [Theory]
-    [InlineData(1, 0, "", 0)]
-    [InlineData(1, 0, "warning: database file for 'extra' does not exist\n", 0)]
-    [InlineData(1, 0, "error: failed to init transaction (unable to lock database)\n", 1)]
-    [InlineData(1, 2, "", 1)]
-    [InlineData(0, 4, "", 0)]
-    public void PacmanOnlyAcceptsAnExitCodeOfOneWithNothingFoundAndNoError(int exitCode, int count, string stderr, int expected)
-    {
-        Assert.Equal(expected, Pacman.ListingExitCode(exitCode, count, stderr));
-    }
 }
 
 [CollectionDefinition(Name, DisableParallelization = true)]

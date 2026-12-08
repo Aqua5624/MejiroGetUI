@@ -61,8 +61,8 @@ macOS, the first terminal emulator MejiroGetUI finds on Linux).
 | [Homebrew](#homebrew) | | Yes | Yes |
 | [Apt](#apt), [Dnf](#dnf), [Pacman](#pacman), [AUR](#aur), [Snap](#snap), [Flatpak](#flatpak) | | | [Depends on the distribution](#linux-distributions) |
 
-Installer packages published by your organization (`.msi`, `.exe`, `.pkg`, `.dmg`) need no package
-manager: see [WINDOWS_INSTALLER_FEEDS.md](WINDOWS_INSTALLER_FEEDS.md) and [PKG_FEEDS.md](PKG_FEEDS.md).
+Installer packages published by your organization (`.msi`, `.exe`) need no package
+manager: see [WINDOWS_INSTALLER_FEEDS.md](WINDOWS_INSTALLER_FEEDS.md).
 
 ## WinGet
 

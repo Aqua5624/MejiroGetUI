@@ -40,20 +40,6 @@ jobs:
             daemon_publish_profile: Win-x64-NativeAot
             daemon_build_args: '-p:Platform=x64'
             manifest: testing/automation/cli-e2e.manifest.windows.json
-          - name: Linux (Avalonia)
-            os: ubuntu-latest
-            solution: MejiroGetUI.Avalonia.slnx
-            daemon_project: MejiroGetUI.Avalonia/MejiroGetUI.Avalonia.csproj
-            daemon_build_args: ''
-            manifest: testing/automation/cli-e2e.manifest.linux.json
-          - name: Linux (NativeAOT)
-            os: ubuntu-latest
-            solution: MejiroGetUI.Avalonia.slnx
-            daemon_project: MejiroGetUI.Avalonia/MejiroGetUI.Avalonia.csproj
-            daemon_publish_profile: linux-x64-NativeAot
-            daemon_build_args: ''
-            manifest: testing/automation/cli-e2e.manifest.linux-nativeaot.json
-
     name: ${{ matrix.name }}
     runs-on: ${{ matrix.os }}
     env:

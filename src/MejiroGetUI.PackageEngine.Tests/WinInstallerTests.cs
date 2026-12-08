@@ -6,7 +6,6 @@ using MejiroGetUI.Core.Tools;
 using MejiroGetUI.PackageEngine.Enums;
 using Architecture = System.Runtime.InteropServices.Architecture;
 using MejiroGetUI.PackageEngine.Managers.InstallerFeeds;
-using MejiroGetUI.PackageEngine.Managers.MacPkgManager.Internal;
 using MejiroGetUI.PackageEngine.Managers.WinInstallerManager;
 using MejiroGetUI.PackageEngine.Managers.WinInstallerManager.Internal;
 
@@ -588,9 +587,6 @@ public sealed class WinInstallerTests : IDisposable
         Assert.Equal("/S", tool.Details.InstallArguments);
         var msi = items.Single(i => i.Details.Kind == InstallerKind.Msi);
         Assert.Equal((UpgradeCode, "https://h/feed/sub/Example.msi", ProductCode), (msi.Id, msi.Location.AbsoluteUri, msi.Details.ProductCode));
-
-        var macItems = PkgFeed.ParseIndex(json, indexUrl);
-        Assert.Equal("com.example.app", macItems.Single().Id);
     }
 
     [Fact]

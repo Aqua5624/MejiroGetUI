@@ -5,11 +5,9 @@ using MejiroGetUI.PackageEngine.Interfaces;
 using MejiroGetUI.PackageEngine.Managers.BunManager;
 using MejiroGetUI.PackageEngine.Managers.CargoManager;
 using MejiroGetUI.PackageEngine.Managers.DotNetManager;
-using MejiroGetUI.PackageEngine.Managers.FlatpakManager;
-using MejiroGetUI.PackageEngine.Managers.HomebrewManager;
 using MejiroGetUI.PackageEngine.Managers.NpmManager;
 using MejiroGetUI.PackageEngine.Managers.PipManager;
-using MejiroGetUI.PackageEngine.Managers.SnapManager;
+using MejiroGetUI.PackageEngine.Managers.VcpkgManager;
 
 using MejiroGetUI.PackageEngine.PackageLoader;
 using MejiroGetUI.PackageEngine.Tests.Infrastructure.Builders;
@@ -250,11 +248,9 @@ public sealed class NewerVersionIsInstalledTests : IDisposable
     // port revision - and therefore NEWER than the base version - must keep the shared
     // numeric comparison. Getting this wrong would hide real updates on these ecosystems.
     [Theory]
-    [InlineData("homebrew", "18.4_1", "18.4", 1)]
-    [InlineData("homebrew", "18.4", "18.4_1", -1)]
-    [InlineData("homebrew", "1.2.3-4", "1.2.3", 1)]
-    [InlineData("flatpak", "1.2.3-4", "1.2.3", 1)]
-    [InlineData("snap", "1.2.3-4", "1.2.3", 1)]
+    [InlineData("vcpkg", "18.4_1", "18.4", 1)]
+    [InlineData("vcpkg", "18.4", "18.4_1", -1)]
+    [InlineData("vcpkg", "1.2.3-4", "1.2.3", 1)]
     public void CompareVersions_KeepsRevisionSemanticsOnRevisionEcosystems(
         string managerName,
         string a,
@@ -264,9 +260,7 @@ public sealed class NewerVersionIsInstalledTests : IDisposable
     {
         IPackageManager manager = managerName switch
         {
-            "homebrew" => new Homebrew(),
-            "flatpak" => new Flatpak(),
-            "snap" => new Snap(),
+            "vcpkg" => new Vcpkg(),
             _ => throw new ArgumentOutOfRangeException(nameof(managerName)),
         };
 
@@ -362,7 +356,7 @@ public sealed class NewerVersionIsInstalledTests : IDisposable
         Assert.Equal(1, Math.Sign(new Pip().CompareVersions("1.0.0-1", "1.0.0")!.Value));
 
         // Revision ecosystems keep the shared numeric reading, where -1 is also NEWER
-        Assert.Equal(1, Math.Sign(new Homebrew().CompareVersions("1.0.0-1", "1.0.0")!.Value));
+        Assert.Equal(1, Math.Sign(new Vcpkg().CompareVersions("1.0.0-1", "1.0.0")!.Value));
     }
 
     private static void InitializeLoaders()

@@ -61,34 +61,6 @@
         </ProjectReference>
     </ItemGroup>
 
-    <!-- Multi-target managers (Linux + Windows TFMs). Declared unconditionally so the graph is correct;
-         ReferenceOutputAssembly disables the /reference for the Windows inner build. -->
-    <ItemGroup>
-        <ProjectReference Include="..\MejiroGetUI.PackageEngine.Managers.Apt\MejiroGetUI.PackageEngine.Managers.Apt.csproj">
-            <ReferenceOutputAssembly Condition="'$(TargetFramework)' == '$(WindowsTargetFramework)'">false</ReferenceOutputAssembly>
-        </ProjectReference>
-        <ProjectReference Include="..\MejiroGetUI.PackageEngine.Managers.Dnf\MejiroGetUI.PackageEngine.Managers.Dnf.csproj">
-            <ReferenceOutputAssembly Condition="'$(TargetFramework)' == '$(WindowsTargetFramework)'">false</ReferenceOutputAssembly>
-        </ProjectReference>
-        <ProjectReference Include="..\MejiroGetUI.PackageEngine.Managers.Pacman\MejiroGetUI.PackageEngine.Managers.Pacman.csproj">
-            <ReferenceOutputAssembly Condition="'$(TargetFramework)' == '$(WindowsTargetFramework)'">false</ReferenceOutputAssembly>
-        </ProjectReference>
-        <ProjectReference Include="..\MejiroGetUI.PackageEngine.Managers.Aur\MejiroGetUI.PackageEngine.Managers.Aur.csproj">
-            <ReferenceOutputAssembly Condition="'$(TargetFramework)' == '$(WindowsTargetFramework)'">false</ReferenceOutputAssembly>
-        </ProjectReference>
-        <ProjectReference Include="..\MejiroGetUI.PackageEngine.Managers.Homebrew\MejiroGetUI.PackageEngine.Managers.Homebrew.csproj">
-            <ReferenceOutputAssembly Condition="'$(TargetFramework)' == '$(WindowsTargetFramework)'">false</ReferenceOutputAssembly>
-        </ProjectReference>
-        <ProjectReference Include="..\MejiroGetUI.PackageEngine.Managers.MacPkg\MejiroGetUI.PackageEngine.Managers.MacPkg.csproj">
-            <ReferenceOutputAssembly Condition="'$(TargetFramework)' == '$(WindowsTargetFramework)'">false</ReferenceOutputAssembly>
-        </ProjectReference>
-        <ProjectReference Include="..\MejiroGetUI.PackageEngine.Managers.Snap\MejiroGetUI.PackageEngine.Managers.Snap.csproj">
-            <ReferenceOutputAssembly Condition="'$(TargetFramework)' == '$(WindowsTargetFramework)'">false</ReferenceOutputAssembly>
-        </ProjectReference>
-        <ProjectReference Include="..\MejiroGetUI.PackageEngine.Managers.Flatpak\MejiroGetUI.PackageEngine.Managers.Flatpak.csproj">
-            <ReferenceOutputAssembly Condition="'$(TargetFramework)' == '$(WindowsTargetFramework)'">false</ReferenceOutputAssembly>
-        </ProjectReference>
-    </ItemGroup>
 
     <ItemGroup>
         <Compile Include="..\SharedAssemblyInfo.cs" Link="SharedAssemblyInfo.cs" />

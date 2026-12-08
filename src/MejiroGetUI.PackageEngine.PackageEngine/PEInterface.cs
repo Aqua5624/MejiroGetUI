@@ -16,15 +16,6 @@ using MejiroGetUI.PackageEngine.Managers.PowerShellManager;
 using MejiroGetUI.PackageEngine.Managers.ScoopManager;
 using MejiroGetUI.PackageEngine.Managers.WingetManager;
 using MejiroGetUI.PackageEngine.Managers.WinInstallerManager;
-#else
-using MejiroGetUI.PackageEngine.Managers.AptManager;
-using MejiroGetUI.PackageEngine.Managers.AurManager;
-using MejiroGetUI.PackageEngine.Managers.DnfManager;
-using MejiroGetUI.PackageEngine.Managers.HomebrewManager;
-using MejiroGetUI.PackageEngine.Managers.MacPkgManager;
-using MejiroGetUI.PackageEngine.Managers.PacmanManager;
-using MejiroGetUI.PackageEngine.Managers.SnapManager;
-using MejiroGetUI.PackageEngine.Managers.FlatpakManager;
 #endif
 
 namespace MejiroGetUI.PackageEngine
@@ -51,16 +42,6 @@ namespace MejiroGetUI.PackageEngine
 #endif
         public static readonly Cargo? Cargo = Create(() => new Cargo());
         public static readonly Vcpkg? Vcpkg = Create(() => new Vcpkg());
-#if !WINDOWS
-        public static readonly Apt? Apt = Create(() => new Apt());
-        public static readonly Dnf? Dnf = Create(() => new Dnf());
-        public static readonly Pacman? Pacman = Create(() => new Pacman());
-        public static readonly Aur? Aur = Create(() => new Aur());
-        public static readonly Homebrew? Homebrew = Create(() => new Homebrew());
-        public static readonly MacPkg? MacPkg = Create(() => new MacPkg());
-        public static readonly Snap? Snap = Create(() => new Snap());
-        public static readonly Flatpak? Flatpak = Create(() => new Flatpak());
-#endif
 
         public static readonly IPackageManager[] Managers = CreateManagers();
 
@@ -88,57 +69,12 @@ namespace MejiroGetUI.PackageEngine
             }
         }
 
-#if !WINDOWS
-        private static void ReloadInstalledPackagesWhenAurFinishesLate(Dictionary<IPackageManager, Task> initializeTasks)
-        {
-            if (Aur is null || !initializeTasks.TryGetValue(Aur, out Task? aurInitialization) || aurInitialization.IsCompleted)
-                return;
-
-            _ = aurInitialization.ContinueWith(
-                _ =>
-                {
-                    if (Aur.IsReady())
-                        _ = InstalledPackagesLoader.Instance.ReloadPackages();
-                },
-                CancellationToken.None,
-                TaskContinuationOptions.None,
-                TaskScheduler.Default
-            );
-        }
-#endif
-
         private static IPackageManager[] CreateManagers()
         {
             List<IPackageManager?> candidates = [Npm, Bun, Pip, Cargo, Vcpkg, DotNet, PowerShell7];
 #if WINDOWS
             candidates.InsertRange(0, [WinGet, WinInstaller, Scoop, Chocolatey]);
             candidates.Add(PowerShell);
-#else
-            candidates.Insert(0, Homebrew);
-            if (OperatingSystem.IsMacOS())
-                candidates.Insert(1, MacPkg);
-            if (OperatingSystem.IsLinux())
-            {
-                var families = ReadLinuxDistroFamilies();
-                // If /etc/os-release is unreadable, include both as a safe fallback.
-                bool unknown = families.Count == 0;
-                if (unknown || families.Contains("debian") || families.Contains("ubuntu"))
-                    candidates.Add(Apt);
-                if (unknown || families.Contains("fedora") || families.Contains("rhel") || families.Contains("centos"))
-                    candidates.Add(Dnf);
-                if (unknown || families.Contains("arch"))
-                {
-                    candidates.Add(Pacman);
-                    candidates.Add(Aur);
-                    if (Pacman is not null && Aur is not null)
-                        Pacman.ForeignPackagesListedElsewhere = Aur.IsReady;
-                }
-                if (unknown || families.Contains("ubuntu") || families.Contains("debian") || families.Contains("fedora") || families.Contains("arch"))
-                {
-                    candidates.Add(Snap);
-                    candidates.Add(Flatpak);
-                }
-            }
 #endif
             List<IPackageManager> managers = [];
             foreach (IPackageManager? manager in candidates)
@@ -184,18 +120,10 @@ namespace MejiroGetUI.PackageEngine
                 if (!ManagersMegaTask.Wait(TimeSpan.FromSeconds(ManagerLoadTimeout)))
                 {
                     Logger.Warn("Timeout: Not all package managers have finished initializing.");
-#if !WINDOWS
-                    ReloadInstalledPackagesWhenAurFinishesLate(initializeTasks);
-#endif
                 }
 
                 _ = InstalledPackagesLoader.Instance.ReloadPackages();
                 _ = UpgradablePackagesLoader.Instance.ReloadPackages();
-#if !WINDOWS
-                // Re-run any search that was triggered before all managers were ready,
-                // so results from managers that finished initializing late are included.
-                _ = DiscoverablePackagesLoader.Instance.ReloadPackages();
-#endif
             }
             catch (Exception ex)
             {
@@ -209,27 +137,6 @@ namespace MejiroGetUI.PackageEngine
             }
         }
 
-#if !WINDOWS
-        [System.Runtime.Versioning.SupportedOSPlatform("linux")]
-        private static HashSet<string> ReadLinuxDistroFamilies()
-        {
-            var families = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-            try
-            {
-                foreach (var line in File.ReadLines("/etc/os-release"))
-                {
-                    if (!line.StartsWith("ID=", StringComparison.Ordinal) &&
-                        !line.StartsWith("ID_LIKE=", StringComparison.Ordinal))
-                        continue;
-                    var value = line[(line.IndexOf('=') + 1)..].Trim('"');
-                    foreach (var token in value.Split(' ', StringSplitOptions.RemoveEmptyEntries))
-                        families.Add(token);
-                }
-            }
-            catch { /* /etc/os-release not readable — caller will use fallback */ }
-            return families;
-        }
-#endif
     }
 
     public class PackageBundlesLoader_I : PackageBundlesLoader

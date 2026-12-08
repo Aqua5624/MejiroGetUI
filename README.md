@@ -8,7 +8,7 @@
 
 ## <img src="media/icon.png" height="40"> MejiroGetUI
 
-MejiroGetUI is a personal fork of [UniGetUI](https://github.com/Devolutions/UniGetUI): a Windows-first, intuitive GUI for the most common CLI package managers on Windows 10 and 11. Cross-platform builds for macOS and Linux also exist upstream, with support for package managers including [WinGet](https://learn.microsoft.com/en-us/windows/package-manager/), [Scoop](https://scoop.sh/), [Chocolatey](https://chocolatey.org/), [Homebrew](https://brew.sh/), [APT](https://wiki.debian.org/Apt), [DNF](https://dnf.readthedocs.io/), [Pacman](https://wiki.archlinux.org/title/Pacman), [Flatpak](https://flatpak.org/), [Snap](https://snapcraft.io/), [pip](https://pypi.org/), [npm](https://www.npmjs.com/), [Bun](https://bun.sh/), [.NET Tool](https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-tool-install), [PowerShell Gallery](https://www.powershellgallery.com/), and more.
+MejiroGetUI is a personal fork of [UniGetUI](https://github.com/Devolutions/UniGetUI): an intuitive GUI for the most common CLI package managers on Windows 10 and 11, with support for package managers including [WinGet](https://learn.microsoft.com/en-us/windows/package-manager/), [Scoop](https://scoop.sh/), [Chocolatey](https://chocolatey.org/), [pip](https://pypi.org/), [npm](https://www.npmjs.com/), [Bun](https://bun.sh/), [Cargo](https://doc.rust-lang.org/cargo/), [vcpkg](https://vcpkg.io/), [.NET Tool](https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-tool-install), [PowerShell Gallery](https://www.powershellgallery.com/), and more.
 
 With MejiroGetUI, you can discover, install, update, and uninstall software from multiple package managers through one interface.
 
@@ -18,6 +18,7 @@ With MejiroGetUI, you can discover, install, update, and uninstall software from
 
 This fork is based on the upstream v2026.3.6 core, with the following changes:
 
+- **Windows-only** — macOS and Linux support has been removed: the Homebrew, APT, DNF, Pacman, AUR, Flatpak, Snap and macOS `.pkg` managers, the macOS/Linux packaging, and their CI jobs are gone.
 - **Classic WinUI 3 interface** — the Avalonia desktop UI has been removed completely. The WinUI 3 interface from UniGetUI 2026.2.1 is being restored as the main UI, and a second WPF + Material Design interface is planned alongside it. The terminal UI (`tui` command) is kept.
 - **No telemetry** — the telemetry component has been removed entirely. MejiroGetUI does not send usage data anywhere.
 - **Own identity** — the app, its data folders, installer identity and self-update channel are MejiroGetUI's own. Self-update checks point at this repository's releases, never at upstream's. Settings and data are migrated from an existing UniGetUI installation on first run.
@@ -43,7 +44,7 @@ Once released, MejiroGetUI will update itself from this repository's GitHub Rele
 
 ## Features
 
-- Install, update, and remove software from your system easily at one click: MejiroGetUI combines packages from the most used package managers for your platform, including WinGet, Chocolatey, Scoop, Homebrew, APT, DNF, Pacman, Flatpak, Snap, Pip, npm, Bun, and .NET Tool.
+- Install, update, and remove software from your system easily at one click: MejiroGetUI combines packages from the most used Windows package managers, including WinGet, Chocolatey, Scoop, Pip, npm, Bun, Cargo, vcpkg, and .NET Tool.
 - Discover new packages and filter them to easily find the package you want.
 - View detailed metadata about any package before installing it. Get the direct download URL or the name of the publisher, as well as the size of the download.
 - Easily bulk-install, update, or uninstall multiple packages at once selecting multiple packages before performing an operation.
@@ -64,9 +65,9 @@ Once released, MejiroGetUI will update itself from this repository's GitHub Rele
 
 **NOTE:** All package managers do support basic install, update, and uninstall processes, as well as checking for updates, finding new packages, and retrieving details from a package.
 
-MejiroGetUI loads package managers based on the current platform. Windows builds include WinGet, Scoop, Chocolatey, Windows PowerShell, PowerShell 7, npm, Bun, pip, Cargo, .NET Tool, and vcpkg. macOS and Linux builds include Homebrew, PowerShell 7, npm, Bun, pip, Cargo, .NET Tool, and vcpkg; Linux builds also include distro-aware support for APT, DNF, Pacman, Snap, and Flatpak where applicable.
+MejiroGetUI includes WinGet, Scoop, Chocolatey, Windows PowerShell, PowerShell 7, npm, Bun, pip, Cargo, .NET Tool, and vcpkg, plus the Windows installer-feed manager for `.exe`/`.msi` catalog feeds.
 
-Every platform also includes the optional **Agent Skills** extension (off by default), which manages skills and plugins for coding agents such as Claude Code, GitHub Copilot, Cursor, and Codex from sources you add. See **Settings > Extensions > Agent Skills** in the app.
+It also includes the optional **Agent Skills** extension (off by default), which manages skills and plugins for coding agents such as Claude Code, GitHub Copilot, Cursor, and Codex from sources you add. See **Settings > Extensions > Agent Skills** in the app.
 
 ![image](media/supported-managers.svg)
 
@@ -116,7 +117,7 @@ Since MejiroGetUI is open source and safe to use, whitelist the app in the setti
 
 **Q: Are packages from third-party package managers safe?**<br>
 
-A: MejiroGetUI and the package-manager maintainers aren't responsible for every package available for download. Packages are provided by third parties and can theoretically be compromised, regardless of whether they come from WinGet, Scoop, Chocolatey, Homebrew, APT, DNF, Pacman, Flatpak, Snap, or another source.
+A: MejiroGetUI and the package-manager maintainers aren't responsible for every package available for download. Packages are provided by third parties and can theoretically be compromised, regardless of whether they come from WinGet, Scoop, Chocolatey, or another source.
 
 Some package managers and repositories implement checks to mitigate the risks of downloading malware. Even so, it's recommended that you only download software from trusted publishers.
 

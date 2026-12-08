@@ -2,8 +2,7 @@
 
 The software catalog can offer apps that no package manager carries: an administrator publishes
 the vendor's `.exe` or `.msi` unchanged, and users install, update and uninstall it from the
-**Software Catalog** page. This is the Windows counterpart of the macOS feeds described in
-[PKG_FEEDS.md](PKG_FEEDS.md), and one feed folder can serve both.
+**Software Catalog** page.
 
 For most installers there is nothing to write. MejiroGetUI reads each file's identity, version and
 silent switches from the file itself, then looks for the app in **Apps and Features** (the

@@ -1,19 +1,11 @@
 using System.Reflection;
 using System.Text.RegularExpressions;
 using MejiroGetUI.PackageEngine.ManagerClasses.Manager;
-using MejiroGetUI.PackageEngine.Managers.AptManager;
-using MejiroGetUI.PackageEngine.Managers.AurManager;
 using MejiroGetUI.PackageEngine.Managers.BunManager;
 using MejiroGetUI.PackageEngine.Managers.CargoManager;
-using MejiroGetUI.PackageEngine.Managers.DnfManager;
 using MejiroGetUI.PackageEngine.Managers.DotNetManager;
-using MejiroGetUI.PackageEngine.Managers.FlatpakManager;
-using MejiroGetUI.PackageEngine.Managers.HomebrewManager;
-using MejiroGetUI.PackageEngine.Managers.MacPkgManager;
 using MejiroGetUI.PackageEngine.Managers.NpmManager;
-using MejiroGetUI.PackageEngine.Managers.PacmanManager;
 using MejiroGetUI.PackageEngine.Managers.PipManager;
-using MejiroGetUI.PackageEngine.Managers.SnapManager;
 using MejiroGetUI.PackageEngine.Managers.VcpkgManager;
 #if WINDOWS
 using MejiroGetUI.PackageEngine.Managers.ChocolateyManager;
@@ -33,7 +25,6 @@ public class ManagerSetupGuideTests
     private static readonly Lazy<PackageManager[]> Managers = new(() =>
     [
         new Npm(), new Bun(), new Pip(), new Cargo(), new Vcpkg(), new DotNet(),
-        new Homebrew(), new MacPkg(), new Apt(), new Dnf(), new Pacman(), new Aur(), new Snap(), new Flatpak(),
 #if WINDOWS
         new WinGet(), new Scoop(), new Chocolatey(), new WinInstaller(), new PowerShell(), new PowerShell7(),
 #endif
@@ -133,20 +124,6 @@ public class ManagerSetupGuideTests
             if (command is not null)
                 Assert.Contains(command, guide);
         }
-    }
-
-    [Theory]
-    [InlineData("Homebrew")]
-    [InlineData("Pkg")]
-    [InlineData("Apt")]
-    [InlineData("Dnf")]
-    [InlineData("Pacman")]
-    [InlineData("AUR")]
-    [InlineData("Snap")]
-    [InlineData("Flatpak")]
-    public void ManagersThatDoNotRunOnWindowsOfferNoWindowsCommand(string name)
-    {
-        Assert.Null(Manager(name).Properties.InstallCommands.Windows);
     }
 
 #if WINDOWS

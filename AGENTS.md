@@ -165,48 +165,7 @@ retried against a fabricated V2 endpoint. V2-only feeds never enter the V3 path 
 V3 has no `IsLatestVersion`, so the client picks "latest" itself using the comparator described
 in the next section.
 
-## macOS installer packages (.pkg, .dmg and .zip)
-
-`MejiroGetUI.PackageEngine.Managers.MacPkg` (id `pkg`, macOS only) installs IT-published `.pkg` and
-`.dmg` files through the Software Catalog; the administrator workflow is in `docs/PKG_FEEDS.md`.
-Its format-agnostic parts live in the shared feed project described in the next section.
-
-- Its sources are not added from the UI: each catalog of the machine-wide `SoftwareCatalog.json`
-  that has a `pkgFeed` declares one, named by the catalog's id and shown by its name
-  (`CatalogFeeds`, `InstallerFeedSource`), with `Sources.CanBeEdited` false. The catalog page
-  then lists every package of that feed in the catalog (`SoftwareCatalogViewModel.ExpandPkgFeedsAsync`).
-- A feed is a `file:` folder whose `.pkg` files are read directly, or an `https:` folder read through
-  the `index.json` that `mejirogetui pkg-index <folder>` writes (`PkgIndexCommand`, an `IFeedIndexer`).
-- Identity comes from the file itself: for a `.pkg`, `XarArchive` + `PkgMetadata` (the first
-  component of a Distribution, else `PackageInfo`, plus its outermost app); for a `.dmg`,
-  `DiskImage` mounts it read-only and reads the app at its root. Installed state comes from
-  `pkgutil` receipts (`PkgReceipts`), else from that app being in place under its bundle id (`AppBundle`).
-- Icons come from the app too: a `.dmg`'s app, or the app's `Info.plist` and `.icns` found in one
-  forward pass through a `.pkg` payload (`PkgPayload`, gzip'd odc cpio). They are converted with
-  `sips` once per file version into the icon cache; the manager sets `SupportsCustomPackageIcons`,
-  without which the base `GetIcon` never asks it.
-- Installs run in-process (`IManagedPackageOperationHelper`): stage a private copy, verify the
-  index hash, the package identity and its Gatekeeper verdict (`spctl --assess`, waived only by a
-  catalog's `allowUnsignedPackages`), then `installer -pkg`, or `ditto` of a `.dmg`'s app into
-  `/Applications`, as root through `osascript ... with administrator privileges`. Every tool is run
-  through `Tool`, which drains both pipes. `ManagerCapabilities.CanUninstall` is false, and the UI
-  refuses uninstalls for such managers; `InstalledPackagesKeepTheirSource` is false (as for
-  Chocolatey), so catalogs sharing a feed all see its installed packages.
-- A `.dmg` may hold one app or one `.pkg` (`WrapsPackage`, recognized by receipt); a `.zip` holds one
-  app, read with `ZipApp` and extracted with `ditto`. `PkgInstaller.PrepareAsync` stages and checks
-  every kind and returns the one root command to run.
-- `mejirogetui pkg-helper` (`PkgHelperCommand`) is an optional root LaunchDaemon on a Unix socket. A
-  client sends only catalog id, package id and version (`PkgHelperClient`); the helper resolves the
-  feed itself from the catalog, refuses paths standard users could change (`TrustedPath`), then
-  runs the same `PrepareAsync`. Installs fall back to the administrator prompt when it is absent.
-- Behind the prompt, a MejiroGetUI that standard users cannot replace runs itself as root
-  (`pkg-helper install-item`, `PkgElevatedInstall`), so staging and checks happen where the user's
-  own processes cannot swap the package; only an unprotected build (such as a dev build) checks it
-  before the prompt instead.
-- The Catalog Editor's **Package feed** dialog (`PkgFeedEditor`, `PkgFeedEditorViewModel`) edits
-  `pkgFeed`/`allowUnsignedPackages` and previews a feed through `PkgFeedInspector`.
-
-## Installer feeds shared by macOS and Windows
+## Installer feeds
 
 `MejiroGetUI.PackageEngine.Managers.Generic.InstallerFeeds` holds what does not depend on the file
 format: the catalog's feed declarations (`CatalogFeeds`), feed locations and index path checks
@@ -214,16 +173,16 @@ format: the catalog's feed declarations (`CatalogFeeds`), feed locations and ind
 the `index.json` schema (`FeedIndex`), sources (`InstallerFeedSource`, `InstallerFeedSourceHelper`),
 staging (`FeedStaging`) and the `pkg-index` command (`FeedIndexCommand` over an `IFeedIndexer`).
 
-One `pkgFeed` and one `index.json` serve both platforms. macOS entries stay under `packages`, the
-key older Macs read in full, and Windows entries go under `windowsPackages`, which they ignore, so a
-Mac never lists an installer it cannot run, whatever its release. Each reader also refuses entries
-whose file extension it does not own. `pkg-index` writes its own platform's list and keeps the other
-one while its files still hash the same, so a mixed folder is indexed by running it once on each.
+One `pkgFeed` and one `index.json` serve the Windows installer feeds. The index keeps two keys:
+`packages` (entries written by the removed macOS reader; the Windows indexer preserves them while
+their files still hash the same) and `windowsPackages`. The reader refuses entries whose file
+extension it does not own. `pkg-index` writes the Windows list and keeps the other key's entries
+while their files still hash the same.
 
 ## Windows installer packages (.exe and .msi)
 
-`MejiroGetUI.PackageEngine.Managers.WinInstaller` (id `installer`, Windows only) is the Windows
-counterpart of `pkg`; the administrator workflow is in `docs/WINDOWS_INSTALLER_FEEDS.md`.
+`MejiroGetUI.PackageEngine.Managers.WinInstaller` (id `installer`) installs catalog-published
+`.exe` and `.msi` files; the administrator workflow is in `docs/WINDOWS_INSTALLER_FEEDS.md`.
 
 - Identity comes from the file: an `.msi` through msi.dll (`MsiDatabase`: Property table and the
   summary Template), keyed by its `UpgradeCode`; an `.exe` through a managed, bounded PE reader
@@ -268,8 +227,8 @@ the opposite way depending on the feed it came from:
 So the comparison is per-manager, not global. `IPackageManager.CompareVersions(a, b)` returns the
 usual negative/zero/positive, or `null` when two versions cannot be meaningfully compared:
 
-- **Default** (`PackageManager.CompareVersions`) - the numeric comparison above. Used by WinGet,
-  Apt, Dnf, Homebrew, vcpkg, Snap and Flatpak.
+- **Default** (`PackageManager.CompareVersions`) - the numeric comparison above. Used by WinGet
+  and vcpkg.
 - **`ScoopVersion`** in the Scoop manager project - a port of Scoop's own `Compare-Version`
   (`lib/versions.ps1`), which is what `scoop status` uses to call an app outdated. A dash
   revision stays newer (`7.1.2-35` > `7.1.2`), while a part matching `alpha|beta|rc|pre` ranks
@@ -281,10 +240,6 @@ usual negative/zero/positive, or `null` when two versions cannot be meaningfully
   npm, Bun and Cargo.
 - **`PythonVersion`** in `MejiroGetUI.Core.Tools` - PEP 440, matching Python's packaging library.
   Used by Pip.
-- **`AlpmVersion`** in the Pacman manager project - a port of libalpm's `alpm_pkg_vercmp`
-  (epoch, then version and release through rpmvercmp), so `1.0.1-1` is newer than `1.0-2` and an
-  epoch outranks any version. Used by Pacman and AUR. It accepts every string, so it never falls
-  back to the default.
 
 Each override falls back to the base implementation when its own parser rejects the input, so an
 unparseable version behaves exactly as it did before.
@@ -342,22 +297,15 @@ JSON through `ThirdPartyNotices` in `MejiroGetUI.Core.Data`; there is no hand-ma
 # Restore & test (from src/)
 dotnet restore MejiroGetUI.Windows.slnx
 dotnet test MejiroGetUI.Windows.slnx --verbosity q --nologo /p:Platform=x64
-
-# Publish release build
-dotnet publish src/MejiroGetUI.Avalonia/MejiroGetUI.Avalonia.csproj /p:Configuration=Release /p:Platform=x64 -p:RuntimeIdentifier=win-x64
 ```
 
 - Target framework: `net10.0-windows10.0.26100.0` (min `10.0.19041`)
-- Build generates secrets via `src/MejiroGetUI.Avalonia/Infrastructure/generate-secrets.ps1` and integrity tree via `scripts/generate-integrity-tree.ps1`
+- Build generates the integrity tree via `scripts/generate-integrity-tree.ps1`
 - Self-contained, publish-trimmed (partial), Windows App SDK self-contained
 - Tests use **xUnit** (`[Fact]`, `Assert.*`)
 
-The `.NET Tests` workflow runs the Windows build/tests, the full-trim NativeAOT publish and,
-on Ubuntu, the Linux and macOS self-update tests (`test-linux-self-update`, which the Windows
-job reports as skipped) in parallel jobs. `test-codebase` is the aggregate gate and requires
-all three to succeed. That Ubuntu job also runs `LinuxDesktopEntryTests` from `MejiroGetUI.Tests`,
-which builds for the portable framework off Windows; a test there that needs a Windows-only
-manager goes under `#if WINDOWS`.
+The `.NET Tests` workflow runs the Windows build/tests and the full-trim NativeAOT publish in
+parallel jobs. `test-codebase` is the aggregate gate and requires both to succeed.
 The test job builds once with two MSBuild nodes and runs the complete suite with
 `--no-build /m:1`; keep test hosts serial because suites share on-disk state. NativeAOT
 already checks full trimming, so do not add a second warning-only full-trim publish.
@@ -392,7 +340,7 @@ Release packages are self-contained, fully trimmed NativeAOT binaries on every s
   dotnet publish src/MejiroGetUI.Avalonia/MejiroGetUI.Avalonia.csproj --configuration Release --runtime win-x64 --self-contained true /p:Platform=x64 /p:PublishProfile=Win-x64-NativeAot
   ```
 
-- When modifying a shared or portable path, retain the same safety guarantees for all checked-in NativeAOT publish profiles: `win-x64`, `win-arm64`, `linux-x64`, `linux-arm64`, `osx-x64`, and `osx-arm64`. Record unsupported runtime-matrix coverage as a gap, never as a pass.
+- When modifying a shared or portable path, retain the same safety guarantees for all checked-in NativeAOT publish profiles: `win-x64` and `win-arm64`. Record unsupported runtime-matrix coverage as a gap, never as a pass.
 
 ## Avalonia DevTools (Developer-Only)
 

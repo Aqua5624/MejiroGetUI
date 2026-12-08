@@ -29,14 +29,6 @@
         <ProjectReference Include="..\MejiroGetUI.PackageEngine.Managers.Dotnet\MejiroGetUI.PackageEngine.Managers.Dotnet.csproj" />
         <ProjectReference Include="..\MejiroGetUI.PackageEngine.Managers.Pip\MejiroGetUI.PackageEngine.Managers.Pip.csproj" />
         <ProjectReference Include="..\MejiroGetUI.PackageEngine.Managers.Npm\MejiroGetUI.PackageEngine.Managers.Npm.csproj" />
-        <ProjectReference Include="..\MejiroGetUI.PackageEngine.Managers.Apt\MejiroGetUI.PackageEngine.Managers.Apt.csproj" />
-        <ProjectReference Include="..\MejiroGetUI.PackageEngine.Managers.Dnf\MejiroGetUI.PackageEngine.Managers.Dnf.csproj" />
-        <ProjectReference Include="..\MejiroGetUI.PackageEngine.Managers.Pacman\MejiroGetUI.PackageEngine.Managers.Pacman.csproj" />
-        <ProjectReference Include="..\MejiroGetUI.PackageEngine.Managers.Aur\MejiroGetUI.PackageEngine.Managers.Aur.csproj" />
-        <ProjectReference Include="..\MejiroGetUI.PackageEngine.Managers.Snap\MejiroGetUI.PackageEngine.Managers.Snap.csproj" />
-        <ProjectReference Include="..\MejiroGetUI.PackageEngine.Managers.Flatpak\MejiroGetUI.PackageEngine.Managers.Flatpak.csproj" />
-        <ProjectReference Include="..\MejiroGetUI.PackageEngine.Managers.Homebrew\MejiroGetUI.PackageEngine.Managers.Homebrew.csproj" />
-        <ProjectReference Include="..\MejiroGetUI.PackageEngine.Managers.MacPkg\MejiroGetUI.PackageEngine.Managers.MacPkg.csproj" />
         <ProjectReference Include="..\MejiroGetUI.PackageEngine.Managers.Generic.InstallerFeeds\MejiroGetUI.PackageEngine.Managers.Generic.InstallerFeeds.csproj" />
         <ProjectReference Include="..\MejiroGetUI.PackageEngine.Managers.Vcpkg\MejiroGetUI.PackageEngine.Managers.Vcpkg.csproj" />
         <ProjectReference Include="..\MejiroGetUI.PackageEngine.Interfaces\MejiroGetUI.PackageEngine.Interfaces.csproj" />

@@ -1,19 +1,11 @@
 using MejiroGetUI.Core.SettingsEngine;
 using MejiroGetUI.PackageEngine.Enums;
 using MejiroGetUI.PackageEngine.Interfaces;
-using MejiroGetUI.PackageEngine.Managers.AptManager;
-using MejiroGetUI.PackageEngine.Managers.AurManager;
 using MejiroGetUI.PackageEngine.Managers.BunManager;
 using MejiroGetUI.PackageEngine.Managers.CargoManager;
-using MejiroGetUI.PackageEngine.Managers.DnfManager;
 using MejiroGetUI.PackageEngine.Managers.DotNetManager;
-using MejiroGetUI.PackageEngine.Managers.FlatpakManager;
-using MejiroGetUI.PackageEngine.Managers.HomebrewManager;
-using MejiroGetUI.PackageEngine.Managers.MacPkgManager;
 using MejiroGetUI.PackageEngine.Managers.NpmManager;
-using MejiroGetUI.PackageEngine.Managers.PacmanManager;
 using MejiroGetUI.PackageEngine.Managers.PipManager;
-using MejiroGetUI.PackageEngine.Managers.SnapManager;
 using MejiroGetUI.PackageEngine.Managers.VcpkgManager;
 using MejiroGetUI.PackageEngine.Operations;
 using MejiroGetUI.PackageEngine.Serializable;
@@ -40,16 +32,8 @@ public class ReinstallOnUpdateManagerTests
             { nameof(Bun), true },
             { nameof(Pip), true },
             { nameof(DotNet), true },
-            { nameof(Homebrew), true },
-            { nameof(Pacman), true },
-            { nameof(Aur), false },
-            { nameof(Flatpak), false },
             { nameof(Cargo), false },
             { nameof(Vcpkg), false },
-            { nameof(Apt), false },
-            { nameof(Dnf), false },
-            { nameof(Snap), false },
-            { nameof(MacPkg), false },
         };
 #if WINDOWS
         data.Add(nameof(WinGet), true);
@@ -69,16 +53,8 @@ public class ReinstallOnUpdateManagerTests
             nameof(Bun) => new Bun(),
             nameof(Pip) => new Pip(),
             nameof(DotNet) => new DotNet(),
-            nameof(Homebrew) => new Homebrew(),
-            nameof(Pacman) => new Pacman(),
-            nameof(Aur) => new Aur(),
-            nameof(Flatpak) => new Flatpak(),
             nameof(Cargo) => new Cargo(),
             nameof(Vcpkg) => new Vcpkg(),
-            nameof(Apt) => new Apt(),
-            nameof(Dnf) => new Dnf(),
-            nameof(Snap) => new Snap(),
-            nameof(MacPkg) => new MacPkg(),
 #if WINDOWS
             nameof(WinGet) => new WinGet(),
             nameof(Scoop) => new Scoop(),
