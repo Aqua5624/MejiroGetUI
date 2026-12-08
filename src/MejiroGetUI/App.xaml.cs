@@ -145,7 +145,7 @@ namespace MejiroGetUI
                     CoreData.MejiroGetUIExecutableDirectory,
                     "Assets",
                     "Utilities",
-                    "MejiroGetUI Elevator.exe"
+                    "UniGetUI Elevator.exe"
                 );
                 Logger.Debug($"Using built-in MejiroGetUI Elevator at {CoreData.ElevatorPath}");
 #endif

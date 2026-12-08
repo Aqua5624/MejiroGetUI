@@ -135,7 +135,7 @@ internal static class TuiBootstrapper
             }
 
             string bundled = Path.Join(CoreData.MejiroGetUIExecutableDirectory,
-                "Assets", "Utilities", "MejiroGetUI Elevator.exe");
+                "Assets", "Utilities", "UniGetUI Elevator.exe");
             if (File.Exists(bundled))
             {
                 CoreData.ElevatorPath = bundled;

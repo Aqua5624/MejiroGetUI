@@ -487,7 +487,7 @@
         </Content>
         <Content
             Include="$(ElevatorPackageExePath)"
-            Link="Assets\Utilities\MejiroGetUI Elevator.exe"
+            Link="Assets\Utilities\UniGetUI Elevator.exe"
             Condition="Exists('$(ElevatorPackageExePath)')"
         >
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
