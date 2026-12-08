@@ -1,13 +1,17 @@
 <Project>
     <!-- MejiroGetUI.Tui.Tests references the WinUI host app so the built
          MejiroGetUI.exe lands next to the test assembly (TuiProcessHost launches
-         it). That makes the Windows App SDK's MrtCore.PriGen.targets redefine
-         CopyLocalFilesOutputGroup in this project with a version that calls
-         Microsoft.Build.AppxPackage.RemovePayloadDuplicates — a task assembly
-         that ships with Visual Studio, not with the standalone .NET SDK used
-         by CI (MSB4062). Replace it, for this project only, with the plain
-         Microsoft.Build.Msix.Packaging version of the same output group, which
-         returns the same copy-local items without the AppxPackage tasks. -->
+         it). That also imports the Windows App SDK's MrtCore.PriGen.targets into
+         this project, whose packaging targets call Microsoft.Build.AppxPackage
+         tasks — an assembly that ships with Visual Studio, not with the
+         standalone .NET SDK used by CI (MSB4062). The overrides below replace,
+         for this project only, the three PriGen targets that would run during
+         its build with equivalents that need no AppxPackage tasks:
+         CopyLocalFilesOutputGroup (the plain Microsoft.Build.Msix.Packaging
+         version, returning the same copy-local items), GetMrtPackagingOutputs
+         (packaging harvest; a test project produces no package) and
+         _GetDefaultResourceLanguage (only consumed by PRI generation, which is
+         disabled in this project). -->
     <Target Name="CopyLocalFilesOutputGroup"
             Condition="'$(MSBuildProjectName)' == 'MejiroGetUI.Tui.Tests'"
             DependsOnTargets="$(CopyLocalFilesOutputGroupDependsOn)"
@@ -32,4 +36,11 @@
             </CopyLocalFilesOutputGroupOutput>
         </ItemGroup>
     </Target>
+
+    <Target Name="GetMrtPackagingOutputs"
+            Condition="'$(MSBuildProjectName)' == 'MejiroGetUI.Tui.Tests'"
+            Returns="@(PackagingOutputs)" />
+
+    <Target Name="_GetDefaultResourceLanguage"
+            Condition="'$(MSBuildProjectName)' == 'MejiroGetUI.Tui.Tests'" />
 </Project>
