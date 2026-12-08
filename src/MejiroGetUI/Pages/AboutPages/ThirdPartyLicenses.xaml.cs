@@ -1,7 +1,7 @@
 using System.Collections.ObjectModel;
-using Microsoft.UI.Xaml.Controls;
 using MejiroGetUI.Core.Data;
 using MejiroGetUI.Core.Tools;
+using Microsoft.UI.Xaml.Controls;
 
 // To learn more about WinUI, the WinUI project structure,
 // and more about our project templates, see: http://aka.ms/winui-project-info.
@@ -28,16 +28,19 @@ namespace MejiroGetUI.Interface.Pages.AboutPages
         public ThirdPartyLicenses()
         {
             InitializeComponent();
-            foreach (string license in LicenseData.LicenseNames.Keys)
+            foreach (ThirdPartyComponent component in ThirdPartyNotices.Load())
             {
+                Uri? sourceUrl = Uri.TryCreate(component.Source, UriKind.Absolute, out Uri? url)
+                    ? url
+                    : null;
                 Licenses.Add(
                     new LibraryLicense
                     {
-                        Name = license,
-                        License = LicenseData.LicenseNames[license],
-                        LicenseURL = LicenseData.LicenseURLs[license],
-                        HomepageUrl = LicenseData.HomepageUrls[license],
-                        HomepageText = CoreTools.Translate("{0} homepage", license),
+                        Name = component.Name,
+                        License = component.License,
+                        LicenseURL = null,
+                        HomepageUrl = sourceUrl,
+                        HomepageText = CoreTools.Translate("{0} homepage", component.Name),
                     }
                 );
             }

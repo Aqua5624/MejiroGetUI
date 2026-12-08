@@ -1,9 +1,3 @@
-using Microsoft.UI.Xaml;
-using Microsoft.UI.Xaml.Controls;
-using Microsoft.UI.Xaml.Controls.Primitives;
-using Microsoft.Windows.AppNotifications;
-using Microsoft.Windows.AppNotifications.Builder;
-using Microsoft.Windows.System.Power;
 using MejiroGetUI.Core.Data;
 using MejiroGetUI.Core.Logging;
 using MejiroGetUI.Core.SettingsEngine;
@@ -17,6 +11,12 @@ using MejiroGetUI.PackageEngine.Interfaces;
 using MejiroGetUI.PackageEngine.PackageClasses;
 using MejiroGetUI.PackageEngine.PackageLoader;
 using MejiroGetUI.Pages.DialogPages;
+using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Controls.Primitives;
+using Microsoft.Windows.AppNotifications;
+using Microsoft.Windows.AppNotifications.Builder;
+using Microsoft.Windows.System.Power;
 using Windows.Networking.Connectivity;
 using Windows.UI.Text;
 

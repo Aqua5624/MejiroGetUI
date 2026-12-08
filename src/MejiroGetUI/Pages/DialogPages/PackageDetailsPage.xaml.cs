@@ -1,9 +1,4 @@
 using System.Collections.ObjectModel;
-using Microsoft.UI.Xaml;
-using Microsoft.UI.Xaml.Controls;
-using Microsoft.UI.Xaml.Documents;
-using Microsoft.UI.Xaml.Media;
-using Microsoft.UI.Xaml.Media.Imaging;
 using MejiroGetUI.Core.Logging;
 using MejiroGetUI.Core.Tools;
 using MejiroGetUI.Interface.Enums;
@@ -13,6 +8,11 @@ using MejiroGetUI.PackageEngine.Enums;
 using MejiroGetUI.PackageEngine.Interfaces;
 using MejiroGetUI.PackageEngine.PackageClasses;
 using MejiroGetUI.Pages.DialogPages;
+using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Documents;
+using Microsoft.UI.Xaml.Media;
+using Microsoft.UI.Xaml.Media.Imaging;
 using Windows.UI;
 using Windows.UI.Text;
 

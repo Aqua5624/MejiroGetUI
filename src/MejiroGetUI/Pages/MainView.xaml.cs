@@ -1,7 +1,3 @@
-using Microsoft.UI.Input;
-using Microsoft.UI.Xaml;
-using Microsoft.UI.Xaml.Controls;
-using Microsoft.UI.Xaml.Controls.Primitives;
 using MejiroGetUI.Controls;
 using MejiroGetUI.Controls.OperationWidgets;
 using MejiroGetUI.Core.Data;
@@ -20,6 +16,10 @@ using MejiroGetUI.PackageOperations;
 using MejiroGetUI.Pages.DialogPages;
 using MejiroGetUI.Pages.PageInterfaces;
 using MejiroGetUI.Pages.SettingsPages;
+using Microsoft.UI.Input;
+using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Controls.Primitives;
 using Windows.System;
 using Windows.UI.Core;
 

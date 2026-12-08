@@ -1,11 +1,11 @@
 using System.Collections.ObjectModel;
 using System.Security.Cryptography;
 using System.Text;
-using PhotoSauce.MagicScaler;
 using MejiroGetUI.Core.Classes;
 using MejiroGetUI.Core.Data;
 using MejiroGetUI.Core.Logging;
 using MejiroGetUI.Core.Tools;
+using PhotoSauce.MagicScaler;
 
 namespace MejiroGetUI.Core.IconEngine
 {

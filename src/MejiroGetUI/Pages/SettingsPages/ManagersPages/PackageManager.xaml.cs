@@ -1,9 +1,6 @@
 using System.Diagnostics;
 using CommunityToolkit.WinUI.Controls;
 using ExternalLibraries.Clipboard;
-using Microsoft.UI.Xaml;
-using Microsoft.UI.Xaml.Controls;
-using Microsoft.UI.Xaml.Navigation;
 using MejiroGetUI.Core.Data;
 using MejiroGetUI.Core.SettingsEngine;
 using MejiroGetUI.Core.SettingsEngine.SecureSettings;
@@ -25,6 +22,9 @@ using MejiroGetUI.PackageEngine.Managers.VcpkgManager;
 using MejiroGetUI.PackageEngine.Managers.WingetManager;
 using MejiroGetUI.PackageEngine.PackageLoader;
 using MejiroGetUI.Pages.DialogPages;
+using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Navigation;
 
 // To learn more about WinUI, the WinUI project structure,
 // and more about our project templates, see: http://aka.ms/winui-project-info.
@@ -80,7 +80,7 @@ namespace MejiroGetUI.Pages.SettingsPages.GeneralPages
                 Manager = PEInterface.Bun;
             else if (Manager_T == typeof(Vcpkg))
                 Manager = PEInterface.Vcpkg;
-            else if (Manager_T == typeof(DotNet))
+            else if (Manager_T == typeof(MejiroGetUI.PackageEngine.Managers.DotNetManager.DotNet))
                 Manager = PEInterface.DotNet;
             else
                 throw new InvalidCastException("The specified type was not a package manager!");

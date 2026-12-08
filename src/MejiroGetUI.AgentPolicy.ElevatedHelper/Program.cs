@@ -1,9 +1,9 @@
 using System.IO.Pipes;
 using System.Runtime.InteropServices;
 using System.Security.Principal;
-using Microsoft.Win32.SafeHandles;
 using MejiroGetUI.PackageEngine.AgentBroker.PolicyWriteElevation;
 using MejiroGetUI.PackageEngine.AgentBroker.PolicyWriteElevation.Interop;
+using Microsoft.Win32.SafeHandles;
 
 namespace MejiroGetUI.AgentPolicy.ElevatedHelper;
 

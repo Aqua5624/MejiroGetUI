@@ -1,7 +1,7 @@
-using Microsoft.UI.Xaml.Documents;
-using Microsoft.UI.Xaml.Media;
 using MejiroGetUI.Core.Logging;
 using MejiroGetUI.Core.Tools;
+using Microsoft.UI.Xaml.Documents;
+using Microsoft.UI.Xaml.Media;
 
 namespace MejiroGetUI.Interface.Pages.LogPage
 {

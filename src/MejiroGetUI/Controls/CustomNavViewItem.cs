@@ -1,10 +1,10 @@
-using Microsoft.UI.Xaml;
-using Microsoft.UI.Xaml.Automation;
-using Microsoft.UI.Xaml.Controls;
 using MejiroGetUI.Core.Tools;
 using MejiroGetUI.Interface;
 using MejiroGetUI.Interface.Enums;
 using MejiroGetUI.Interface.Widgets;
+using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Automation;
+using Microsoft.UI.Xaml.Controls;
 
 namespace MejiroGetUI.Controls;
 

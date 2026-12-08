@@ -1,7 +1,5 @@
 using System.Runtime.CompilerServices;
 using Devolutions.Pinget.Core;
-using Microsoft.Management.Deployment;
-using Microsoft.Win32;
 using MejiroGetUI.Core.Logging;
 using MejiroGetUI.Core.SettingsEngine;
 using MejiroGetUI.Core.Tools;
@@ -10,6 +8,8 @@ using MejiroGetUI.PackageEngine.Classes.Manager.BaseProviders;
 using MejiroGetUI.PackageEngine.Enums;
 using MejiroGetUI.PackageEngine.Interfaces;
 using MejiroGetUI.PackageEngine.PackageClasses;
+using Microsoft.Management.Deployment;
+using Microsoft.Win32;
 using Architecture = MejiroGetUI.PackageEngine.Enums.Architecture;
 using InstallOptions = MejiroGetUI.PackageEngine.Serializable.InstallOptions;
 

@@ -1,9 +1,6 @@
 using System.Collections.ObjectModel;
 using System.Diagnostics;
 using CommunityToolkit.WinUI.Controls;
-using Microsoft.UI.Xaml;
-using Microsoft.UI.Xaml.Controls;
-using Microsoft.UI.Xaml.Media.Imaging;
 using MejiroGetUI.Core.Language;
 using MejiroGetUI.Core.SettingsEngine;
 using MejiroGetUI.Core.SettingsEngine.SecureSettings;
@@ -13,6 +10,9 @@ using MejiroGetUI.PackageEngine.Interfaces;
 using MejiroGetUI.PackageEngine.PackageClasses;
 using MejiroGetUI.PackageEngine.Serializable;
 using MejiroGetUI.Pages.SettingsPages.GeneralPages;
+using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Media.Imaging;
 using Architecture = MejiroGetUI.PackageEngine.Enums.Architecture;
 
 // To learn more about WinUI, the WinUI project structure,

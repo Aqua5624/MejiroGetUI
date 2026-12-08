@@ -1,10 +1,10 @@
 using System.Net.Http;
 using System.Text;
 using System.Text.Json.Nodes;
-using Microsoft.UI.Windowing;
-using Microsoft.UI.Xaml;
 using MejiroGetUI.Core.Data;
 using MejiroGetUI.Core.Tools;
+using Microsoft.UI.Windowing;
+using Microsoft.UI.Xaml;
 using Windows.Graphics;
 
 namespace MejiroGetUI;

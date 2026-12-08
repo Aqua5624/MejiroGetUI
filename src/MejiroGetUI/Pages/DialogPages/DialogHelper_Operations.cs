@@ -1,7 +1,7 @@
-using Microsoft.UI.Xaml.Controls;
 using MejiroGetUI.Controls.OperationWidgets;
 using MejiroGetUI.Core.Tools;
 using MejiroGetUI.PackageOperations;
+using Microsoft.UI.Xaml.Controls;
 
 namespace MejiroGetUI.Pages.DialogPages;
 

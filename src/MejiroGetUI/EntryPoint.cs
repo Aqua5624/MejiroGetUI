@@ -1,7 +1,4 @@
 using System.Runtime.InteropServices;
-using Microsoft.UI.Dispatching;
-using Microsoft.UI.Xaml;
-using Microsoft.Windows.AppLifecycle;
 using MejiroGetUI.AgentSkills.Cli;
 using MejiroGetUI.Core.Data;
 using MejiroGetUI.Core.Logging;
@@ -11,6 +8,9 @@ using MejiroGetUI.PackageEngine.Managers.InstallerFeeds;
 using MejiroGetUI.PackageEngine.Managers.WinInstallerManager;
 using MejiroGetUI.Shared;
 using MejiroGetUI.Tui;
+using Microsoft.UI.Dispatching;
+using Microsoft.UI.Xaml;
+using Microsoft.Windows.AppLifecycle;
 
 namespace MejiroGetUI
 {

@@ -1,6 +1,3 @@
-using Microsoft.UI.Xaml;
-using Microsoft.UI.Xaml.Controls;
-using Microsoft.UI.Xaml.Controls.Primitives;
 using MejiroGetUI.Core.Data;
 using MejiroGetUI.Core.Logging;
 using MejiroGetUI.Core.SettingsEngine;
@@ -14,6 +11,9 @@ using MejiroGetUI.PackageEngine.Managers.WingetManager;
 using MejiroGetUI.PackageEngine.PackageLoader;
 using MejiroGetUI.Pages.DialogPages;
 using MejiroGetUI.Services;
+using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Controls.Primitives;
 using Windows.UI.Text;
 
 namespace MejiroGetUI.Interface.SoftwarePages

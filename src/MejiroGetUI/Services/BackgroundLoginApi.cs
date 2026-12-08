@@ -1,8 +1,8 @@
+using MejiroGetUI.Core.Logging;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Hosting;
-using MejiroGetUI.Core.Logging;
 
 namespace MejiroGetUI.Services;
 

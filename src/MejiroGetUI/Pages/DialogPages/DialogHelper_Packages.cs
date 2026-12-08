@@ -1,9 +1,4 @@
 using ABI.Microsoft.UI.Text;
-using Microsoft.UI;
-using Microsoft.UI.Xaml;
-using Microsoft.UI.Xaml.Controls;
-using Microsoft.UI.Xaml.Documents;
-using Microsoft.UI.Xaml.Media;
 using MejiroGetUI.Core.Logging;
 using MejiroGetUI.Core.Tools;
 using MejiroGetUI.Interface.Dialogs;
@@ -15,6 +10,11 @@ using MejiroGetUI.PackageEngine.PackageClasses;
 using MejiroGetUI.PackageEngine.PackageLoader;
 using MejiroGetUI.PackageEngine.Serializable;
 using MejiroGetUI.Pages.SettingsPages.GeneralPages;
+using Microsoft.UI;
+using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Documents;
+using Microsoft.UI.Xaml.Media;
 using Windows.UI.Text;
 
 namespace MejiroGetUI.Pages.DialogPages;
@@ -179,7 +179,7 @@ public static partial class DialogHelper
     }
 
     public static async Task ShowBundleSecurityReport(
-        Dictionary<string, List<BundleReportEntry>> packageReport
+        Dictionary<string, BundleReportPackage> packageReport
     )
     {
         var dialog = DialogFactory.Create_AsWindow(true, true);
@@ -207,7 +207,7 @@ public static partial class DialogHelper
                 }
             );
 
-            foreach (var issue in pair.Value)
+            foreach (var issue in pair.Value.Entries)
             {
                 p.Inlines.Add(
                     new Run()

@@ -1,9 +1,9 @@
 using System.Collections.Concurrent;
-using Microsoft.Management.Deployment;
 using MejiroGetUI.Core.Classes;
 using MejiroGetUI.Core.Logging;
 using MejiroGetUI.PackageEngine.Enums;
 using MejiroGetUI.PackageEngine.Interfaces;
+using Microsoft.Management.Deployment;
 using InstallOptions = MejiroGetUI.PackageEngine.Serializable.InstallOptions;
 
 namespace MejiroGetUI.PackageEngine.Managers.WingetManager;

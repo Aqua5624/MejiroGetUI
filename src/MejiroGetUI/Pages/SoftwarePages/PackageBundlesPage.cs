@@ -3,11 +3,6 @@ using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Xml.Serialization;
 using ExternalLibraries.Pickers;
-using Microsoft.UI.Text;
-using Microsoft.UI.Xaml;
-using Microsoft.UI.Xaml.Controls;
-using Microsoft.UI.Xaml.Controls.Primitives;
-using Microsoft.UI.Xaml.Documents;
 using MejiroGetUI.Core.Data;
 using MejiroGetUI.Core.Logging;
 using MejiroGetUI.Core.SettingsEngine;
@@ -16,12 +11,18 @@ using MejiroGetUI.Core.Tools;
 using MejiroGetUI.Interface.Enums;
 using MejiroGetUI.Interface.Widgets;
 using MejiroGetUI.PackageEngine;
+using MejiroGetUI.PackageEngine.Classes.Manager.Classes;
 using MejiroGetUI.PackageEngine.Classes.Serializable;
 using MejiroGetUI.PackageEngine.Enums;
 using MejiroGetUI.PackageEngine.Interfaces;
 using MejiroGetUI.PackageEngine.PackageClasses;
 using MejiroGetUI.PackageEngine.PackageLoader;
 using MejiroGetUI.Pages.DialogPages;
+using Microsoft.UI.Text;
+using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Controls.Primitives;
+using Microsoft.UI.Xaml.Documents;
 using Windows.UI.Text;
 
 namespace MejiroGetUI.Interface.SoftwarePages
@@ -676,151 +677,44 @@ namespace MejiroGetUI.Interface.SoftwarePages
             var report = new BundleReport();
             report.IsEmpty = true;
 
-            bool AllowCLIParameters =
-                SecureSettings.Get(SecureSettings.K.AllowCLIArguments)
-                && SecureSettings.Get(SecureSettings.K.AllowImportingCLIArguments);
-
-            bool AllowPrePostOps =
-                SecureSettings.Get(SecureSettings.K.AllowPrePostOpCommand)
-                && SecureSettings.Get(SecureSettings.K.AllowImportPrePostOpCommands);
+            bool allowCliArguments = BundleImportFilter.CliArgumentsAllowed();
+            bool allowPrePostCommands = BundleImportFilter.PrePostCommandsAllowed();
 
             foreach (var pkg in DeserializedData.packages)
             {
-                var opts = pkg.InstallationOptions;
-
-                if (opts.CustomParameters_Install.Where(x => x.Any()).Any())
+                IPackageManager? manager = null;
+                foreach (var possible_manager in PEInterface.Managers)
                 {
-                    report.IsEmpty = false;
-                    if (!report.Contents.ContainsKey(pkg.Id))
-                        report.Contents[pkg.Id] = new();
-                    report
-                        .Contents[pkg.Id]
-                        .Add(
-                            new(
-                                $"Custom install arguments: [{string.Join(", ", opts.CustomParameters_Install)}]",
-                                AllowCLIParameters
-                            )
-                        );
-                    if (!AllowCLIParameters)
-                        opts.CustomParameters_Install.Clear();
-                }
-                if (opts.CustomParameters_Update.Where(x => x.Any()).Any())
-                {
-                    report.IsEmpty = false;
-                    if (!report.Contents.ContainsKey(pkg.Id))
-                        report.Contents[pkg.Id] = new();
-                    report
-                        .Contents[pkg.Id]
-                        .Add(
-                            new(
-                                $"Custom update arguments: [{string.Join(", ", opts.CustomParameters_Update)}]",
-                                AllowCLIParameters
-                            )
-                        );
-                    if (!AllowCLIParameters)
-                        opts.CustomParameters_Update.Clear();
-                }
-                if (opts.CustomParameters_Uninstall.Where(x => x.Any()).Any())
-                {
-                    report.IsEmpty = false;
-                    if (!report.Contents.ContainsKey(pkg.Id))
-                        report.Contents[pkg.Id] = new();
-                    report
-                        .Contents[pkg.Id]
-                        .Add(
-                            new(
-                                $"Custom uninstall arguments: [{string.Join(", ", opts.CustomParameters_Uninstall)}]",
-                                AllowCLIParameters
-                            )
-                        );
-                    if (!AllowCLIParameters)
-                        opts.CustomParameters_Uninstall.Clear();
+                    if (
+                        possible_manager.Id == pkg.ManagerName
+                        || possible_manager.Name == pkg.ManagerName
+                        || possible_manager.DisplayName == pkg.ManagerName
+                    )
+                    {
+                        manager = possible_manager;
+                        break;
+                    }
                 }
 
-                if (opts.PreInstallCommand.Any())
-                {
-                    report.IsEmpty = false;
-                    if (!report.Contents.ContainsKey(pkg.Id))
-                        report.Contents[pkg.Id] = new();
-                    report
-                        .Contents[pkg.Id]
-                        .Add(
-                            new($"Pre-install command: {opts.PreInstallCommand}", AllowPrePostOps)
-                        );
-                    if (!AllowPrePostOps)
-                        opts.PreInstallCommand = "";
-                }
-                if (opts.PostInstallCommand.Any())
-                {
-                    report.IsEmpty = false;
-                    if (!report.Contents.ContainsKey(pkg.Id))
-                        report.Contents[pkg.Id] = new();
-                    report
-                        .Contents[pkg.Id]
-                        .Add(
-                            new($"Post-install command: {opts.PostInstallCommand}", AllowPrePostOps)
-                        );
-                    if (!AllowPrePostOps)
-                        opts.PostInstallCommand = "";
-                }
-                if (opts.PreUpdateCommand.Any())
-                {
-                    report.IsEmpty = false;
-                    if (!report.Contents.ContainsKey(pkg.Id))
-                        report.Contents[pkg.Id] = new();
-                    report
-                        .Contents[pkg.Id]
-                        .Add(new($"Pre-update command: {opts.PreUpdateCommand}", AllowPrePostOps));
-                    if (!AllowPrePostOps)
-                        opts.PreUpdateCommand = "";
-                }
-                if (opts.PostUpdateCommand.Any())
-                {
-                    report.IsEmpty = false;
-                    if (!report.Contents.ContainsKey(pkg.Id))
-                        report.Contents[pkg.Id] = new();
-                    report
-                        .Contents[pkg.Id]
-                        .Add(
-                            new($"Post-update command: {opts.PostUpdateCommand}", AllowPrePostOps)
-                        );
-                    if (!AllowPrePostOps)
-                        opts.PostUpdateCommand = "";
-                }
-                if (opts.PreUninstallCommand.Any())
-                {
-                    report.IsEmpty = false;
-                    if (!report.Contents.ContainsKey(pkg.Id))
-                        report.Contents[pkg.Id] = new();
-                    report
-                        .Contents[pkg.Id]
-                        .Add(
-                            new(
-                                $"Pre-uninstall command: {opts.PreUninstallCommand}",
-                                AllowPrePostOps
-                            )
-                        );
-                    if (!AllowPrePostOps)
-                        opts.PreUninstallCommand = "";
-                }
-                if (opts.PostUninstallCommand.Any())
-                {
-                    report.IsEmpty = false;
-                    if (!report.Contents.ContainsKey(pkg.Id))
-                        report.Contents[pkg.Id] = new();
-                    report
-                        .Contents[pkg.Id]
-                        .Add(
-                            new(
-                                $"Post-uninstall command: {opts.PostUninstallCommand}",
-                                AllowPrePostOps
-                            )
-                        );
-                    if (!AllowPrePostOps)
-                        opts.PostUninstallCommand = "";
-                }
-
-                pkg.InstallationOptions = opts;
+                var (sourceName, sourceStatus) = BundleImportFilter.ClassifySource(
+                    manager,
+                    pkg.Source
+                );
+                pkg.InstallationOptions = BundleImportFilter.Apply(
+                    ref report,
+                    new BundleReportSubject(
+                        pkg.Id,
+                        pkg.Name,
+                        manager?.DisplayName ?? pkg.ManagerName,
+                        sourceName
+                    ),
+                    pkg.InstallationOptions,
+                    allowCliArguments,
+                    allowPrePostCommands,
+                    manager?.CommandLineIsShellInterpreted ?? false,
+                    sourceName,
+                    sourceStatus
+                );
                 packages.Add(DeserializePackage(pkg));
             }
 
@@ -942,7 +836,6 @@ namespace MejiroGetUI.Interface.SoftwarePages
                         CoreTools.Translate("Success!"),
                         CoreTools.Translate("The installation script saved to {0}", file)
                     );
-
 
                     await CoreTools.ShowFileOnExplorer(file);
                 }

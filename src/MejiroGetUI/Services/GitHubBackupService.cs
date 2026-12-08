@@ -1,6 +1,6 @@
-using Octokit;
 using MejiroGetUI.Core.Logging;
 using MejiroGetUI.Core.Tools;
+using Octokit;
 
 namespace MejiroGetUI.Services
 {

@@ -1,10 +1,6 @@
 using System.Collections.Concurrent;
 using System.ComponentModel;
 using System.Runtime.InteropServices;
-using Microsoft.UI.Dispatching;
-using Microsoft.UI.Xaml.Input;
-using Microsoft.UI.Xaml.Media;
-using Microsoft.UI.Xaml.Media.Imaging;
 using MejiroGetUI.Core.Classes;
 using MejiroGetUI.Core.Logging;
 using MejiroGetUI.Core.SettingsEngine;
@@ -13,6 +9,10 @@ using MejiroGetUI.Interface;
 using MejiroGetUI.Interface.Enums;
 using MejiroGetUI.PackageEngine.Interfaces;
 using MejiroGetUI.PackageEngine.Managers.WingetManager;
+using Microsoft.UI.Dispatching;
+using Microsoft.UI.Xaml.Input;
+using Microsoft.UI.Xaml.Media;
+using Microsoft.UI.Xaml.Media.Imaging;
 
 namespace MejiroGetUI.PackageEngine.PackageClasses
 {

@@ -1,5 +1,5 @@
-using NUnit.Framework;
 using MejiroGetUI.Tui.Views;
+using NUnit.Framework;
 using static MejiroGetUI.Tui.Views.MainWindow;
 using NAssert = NUnit.Framework.Assert;
 

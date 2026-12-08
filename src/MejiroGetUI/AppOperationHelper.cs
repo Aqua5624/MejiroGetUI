@@ -1,6 +1,5 @@
 using System.Collections.Concurrent;
 using System.Collections.ObjectModel;
-using Microsoft.UI.Xaml.Controls;
 using MejiroGetUI.Controls.OperationWidgets;
 using MejiroGetUI.Core.Logging;
 using MejiroGetUI.Core.SettingsEngine;
@@ -17,6 +16,7 @@ using MejiroGetUI.PackageEngine.PackageClasses;
 using MejiroGetUI.PackageEngine.PackageLoader;
 using MejiroGetUI.PackageOperations;
 using MejiroGetUI.Pages.DialogPages;
+using Microsoft.UI.Xaml.Controls;
 using Windows.Storage;
 using Windows.Storage.Pickers;
 
@@ -360,8 +360,9 @@ public partial class MainApp
             );
         }
 
-        public static async Task UpdateAll()
+        public static async Task<IReadOnlyList<AbstractOperation>> UpdateAll()
         {
+            List<AbstractOperation> operations = new();
             foreach (IPackage package in UpgradablePackagesLoader.Instance.Packages)
             { // First check will only work if the package has not been reloaded, deeper check is needed, hence AlreadyBeingUpdated
                 if (
@@ -375,12 +376,19 @@ public partial class MainApp
                     continue;
                 }
 
-                await Update(package);
+                AbstractOperation? operation = await Update(package);
+                if (operation is not null)
+                {
+                    operations.Add(operation);
+                }
             }
+
+            return operations;
         }
 
-        public static async Task UpdateAllForManager(string managerName)
+        public static async Task<IReadOnlyList<AbstractOperation>> UpdateAllForManager(string managerName)
         {
+            List<AbstractOperation> operations = new();
             foreach (IPackage package in UpgradablePackagesLoader.Instance.Packages)
             {
                 if (
@@ -400,8 +408,14 @@ public partial class MainApp
                     continue;
                 }
 
-                await Update(package);
+                AbstractOperation? operation = await Update(package);
+                if (operation is not null)
+                {
+                    operations.Add(operation);
+                }
             }
+
+            return operations;
         }
 
         public static async Task UpdateForId(string packageId)

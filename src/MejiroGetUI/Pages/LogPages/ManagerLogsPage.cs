@@ -1,10 +1,10 @@
-using Microsoft.UI.Xaml;
-using Microsoft.UI.Xaml.Documents;
-using Microsoft.UI.Xaml.Media;
 using MejiroGetUI.Core.Tools;
 using MejiroGetUI.PackageEngine;
 using MejiroGetUI.PackageEngine.Interfaces;
 using MejiroGetUI.PackageEngine.ManagerClasses.Classes;
+using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Documents;
+using Microsoft.UI.Xaml.Media;
 
 namespace MejiroGetUI.Interface.Pages.LogPage
 {

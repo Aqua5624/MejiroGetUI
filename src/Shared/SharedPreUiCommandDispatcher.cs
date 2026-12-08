@@ -1,9 +1,9 @@
-using Microsoft.Win32;
 using MejiroGetUI.Core.Logging;
 using MejiroGetUI.Core.SettingsEngine;
 using MejiroGetUI.Core.SettingsEngine.SecureSettings;
 using MejiroGetUI.Core.Tools;
 using MejiroGetUI.Interface;
+using Microsoft.Win32;
 
 namespace MejiroGetUI.Shared;
 

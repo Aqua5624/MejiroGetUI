@@ -5,9 +5,9 @@ using MejiroGetUI.Core.Tools;
 using MejiroGetUI.PackageEngine.AgentBroker;
 using MejiroGetUI.PackageEngine.Serializable;
 using MejiroGetUI.PackageEngine.Tests.Infrastructure.Builders;
+using MejiroGetUIArchitecture = MejiroGetUI.PackageEngine.Enums.Architecture;
 using OperationType = MejiroGetUI.PackageEngine.Enums.OperationType;
 using PackageScope = MejiroGetUI.PackageEngine.Enums.PackageScope;
-using MejiroGetUIArchitecture = MejiroGetUI.PackageEngine.Enums.Architecture;
 
 namespace MejiroGetUI.PackageEngine.Tests;
 

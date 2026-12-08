@@ -1,7 +1,7 @@
-using NSubstitute;
 using MejiroGetUI.Interface.Enums;
 using MejiroGetUI.PackageEngine.Interfaces;
 using MejiroGetUI.PackageEngine.PackageClasses;
+using NSubstitute;
 
 namespace MejiroGetUI.PackageEngine.Tests;
 

@@ -1,11 +1,11 @@
 using System.Net;
 using System.Text;
-using Octokit;
 using MejiroGetUI.Core.Data;
 using MejiroGetUI.Core.Logging;
 using MejiroGetUI.Core.SecureSettings;
 using MejiroGetUI.Core.SettingsEngine;
 using MejiroGetUI.Interface;
+using Octokit;
 using Windows.System;
 
 namespace MejiroGetUI.Services

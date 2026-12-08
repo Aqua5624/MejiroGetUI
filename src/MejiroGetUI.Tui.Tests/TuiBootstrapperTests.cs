@@ -1,6 +1,6 @@
-using NUnit.Framework;
 using MejiroGetUI.Core.SettingsEngine;
 using MejiroGetUI.Tui.Infrastructure;
+using NUnit.Framework;
 using NAssert = NUnit.Framework.Assert;
 
 namespace MejiroGetUI.Tui.Tests;

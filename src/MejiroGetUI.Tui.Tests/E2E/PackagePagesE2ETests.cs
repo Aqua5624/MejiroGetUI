@@ -1,4 +1,3 @@
-using NUnit.Framework;
 using MejiroGetUI.PackageEngine.Classes.Packages.Classes;
 using MejiroGetUI.PackageEngine.Operations;
 using MejiroGetUI.PackageEngine.Operations.History;
@@ -6,6 +5,7 @@ using MejiroGetUI.PackageEngine.PackageLoader;
 using MejiroGetUI.Tui.Infrastructure;
 using MejiroGetUI.Tui.Views.Dialogs;
 using MejiroGetUI.Tui.Views.Pages;
+using NUnit.Framework;
 using K = Avalonia.Input.Key;
 using NAssert = NUnit.Framework.Assert;
 

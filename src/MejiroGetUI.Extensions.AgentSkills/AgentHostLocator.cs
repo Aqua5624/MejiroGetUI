@@ -2,9 +2,9 @@ using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using Microsoft.Win32;
 using MejiroGetUI.Core.Logging;
 using MejiroGetUI.Core.Tools;
+using Microsoft.Win32;
 
 namespace MejiroGetUI.Extensions.AgentSkills;
 

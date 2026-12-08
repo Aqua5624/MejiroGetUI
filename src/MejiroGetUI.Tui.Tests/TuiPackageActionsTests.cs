@@ -1,5 +1,4 @@
 using Avalonia.Threading;
-using NUnit.Framework;
 using MejiroGetUI.Core.Logging;
 using MejiroGetUI.Core.SettingsEngine;
 using MejiroGetUI.Interface.Enums;
@@ -14,6 +13,7 @@ using MejiroGetUI.PackageEngine.Serializable;
 using MejiroGetUI.PackageOperations;
 using MejiroGetUI.Tui.Infrastructure;
 using MejiroGetUI.Tui.Views.Pages;
+using NUnit.Framework;
 using NAssert = NUnit.Framework.Assert;
 
 namespace MejiroGetUI.Tui.Tests;

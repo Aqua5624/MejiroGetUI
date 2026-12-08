@@ -1,6 +1,6 @@
 using Avalonia.Media;
-using NUnit.Framework;
 using MejiroGetUI.Tui.Theme;
+using NUnit.Framework;
 using NAssert = NUnit.Framework.Assert;
 
 namespace MejiroGetUI.Tui.Tests;

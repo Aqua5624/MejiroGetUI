@@ -1,5 +1,5 @@
-using NUnit.Framework;
 using MejiroGetUI.Tui.Infrastructure;
+using NUnit.Framework;
 
 namespace MejiroGetUI.Tui.Tests;
 

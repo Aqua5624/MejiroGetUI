@@ -5,13 +5,13 @@ using Avalonia.Input;
 using Avalonia.Threading;
 using Consolonia.Core.Drawing.PixelBufferImplementation;
 using Consolonia.NUnit;
-using NUnit.Framework;
 using MejiroGetUI.PackageEngine.Operations.History;
 using MejiroGetUI.PackageEngine.PackageLoader;
 using MejiroGetUI.Tui.FakeData;
 using MejiroGetUI.Tui.Infrastructure;
 using MejiroGetUI.Tui.Views;
 using MejiroGetUI.Tui.Views.Dialogs;
+using NUnit.Framework;
 
 namespace MejiroGetUI.Tui.Tests;
 

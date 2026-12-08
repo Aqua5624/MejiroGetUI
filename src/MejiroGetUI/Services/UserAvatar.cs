@@ -1,3 +1,8 @@
+using MejiroGetUI.Core.Logging;
+using MejiroGetUI.Core.Tools;
+using MejiroGetUI.Interface.Widgets;
+using MejiroGetUI.Pages.DialogPages;
+using MejiroGetUI.Pages.SettingsPages.GeneralPages;
 using Microsoft.UI;
 using Microsoft.UI.Input;
 using Microsoft.UI.Xaml;
@@ -6,11 +11,6 @@ using Microsoft.UI.Xaml.Controls.Primitives;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Media.Imaging;
 using Octokit;
-using MejiroGetUI.Core.Logging;
-using MejiroGetUI.Core.Tools;
-using MejiroGetUI.Interface.Widgets;
-using MejiroGetUI.Pages.DialogPages;
-using MejiroGetUI.Pages.SettingsPages.GeneralPages;
 using Windows.UI;
 
 namespace MejiroGetUI.Services

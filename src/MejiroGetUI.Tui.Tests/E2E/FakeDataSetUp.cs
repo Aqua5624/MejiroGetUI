@@ -1,6 +1,6 @@
-using NUnit.Framework;
 using MejiroGetUI.Tui.FakeData;
 using MejiroGetUI.Tui.Infrastructure;
+using NUnit.Framework;
 
 namespace MejiroGetUI.Tui.Tests;
 

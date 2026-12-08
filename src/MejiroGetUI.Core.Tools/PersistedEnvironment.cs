@@ -1,7 +1,7 @@
 using System.Runtime.Versioning;
 using System.Text;
-using Microsoft.Win32;
 using MejiroGetUI.Core.Logging;
+using Microsoft.Win32;
 
 namespace MejiroGetUI.Core.Tools;
 

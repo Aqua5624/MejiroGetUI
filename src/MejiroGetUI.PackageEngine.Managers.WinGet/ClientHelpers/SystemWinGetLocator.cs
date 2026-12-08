@@ -1,5 +1,5 @@
-using Microsoft.Win32;
 using MejiroGetUI.Core.Logging;
+using Microsoft.Win32;
 
 namespace MejiroGetUI.PackageEngine.Managers.WingetManager;
 

@@ -1,10 +1,10 @@
 using CommunityToolkit.WinUI.Controls;
+using MejiroGetUI.Core.SettingsEngine;
+using MejiroGetUI.Core.Tools;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Controls.Primitives;
 using Microsoft.UI.Xaml.Media;
-using MejiroGetUI.Core.SettingsEngine;
-using MejiroGetUI.Core.Tools;
 using Windows.UI.Text;
 
 // To learn more about WinUI, the WinUI project structure,

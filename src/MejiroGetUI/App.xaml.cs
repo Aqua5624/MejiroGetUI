@@ -1,11 +1,6 @@
 using System.Diagnostics;
 using System.Text.RegularExpressions;
 using CommunityToolkit.WinUI.Helpers;
-using Microsoft.UI.Dispatching;
-using Microsoft.UI.Xaml;
-using Microsoft.UI.Xaml.Controls;
-using Microsoft.Windows.AppLifecycle;
-using Microsoft.Windows.AppNotifications;
 using MejiroGetUI.Core.Data;
 using MejiroGetUI.Core.IconEngine;
 using MejiroGetUI.Core.Logging;
@@ -20,6 +15,11 @@ using MejiroGetUI.PackageEngine.Interfaces;
 using MejiroGetUI.PackageOperations;
 using MejiroGetUI.Pages.DialogPages;
 using MejiroGetUI.Services;
+using Microsoft.UI.Dispatching;
+using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Controls;
+using Microsoft.Windows.AppLifecycle;
+using Microsoft.Windows.AppNotifications;
 using Windows.ApplicationModel.Activation;
 using LaunchActivatedEventArgs = Microsoft.UI.Xaml.LaunchActivatedEventArgs;
 
@@ -431,17 +431,10 @@ namespace MejiroGetUI
                 IpcApi.QuitAppHandler = () => RunOnUiThread(QuitApp);
                 IpcApi.ShowPackageHandler = request => RunOnUiThread(() => ShowPackage(request));
 
-                IpcApi.OnUpgradeAll += (_, _) =>
-                    MainWindow.DispatcherQueue.TryEnqueue(() =>
-                    {
-                        _ = Operations.UpdateAll();
-                    });
-
-                IpcApi.OnUpgradeAllForManager += (s, managerName) =>
-                    MainWindow.DispatcherQueue.TryEnqueue(() =>
-                    {
-                        _ = Operations.UpdateAllForManager(managerName);
-                    });
+                IpcApi.UpdateAllHandler = managerName =>
+                    RunOnUiThread(() => managerName is null
+                        ? Operations.UpdateAll()
+                        : Operations.UpdateAllForManager(managerName));
 
                 await IpcApi.Start();
             }

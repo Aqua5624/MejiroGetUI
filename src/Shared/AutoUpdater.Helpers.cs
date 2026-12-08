@@ -1,8 +1,8 @@
 using System.Globalization;
 using System.Runtime.InteropServices;
-using Microsoft.Win32;
 using MejiroGetUI.Core.Logging;
 using MejiroGetUI.Core.Tools;
+using Microsoft.Win32;
 
 namespace MejiroGetUI.Shared;
 

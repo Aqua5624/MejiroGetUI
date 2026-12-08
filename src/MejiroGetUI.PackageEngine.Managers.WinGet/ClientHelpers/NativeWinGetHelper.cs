@@ -1,8 +1,6 @@
 using System.Collections.Concurrent;
 using System.Runtime.ExceptionServices;
 using System.Runtime.InteropServices;
-using Microsoft.Management.Deployment;
-using Microsoft.Win32;
 using MejiroGetUI.Core.Classes;
 using MejiroGetUI.Core.Logging;
 using MejiroGetUI.Core.SettingsEngine;
@@ -13,6 +11,8 @@ using MejiroGetUI.PackageEngine.Interfaces;
 using MejiroGetUI.PackageEngine.ManagerClasses.Classes;
 using MejiroGetUI.PackageEngine.PackageClasses;
 using MejiroGetUI.PackageEngine.Structs;
+using Microsoft.Management.Deployment;
+using Microsoft.Win32;
 using WindowsPackageManager.Interop;
 
 namespace MejiroGetUI.PackageEngine.Managers.WingetManager;

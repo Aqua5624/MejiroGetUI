@@ -3,12 +3,12 @@ using System.Net;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading;
-using Microsoft.Management.Deployment;
-using Microsoft.Win32;
 using MejiroGetUI.Core.IconEngine;
 using MejiroGetUI.Core.Logging;
 using MejiroGetUI.PackageEngine.Interfaces;
 using MejiroGetUI.PackageEngine.Managers.WingetManager;
+using Microsoft.Management.Deployment;
+using Microsoft.Win32;
 
 namespace MejiroGetUI.PackageEngine.Managers.WinGet.ClientHelpers;
 

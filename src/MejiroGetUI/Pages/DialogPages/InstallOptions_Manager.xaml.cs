@@ -1,5 +1,3 @@
-using Microsoft.UI.Xaml;
-using Microsoft.UI.Xaml.Controls;
 using MejiroGetUI.Core.Language;
 using MejiroGetUI.Core.SettingsEngine.SecureSettings;
 using MejiroGetUI.Core.Tools;
@@ -8,6 +6,8 @@ using MejiroGetUI.PackageEngine.Interfaces;
 using MejiroGetUI.PackageEngine.PackageClasses;
 using MejiroGetUI.PackageEngine.Serializable;
 using MejiroGetUI.Pages.SettingsPages.GeneralPages;
+using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Controls;
 using Architecture = MejiroGetUI.PackageEngine.Enums.Architecture;
 
 // To learn more about WinUI, the WinUI project structure,

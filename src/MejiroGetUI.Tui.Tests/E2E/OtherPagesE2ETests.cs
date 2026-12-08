@@ -1,6 +1,5 @@
 using System.Globalization;
 using System.Text.Json.Nodes;
-using NUnit.Framework;
 using MejiroGetUI.Core.SettingsEngine;
 using MejiroGetUI.Core.Tools.Scheduling;
 using MejiroGetUI.Interface.Enums;
@@ -15,6 +14,7 @@ using MejiroGetUI.PackageOperations;
 using MejiroGetUI.Tui.Infrastructure;
 using MejiroGetUI.Tui.Views.Dialogs;
 using MejiroGetUI.Tui.Views.Pages;
+using NUnit.Framework;
 using K = Avalonia.Input.Key;
 using NAssert = NUnit.Framework.Assert;
 

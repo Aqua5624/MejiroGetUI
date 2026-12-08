@@ -2,12 +2,12 @@ using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Runtime.CompilerServices;
-using Microsoft.UI.Xaml;
-using Microsoft.UI.Xaml.Controls;
 using MejiroGetUI.Core.SettingsEngine;
 using MejiroGetUI.Core.Tools;
 using MejiroGetUI.PackageEngine.Classes.Packages.Classes;
 using MejiroGetUI.Pages.DialogPages;
+using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Controls;
 
 // To learn more about WinUI, the WinUI project structure,
 // and more about our project templates, see: http://aka.ms/winui-project-info.
