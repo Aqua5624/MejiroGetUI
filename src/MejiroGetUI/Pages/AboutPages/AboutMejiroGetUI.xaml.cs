@@ -21,7 +21,7 @@ namespace MejiroGetUI.Interface.Pages.AboutPages
             );
             DisclaimerBanner.Title = CoreTools.Translate("Disclaimer");
             DisclaimerBanner.Message = CoreTools.Translate(
-                "MejiroGetUI is developed by Devolutions and is not affiliated with any of the compatible package managers."
+                "MejiroGetUI is a personal fork of UniGetUI (originally developed by Devolutions) maintained by Aqua5624, and is not affiliated with any of the compatible package managers."
             );
         }
     }

@@ -354,7 +354,7 @@ namespace MejiroGetUI.Pages.SettingsPages.GeneralPages
 
         private void MoreInfoBtn_OnClick(object sender, RoutedEventArgs e)
         {
-            CoreTools.Launch("https://devolutions.net/unigetui");
+            CoreTools.Launch("https://github.com/Aqua5624/MejiroGetUI");
         }
     }
 }

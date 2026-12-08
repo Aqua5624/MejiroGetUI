@@ -29,7 +29,7 @@
         FontSize="14"
         FontWeight="SemiBold"
         Opacity="0.75"
-        Text="MejiroGetUI by Devolutions"
+        Text="MejiroGetUI by Aqua5624, based on UniGetUI by Devolutions"
       />
       <widgets:TranslatedTextBlock Text="MejiroGetUI is an application that makes managing your software easier, by providing an all-in-one graphical interface for your command-line package managers." />
       <TextBlock
@@ -55,19 +55,13 @@
       />
       <HyperlinkButton
         HorizontalAlignment="Stretch"
-        NavigateUri="https://devolutions.net/unigetui"
+        NavigateUri="https://github.com/Aqua5624/MejiroGetUI"
       >
         <widgets:TranslatedTextBlock Text="MejiroGetUI Homepage" />
       </HyperlinkButton>
       <HyperlinkButton
         HorizontalAlignment="Stretch"
-        NavigateUri="https://github.com/Devolutions/UniGetUI/issues/new/choose"
-      >
-        <widgets:TranslatedTextBlock Text="Report an issue or submit a feature request" />
-      </HyperlinkButton>
-      <HyperlinkButton
-        HorizontalAlignment="Stretch"
-        NavigateUri="https://github.com/Devolutions/UniGetUI/"
+        NavigateUri="https://github.com/Aqua5624/MejiroGetUI/"
       >
         <widgets:TranslatedTextBlock Text="MejiroGetUI Repository" />
       </HyperlinkButton>

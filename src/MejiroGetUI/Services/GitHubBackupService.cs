@@ -21,7 +21,7 @@ namespace MejiroGetUI.Services
             ""
             + "This special Gist is used by MejiroGetUI to store your package backups. \n"
             + "Please DO NOT EDIT the contents or the description of this gist, or unexpected behaviours may occur.\n"
-            + "Learn more about MejiroGetUI at https://github.com/Devolutions/UniGetUI\n";
+            + "Learn more about MejiroGetUI at https://github.com/Aqua5624/MejiroGetUI\n";
 
         private readonly GitHubAuthService _authService;
 

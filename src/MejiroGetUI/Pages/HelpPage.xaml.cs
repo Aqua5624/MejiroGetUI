@@ -14,7 +14,7 @@ namespace MejiroGetUI.Interface.Dialogs
     /// </summary>
     public sealed partial class HelpPage : Page, IDisposable, IEnterLeaveListener
     {
-        private static readonly Uri HelpUri = new("https://github.com/Devolutions/UniGetUI");
+        private static readonly Uri HelpUri = new("https://github.com/Aqua5624/MejiroGetUI");
         private bool Initialized;
         private WebView2? webView;
         private Uri? lastUri;
