@@ -2,7 +2,7 @@
 
     <PropertyGroup>
         <!-- On Windows the engine's #if WINDOWS managers (WinGet/Scoop/Chocolatey) require the
-             Windows TFM, so the TUI follows the same single-TFM selection as UniGetUI.Avalonia. -->
+             Windows TFM, so the TUI follows the same single-TFM selection as the desktop app. -->
         <TargetFramework Condition="$([MSBuild]::IsOSPlatform('Windows'))">$(WindowsTargetFramework)</TargetFramework>
         <TargetFramework Condition="!$([MSBuild]::IsOSPlatform('Windows'))">$(PortableTargetFramework)</TargetFramework>
         <TargetFrameworks />

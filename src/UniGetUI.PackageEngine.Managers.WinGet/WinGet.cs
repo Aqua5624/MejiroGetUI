@@ -520,18 +520,7 @@ namespace UniGetUI.PackageEngine.Managers.WingetManager
                 fileExists,
                 static _ => false
             );
-            string rootPingetPath = Path.Join(installDirectory, PingetExecutableName);
-            if (fileExists(rootPingetPath))
-            {
-                return rootPingetPath;
-            }
-
-            string avaloniaPingetPath = Path.Join(
-                installDirectory,
-                "Avalonia",
-                PingetExecutableName
-            );
-            return fileExists(avaloniaPingetPath) ? avaloniaPingetPath : rootPingetPath;
+            return Path.Join(installDirectory, PingetExecutableName);
         }
 
         internal IWinGetManagerHelper CreateCliHelperForSelectedCliTool()

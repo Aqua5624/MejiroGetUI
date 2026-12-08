@@ -17,7 +17,7 @@ namespace UniGetUI.Core.Data
             return IsUpdateInProgress(AppContext.BaseDirectory);
         }
 
-        // Checks the running dir and its parent (the Avalonia UI runs from {app}\Avalonia).
+        // Checks the running dir and its parent, in case the app runs from a subdirectory of {app}.
         internal static bool IsUpdateInProgress(string baseDirectory)
             => IsUpdateInProgress(baseDirectory, IsProcessRunning);
 

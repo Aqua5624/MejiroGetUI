@@ -7,8 +7,8 @@ namespace UniGetUI.PackageEngine.Tests;
 /// Direct coverage for the actual card state machine behind
 /// <c>OperationViewModel</c> (<c>_determinateProgressActive</c> /
 /// <c>_lastLogLine</c> ordering). The controller is the exact logic the ViewModel
-/// delegates to on the UI thread, so these pin the display behavior without an
-/// Avalonia harness.
+/// delegates to on the UI thread, so these pin the display behavior without a
+/// UI harness.
 /// </summary>
 public sealed class OperationCardControllerTests
 {

@@ -23,9 +23,6 @@ namespace UniGetUI.Core.Logging
         private const int PathBufferLength = 1024;
         private const string ExtendedPathPrefix = @"\\?\";
         private const string ExtendedUncPathPrefix = @"\\?\UNC\";
-        private const string BundledModernAppDirectoryName = "Avalonia";
-        private const string WindowsExecutableName = "UniGetUI.exe";
-        private const string BundledPingetExecutableName = "pinget.exe";
 
         private static readonly Lock PortableModeLock = new();
         private static string? __installation_directory;
@@ -308,29 +305,10 @@ namespace UniGetUI.Core.Logging
             Func<string, bool>? directoryExists = null
         )
         {
-            fileExists ??= File.Exists;
-            directoryExists ??= Directory.Exists;
-
-            string normalizedDirectory = NormalizeDirectoryPath(executableDirectory);
-            if (!string.Equals(
-                    Path.GetFileName(normalizedDirectory),
-                    BundledModernAppDirectoryName,
-                    StringComparison.OrdinalIgnoreCase
-                ))
-            {
-                return normalizedDirectory;
-            }
-
-            string? parentDirectory = Path.GetDirectoryName(normalizedDirectory);
-            if (string.IsNullOrEmpty(parentDirectory))
-            {
-                return normalizedDirectory;
-            }
-
-            parentDirectory = NormalizeDirectoryPath(parentDirectory);
-            return IsInstallRoot(parentDirectory, fileExists, directoryExists)
-                ? parentDirectory
-                : normalizedDirectory;
+            // The executable always runs from the installation root now that the UI is no
+            // longer bundled in a subdirectory, so the directory resolves to itself. The
+            // fileExists / directoryExists delegates are kept for signature compatibility.
+            return NormalizeDirectoryPath(executableDirectory);
         }
 
         public static string? ResolvePortableDataDirectory(string installationDirectory)
@@ -370,19 +348,6 @@ namespace UniGetUI.Core.Logging
         private static string NormalizeDirectoryPath(string path)
         {
             return Path.TrimEndingDirectorySeparator(Path.GetFullPath(path));
-        }
-
-        private static bool IsInstallRoot(
-            string directory,
-            Func<string, bool> fileExists,
-            Func<string, bool> directoryExists
-        )
-        {
-            return fileExists(Path.Join(directory, WindowsExecutableName))
-                   || fileExists(Path.Join(directory, BundledPingetExecutableName))
-                   || fileExists(Path.Join(directory, "IntegrityTree.json"))
-                   || directoryExists(Path.Join(directory, "Assets", "Utilities"))
-                   || directoryExists(Path.Join(directory, "Assets", "Data"));
         }
     }
 }

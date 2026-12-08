@@ -46,9 +46,9 @@ namespace UniGetUI.Core.Data.Tests
         [Fact]
         public void MarkerInParentWithRunningInstaller_ReturnsTrue()
         {
-            // Avalonia runs from {app}\Avalonia; marker is in {app}.
+            // The app may run from a subdirectory of {app}; the marker is in {app}.
             WriteMarker(_appDir);
-            string child = Path.Combine(_appDir, "Avalonia");
+            string child = Path.Combine(_appDir, "UI");
             Directory.CreateDirectory(child);
 
             Assert.True(UpdateInProgressGuard.IsUpdateInProgress(child, ProcessAlive));
