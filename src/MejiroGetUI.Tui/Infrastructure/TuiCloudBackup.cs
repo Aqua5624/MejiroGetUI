@@ -179,6 +179,10 @@ internal static class TuiCloudBackup
 internal static class GistStore
 {
     private const string GistDescriptionEndingKey = "@[MEJIROGETUI_BACKUP_V1]";
+
+    // Legacy UniGetUI backup gist marker. Both gists are read; a lone legacy gist
+    // is converted in place into the MejiroGetUI gist (see GetBackupGistsAsync).
+    private const string LegacyGistDescriptionEndingKey = "@[UNIGETUI_BACKUP_V1]";
     private const string PackageBackupStartingKey = "@[PACKAGES]";
     private const string GistDescription = "MejiroGetUI package backups - DO NOT RENAME OR MODIFY " + GistDescriptionEndingKey;
     private const string ReadMeContents = "This special Gist is used by MejiroGetUI to store your package backups.\n"
@@ -206,30 +210,77 @@ internal static class GistStore
     public static async Task<IReadOnlyList<CloudBackup>> ListAsync()
     {
         using var client = CreateClient();
-        var gist = await GetBackupGistAsync(client, createIfMissing: false);
-        if (gist is null) return [];
-        return gist.Files
-            .Where(f => f.Key.StartsWith(PackageBackupStartingKey, StringComparison.Ordinal))
-            .Select(f => new CloudBackup(f.Key.Split(' ')[^1], f.Key.Split(' ')[^1] + " (" + CoreTools.FormatAsSize(f.Value.Size) + ")"))
-            .ToList();
+        var gists = await GetBackupGistsAsync(client);
+        var seenKeys = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        var backups = new List<CloudBackup>();
+        foreach (var gist in gists)
+        {
+            foreach (var file in gist.Files.Where(f => f.Key.StartsWith(PackageBackupStartingKey, StringComparison.Ordinal)))
+            {
+                string key = file.Key.Split(' ')[^1];
+                if (!seenKeys.Add(key)) continue;
+                backups.Add(new CloudBackup(key, key + " (" + CoreTools.FormatAsSize(file.Value.Size) + ")"));
+            }
+        }
+        return backups;
     }
 
     public static async Task<string> DownloadAsync(string backupKey)
     {
         using var client = CreateClient();
-        var gist = await GetBackupGistAsync(client, createIfMissing: false)
-                   ?? throw new KeyNotFoundException(CoreTools.Translate("Log in to enable cloud backup"));
-        var full = await client.GetGistAsync(gist.Id);
-        var file = full.Files.FirstOrDefault(f => f.Key.StartsWith(PackageBackupStartingKey, StringComparison.Ordinal)
-                                                  && f.Key.EndsWith(backupKey, StringComparison.Ordinal));
-        return file.Value?.Content ?? throw new KeyNotFoundException(CoreTools.Translate("Downloading backup..."));
+        var gists = await GetBackupGistsAsync(client);
+        if (gists.Count == 0)
+            throw new KeyNotFoundException(CoreTools.Translate("Log in to enable cloud backup"));
+        foreach (var gist in gists)
+        {
+            var full = await client.GetGistAsync(gist.Id);
+            var file = full.Files.FirstOrDefault(f => f.Key.StartsWith(PackageBackupStartingKey, StringComparison.Ordinal)
+                                                      && f.Key.EndsWith(backupKey, StringComparison.Ordinal));
+            if (file.Value?.Content is not null) return file.Value.Content;
+        }
+        throw new KeyNotFoundException(CoreTools.Translate("Downloading backup..."));
+    }
+
+    // All backup gists for the account, MejiroGetUI's first, then any legacy
+    // UniGetUI gists. When there is no MejiroGetUI gist but a legacy one exists,
+    // the first legacy gist is converted in place (its description is replaced
+    // with MejiroGetUI's and the MejiroGetUI readme file is added; the backup
+    // files themselves are untouched) and returned as the MejiroGetUI gist.
+    private static async Task<IReadOnlyList<GitHubGist>> GetBackupGistsAsync(GitHubApiClient client)
+    {
+        var candidates = await client.GetCurrentUserGistsAsync();
+        var mejiroGists = candidates
+            .Where(g => g.Description?.EndsWith(GistDescriptionEndingKey, StringComparison.Ordinal) == true)
+            .ToList();
+        var legacyGists = candidates
+            .Where(g => g.Description?.EndsWith(LegacyGistDescriptionEndingKey, StringComparison.Ordinal) == true)
+            .ToList();
+
+        if (mejiroGists.Count == 0 && legacyGists.Count > 0)
+        {
+            var legacy = legacyGists[0];
+            try
+            {
+                var converted = await client.EditGistAsync(legacy.Id, GistDescription,
+                    new Dictionary<string, string> { ["- MejiroGetUI Package Backups"] = ReadMeContents });
+                mejiroGists.Add(converted);
+                legacyGists.RemoveAt(0);
+            }
+            catch (Exception ex)
+            {
+                // Conversion is best-effort: the legacy gist stays readable as-is.
+                Logger.Warn(ex);
+            }
+        }
+
+        return [.. mejiroGists, .. legacyGists];
     }
 
     private static async Task<GitHubGist?> GetBackupGistAsync(GitHubApiClient client, bool createIfMissing)
     {
-        var candidates = await client.GetCurrentUserGistsAsync();
-        var gist = candidates.FirstOrDefault(g => g.Description?.EndsWith(GistDescriptionEndingKey, StringComparison.Ordinal) == true);
-        if (gist is not null || !createIfMissing) return gist;
+        var gists = await GetBackupGistsAsync(client);
+        if (gists.Count > 0) return gists[0];
+        if (!createIfMissing) return null;
         return await client.CreateGistAsync(GistDescription, isPublic: false,
             new Dictionary<string, string> { ["- MejiroGetUI Package Backups"] = ReadMeContents });
     }
