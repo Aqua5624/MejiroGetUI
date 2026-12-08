@@ -38,8 +38,8 @@ namespace MejiroGetUI.Core.Data
                 return __console_encoding;
             }
         }
-        public const string VersionName = "1.0.0.0"; // Do not modify this line, use file scripts/set-version.ps1
-        public const int BuildNumber = 106; // Do not modify this line, use file scripts/set-version.ps1
+        public const string VersionName = "2026.3.6-M"; // Do not modify this line, use file scripts/set-version.ps1
+        public const int BuildNumber = 107; // Do not modify this line, use file scripts/set-version.ps1
 
         public const string UserAgentString =
             $"MejiroGetUI/{VersionName} (https://github.com/Aqua5624/MejiroGetUI)";

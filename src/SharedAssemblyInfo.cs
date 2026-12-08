@@ -9,9 +9,9 @@ using System.Runtime.Versioning;
 [assembly: AssemblyDefaultAlias("MejiroGetUI")]
 [assembly: AssemblyCompany("Aqua5624")]
 [assembly: AssemblyCopyright("Copyright 2021-2026 Aqua5624")]
-[assembly: AssemblyVersion("1.0.0.0")]
-[assembly: AssemblyFileVersion("1.0.0.0")]
-[assembly: AssemblyInformationalVersion("1.0.0.0")]
+[assembly: AssemblyVersion("2026.3.6.0")]
+[assembly: AssemblyFileVersion("2026.3.6.0")]
+[assembly: AssemblyInformationalVersion("2026.3.6-M")]
 #if WINDOWS
 [assembly: SupportedOSPlatform("windows10.0.19041")]
 #endif
