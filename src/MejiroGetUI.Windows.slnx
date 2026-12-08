@@ -1,0 +1,304 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="arm64" />
+  </Configurations>
+  <Folder Name="/ExternalLibraries/">
+    <Project Path="ExternalLibraries.Clipboard/ExternalLibraries.Clipboard.csproj">
+      <Platform Solution="*|arm64" Project="arm64" />
+      <Platform Solution="*|x64" Project="x64" />
+    </Project>
+    <Project Path="ExternalLibraries.FilePickers/ExternalLibraries.FilePickers.csproj">
+      <Platform Solution="*|arm64" Project="arm64" />
+      <Platform Solution="*|x64" Project="x64" />
+    </Project>
+    <Project Path="WindowsPackageManager.Interop/ExternalLibraries.WindowsPackageManager.Interop.csproj">
+      <Platform Solution="*|arm64" Project="arm64" />
+      <Platform Solution="*|x64" Project="x64" />
+    </Project>
+  </Folder>
+  <Folder Name="/Solution Items/">
+    <File Path="Directory.Build.props" />
+    <File Path="SharedAssemblyInfo.cs" />
+  </Folder>
+  <Folder Name="/MejiroGetUI.AgentSkills/">
+    <Project Path="MejiroGetUI.AgentSkills/MejiroGetUI.AgentSkills.csproj">
+      <Platform Solution="*|arm64" Project="arm64" />
+      <Platform Solution="*|x64" Project="x64" />
+    </Project>
+    <Project Path="MejiroGetUI.AgentSkills.Cli/MejiroGetUI.AgentSkills.Cli.csproj">
+      <Platform Solution="*|arm64" Project="arm64" />
+      <Platform Solution="*|x64" Project="x64" />
+    </Project>
+  </Folder>
+  <Folder Name="/MejiroGetUI.AgentPolicy/">
+    <Project Path="MejiroGetUI.AgentPolicy.ElevatedHelper/MejiroGetUI.AgentPolicy.ElevatedHelper.csproj">
+      <Platform Solution="*|arm64" Project="arm64" />
+      <Platform Solution="*|x64" Project="x64" />
+    </Project>
+  </Folder>
+  <Project Path="MejiroGetUI.CliLauncher/MejiroGetUI.CliLauncher.csproj">
+    <Platform Solution="*|arm64" Project="arm64" />
+    <Platform Solution="*|x64" Project="x64" />
+  </Project>
+  <Folder Name="/MejiroGetUI.Core.Logger/" />
+  <Folder Name="/MejiroGetUI.Core/">
+    <Project Path="MejiroGetUI.Core.Classes/MejiroGetUI.Core.Classes.csproj">
+      <Platform Solution="*|arm64" Project="arm64" />
+      <Platform Solution="*|x64" Project="x64" />
+    </Project>
+    <Project Path="MejiroGetUI.Core.Data/MejiroGetUI.Core.Data.csproj">
+      <Platform Solution="*|arm64" Project="arm64" />
+      <Platform Solution="*|x64" Project="x64" />
+    </Project>
+    <Project Path="MejiroGetUI.Core.IconStore/MejiroGetUI.Core.IconEngine.csproj">
+      <Platform Solution="*|arm64" Project="arm64" />
+      <Platform Solution="*|x64" Project="x64" />
+    </Project>
+    <Project Path="MejiroGetUI.Core.LanguageEngine/MejiroGetUI.Core.LanguageEngine.csproj">
+      <Platform Solution="*|arm64" Project="arm64" />
+      <Platform Solution="*|x64" Project="x64" />
+    </Project>
+    <Project Path="MejiroGetUI.Core.Logger/MejiroGetUI.Core.Logging.csproj">
+      <Platform Solution="*|arm64" Project="arm64" />
+      <Platform Solution="*|x64" Project="x64" />
+    </Project>
+    <Project Path="MejiroGetUI.Core.SecureSettings/MejiroGetUI.Core.SecureSettings.csproj">
+      <Platform Solution="*|arm64" Project="arm64" />
+      <Platform Solution="*|x64" Project="x64" />
+    </Project>
+    <Project Path="MejiroGetUI.Core.Settings/MejiroGetUI.Core.Settings.csproj">
+      <Platform Solution="*|arm64" Project="arm64" />
+      <Platform Solution="*|x64" Project="x64" />
+    </Project>
+    <Project Path="MejiroGetUI.Core.Tools/MejiroGetUI.Core.Tools.csproj">
+      <Platform Solution="*|arm64" Project="arm64" />
+      <Platform Solution="*|x64" Project="x64" />
+    </Project>
+  </Folder>
+  <Folder Name="/MejiroGetUI.Core/Tests/">
+    <Project Path="MejiroGetUI.Core.Classes.Tests/MejiroGetUI.Core.Classes.Tests.csproj">
+      <Platform Solution="*|arm64" Project="arm64" />
+      <Platform Solution="*|x64" Project="x64" />
+    </Project>
+    <Project Path="MejiroGetUI.Core.Data.Tests/MejiroGetUI.Core.Data.Tests.csproj">
+      <Platform Solution="*|arm64" Project="arm64" />
+      <Platform Solution="*|x64" Project="x64" />
+    </Project>
+    <Project Path="MejiroGetUI.Core.IconEngine.Tests/MejiroGetUI.Core.IconEngine.Tests.csproj">
+      <Platform Solution="*|arm64" Project="arm64" />
+      <Platform Solution="*|x64" Project="x64" />
+    </Project>
+    <Project Path="MejiroGetUI.Core.Language.Tests/MejiroGetUI.Core.LanguageEngine.Tests.csproj">
+      <Platform Solution="*|arm64" Project="arm64" />
+      <Platform Solution="*|x64" Project="x64" />
+    </Project>
+    <Project Path="MejiroGetUI.Core.Logging.Tests/MejiroGetUI.Core.Logging.Tests.csproj">
+      <Platform Solution="*|arm64" Project="arm64" />
+      <Platform Solution="*|x64" Project="x64" />
+    </Project>
+    <Project Path="MejiroGetUI.Core.Settings.Tests/MejiroGetUI.Core.Settings.Tests.csproj">
+      <Platform Solution="*|arm64" Project="arm64" />
+      <Platform Solution="*|x64" Project="x64" />
+    </Project>
+    <Project Path="MejiroGetUI.Core.Tools.Tests/MejiroGetUI.Core.Tools.Tests.csproj">
+      <Platform Solution="*|arm64" Project="arm64" />
+      <Platform Solution="*|x64" Project="x64" />
+    </Project>
+  </Folder>
+  <Folder Name="/MejiroGetUI.Extensions/">
+    <Project Path="MejiroGetUI.Extensions.Drivers/MejiroGetUI.Extensions.Drivers.csproj">
+      <Platform Solution="*|arm64" Project="arm64" />
+      <Platform Solution="*|x64" Project="x64" />
+    </Project>
+    <Project Path="MejiroGetUI.Extensions.GitRepositories/MejiroGetUI.Extensions.GitRepositories.csproj">
+      <Platform Solution="*|arm64" Project="arm64" />
+      <Platform Solution="*|x64" Project="x64" />
+    </Project>
+    <Project Path="MejiroGetUI.Extensions.AgentSkills.Tests/MejiroGetUI.Extensions.AgentSkills.Tests.csproj">
+      <Platform Solution="*|arm64" Project="arm64" />
+      <Platform Solution="*|x64" Project="x64" />
+    </Project>
+    <Project Path="MejiroGetUI.Extensions.AgentSkills/MejiroGetUI.Extensions.AgentSkills.csproj">
+      <Platform Solution="*|arm64" Project="arm64" />
+      <Platform Solution="*|x64" Project="x64" />
+    </Project>
+    <Project Path="MejiroGetUI.Extensions.Drivers.Tests/MejiroGetUI.Extensions.Drivers.Tests.csproj">
+      <Platform Solution="*|arm64" Project="arm64" />
+      <Platform Solution="*|x64" Project="x64" />
+    </Project>
+    <Project Path="MejiroGetUI.Extensions.GitRepositories.Tests/MejiroGetUI.Extensions.GitRepositories.Tests.csproj">
+      <Platform Solution="*|arm64" Project="arm64" />
+      <Platform Solution="*|x64" Project="x64" />
+    </Project>
+  </Folder>
+  <Folder Name="/MejiroGetUI.Interface/">
+    <Project Path="MejiroGetUI.Interface.IpcApi/MejiroGetUI.Interface.IpcApi.csproj">
+      <Platform Solution="*|arm64" Project="arm64" />
+      <Platform Solution="*|x64" Project="x64" />
+    </Project>
+    <Project Path="MejiroGetUI.Interface.Enums/MejiroGetUI.Interface.Enums.csproj">
+      <Platform Solution="*|arm64" Project="arm64" />
+      <Platform Solution="*|x64" Project="x64" />
+    </Project>
+    <Project Path="MejiroGetUI.Interface.Telemetry/MejiroGetUI.Interface.Telemetry.csproj">
+      <Platform Solution="*|arm64" Project="arm64" />
+      <Platform Solution="*|x64" Project="x64" />
+    </Project>
+  </Folder>
+  <Folder Name="/MejiroGetUI.PackageEngine.PackageEngine/" />
+  <Folder Name="/MejiroGetUI.PackageEngine/">
+    <Project Path="MejiroGetUI.PackageEngine.Enums/MejiroGetUI.PackageEngine.Structs.csproj">
+      <Platform Solution="*|arm64" Project="arm64" />
+      <Platform Solution="*|x64" Project="x64" />
+    </Project>
+    <Project Path="MejiroGetUI.PackageEngine.Interfaces/MejiroGetUI.PackageEngine.Interfaces.csproj">
+      <Platform Solution="*|arm64" Project="arm64" />
+      <Platform Solution="*|x64" Project="x64" />
+    </Project>
+    <Project Path="MejiroGetUI.PackageEngine.Managers.Homebrew/MejiroGetUI.PackageEngine.Managers.Homebrew.csproj">
+      <Platform Solution="*|arm64" Project="arm64" />
+      <Platform Solution="*|x64" Project="x64" />
+    </Project>
+    <Project Path="MejiroGetUI.PackageEngine.Managers.MacPkg/MejiroGetUI.PackageEngine.Managers.MacPkg.csproj">
+      <Platform Solution="*|arm64" Project="arm64" />
+      <Platform Solution="*|x64" Project="x64" />
+    </Project>
+    <Project Path="MejiroGetUI.PackageEngine.Operations/MejiroGetUI.PackageEngine.Operations.csproj">
+      <Platform Solution="*|arm64" Project="arm64" />
+      <Platform Solution="*|x64" Project="x64" />
+    </Project>
+    <Project Path="MejiroGetUI.PackageEngine.AgentBroker/MejiroGetUI.PackageEngine.AgentBroker.csproj">
+      <Platform Solution="*|arm64" Project="arm64" />
+      <Platform Solution="*|x64" Project="x64" />
+    </Project>
+    <Project Path="MejiroGetUI.PackageEngine.PackageEngine/MejiroGetUI.PackageEngine.PEInterface.csproj">
+      <Platform Solution="*|arm64" Project="arm64" />
+      <Platform Solution="*|x64" Project="x64" />
+    </Project>
+    <Project Path="MejiroGetUI.PackageEngine.PackageLoader/MejiroGetUI.PackageEngine.PackageLoaders.csproj">
+      <Platform Solution="*|arm64" Project="arm64" />
+      <Platform Solution="*|x64" Project="x64" />
+    </Project>
+    <Project Path="MejiroGetUI.PackageEngine.PackageManagerClasses/MejiroGetUI.PackageEngine.Classes.csproj">
+      <Platform Solution="*|arm64" Project="arm64" />
+      <Platform Solution="*|x64" Project="x64" />
+    </Project>
+    <Project Path="MejiroGetUI.PackageEngine.Serializable/MejiroGetUI.PackageEngine.Serializable.csproj">
+      <Platform Solution="*|arm64" Project="arm64" />
+      <Platform Solution="*|x64" Project="x64" />
+    </Project>
+  </Folder>
+  <Folder Name="/MejiroGetUI.PackageEngine/Managers/">
+    <Project Path="MejiroGetUI.PackageEngine.Managers.Apt/MejiroGetUI.PackageEngine.Managers.Apt.csproj">
+      <Platform Solution="*|arm64" Project="arm64" />
+      <Platform Solution="*|x64" Project="x64" />
+    </Project>
+    <Project Path="MejiroGetUI.PackageEngine.Managers.Bun/MejiroGetUI.PackageEngine.Managers.Bun.csproj">
+      <Platform Solution="*|arm64" Project="arm64" />
+      <Platform Solution="*|x64" Project="x64" />
+    </Project>
+    <Project Path="MejiroGetUI.PackageEngine.Managers.Cargo/MejiroGetUI.PackageEngine.Managers.Cargo.csproj">
+      <Platform Solution="*|arm64" Project="arm64" />
+      <Platform Solution="*|x64" Project="x64" />
+    </Project>
+    <Project Path="MejiroGetUI.PackageEngine.Managers.Chocolatey/MejiroGetUI.PackageEngine.Managers.Chocolatey.csproj">
+      <Platform Solution="*|arm64" Project="arm64" />
+      <Platform Solution="*|x64" Project="x64" />
+    </Project>
+    <Project Path="MejiroGetUI.PackageEngine.Managers.Dnf/MejiroGetUI.PackageEngine.Managers.Dnf.csproj">
+      <Platform Solution="*|arm64" Project="arm64" />
+      <Platform Solution="*|x64" Project="x64" />
+    </Project>
+    <Project Path="MejiroGetUI.PackageEngine.Managers.Dotnet/MejiroGetUI.PackageEngine.Managers.Dotnet.csproj">
+      <Platform Solution="*|arm64" Project="arm64" />
+      <Platform Solution="*|x64" Project="x64" />
+    </Project>
+    <Project Path="MejiroGetUI.PackageEngine.Managers.Npm/MejiroGetUI.PackageEngine.Managers.Npm.csproj">
+      <Platform Solution="*|arm64" Project="arm64" />
+      <Platform Solution="*|x64" Project="x64" />
+    </Project>
+    <Project Path="MejiroGetUI.PackageEngine.Managers.Pacman/MejiroGetUI.PackageEngine.Managers.Pacman.csproj">
+      <Platform Solution="*|arm64" Project="arm64" />
+      <Platform Solution="*|x64" Project="x64" />
+    </Project>
+    <Project Path="MejiroGetUI.PackageEngine.Managers.Aur/MejiroGetUI.PackageEngine.Managers.Aur.csproj">
+      <Platform Solution="*|arm64" Project="arm64" />
+      <Platform Solution="*|x64" Project="x64" />
+    </Project>
+    <Project Path="MejiroGetUI.PackageEngine.Managers.Pip/MejiroGetUI.PackageEngine.Managers.Pip.csproj">
+      <Platform Solution="*|arm64" Project="arm64" />
+      <Platform Solution="*|x64" Project="x64" />
+    </Project>
+    <Project Path="MejiroGetUI.PackageEngine.Managers.PowerShell/MejiroGetUI.PackageEngine.Managers.PowerShell.csproj">
+      <Platform Solution="*|arm64" Project="arm64" />
+      <Platform Solution="*|x64" Project="x64" />
+    </Project>
+    <Project Path="MejiroGetUI.PackageEngine.Managers.PowerShell7/MejiroGetUI.PackageEngine.Managers.PowerShell7.csproj">
+      <Platform Solution="*|arm64" Project="arm64" />
+      <Platform Solution="*|x64" Project="x64" />
+    </Project>
+    <Project Path="MejiroGetUI.PackageEngine.Managers.Scoop/MejiroGetUI.PackageEngine.Managers.Scoop.csproj">
+      <Platform Solution="*|arm64" Project="arm64" />
+      <Platform Solution="*|x64" Project="x64" />
+    </Project>
+    <Project Path="MejiroGetUI.PackageEngine.Managers.Snap/MejiroGetUI.PackageEngine.Managers.Snap.csproj">
+      <Platform Solution="*|arm64" Project="arm64" />
+      <Platform Solution="*|x64" Project="x64" />
+    </Project>
+    <Project Path="MejiroGetUI.PackageEngine.Managers.Flatpak/MejiroGetUI.PackageEngine.Managers.Flatpak.csproj">
+      <Platform Solution="*|arm64" Project="arm64" />
+      <Platform Solution="*|x64" Project="x64" />
+    </Project>
+    <Project Path="MejiroGetUI.PackageEngine.Managers.Vcpkg/MejiroGetUI.PackageEngine.Managers.Vcpkg.csproj">
+      <Platform Solution="*|arm64" Project="arm64" />
+      <Platform Solution="*|x64" Project="x64" />
+    </Project>
+    <Project Path="MejiroGetUI.PackageEngine.Managers.WinInstaller/MejiroGetUI.PackageEngine.Managers.WinInstaller.csproj">
+      <Platform Solution="*|arm64" Project="arm64" />
+      <Platform Solution="*|x64" Project="x64" />
+    </Project>
+    <Project Path="MejiroGetUI.PackageEngine.Managers.WinGet/MejiroGetUI.PackageEngine.Managers.WinGet.csproj">
+      <Platform Solution="*|arm64" Project="arm64" />
+      <Platform Solution="*|x64" Project="x64" />
+    </Project>
+  </Folder>
+  <Folder Name="/MejiroGetUI.PackageEngine/Managers/Generic/">
+    <Project Path="MejiroGetUI.PackageEngine.Managers.Generic.InstallerFeeds/MejiroGetUI.PackageEngine.Managers.Generic.InstallerFeeds.csproj">
+      <Platform Solution="*|arm64" Project="arm64" />
+      <Platform Solution="*|x64" Project="x64" />
+    </Project>
+    <Project Path="MejiroGetUI.PackageEngine.Managers.Generic.NuGet/MejiroGetUI.PackageEngine.Managers.Generic.NuGet.csproj">
+      <Platform Solution="*|arm64" Project="arm64" />
+      <Platform Solution="*|x64" Project="x64" />
+    </Project>
+  </Folder>
+  <Folder Name="/MejiroGetUI.PackageEngine/Tests/">
+    <Project Path="MejiroGetUI.PackageEngine.Serializable.Tests/MejiroGetUI.PackageEngine.Serializable.Tests.csproj">
+      <Platform Solution="*|arm64" Project="arm64" />
+      <Platform Solution="*|x64" Project="x64" />
+    </Project>
+    <Project Path="MejiroGetUI.PackageEngine.Tests/MejiroGetUI.PackageEngine.Tests.csproj">
+      <Platform Solution="*|arm64" Project="arm64" />
+      <Platform Solution="*|x64" Project="x64" />
+    </Project>
+  </Folder>
+  <Project Path="MejiroGetUI.Interface.Telemetry.Tests/MejiroGetUI.Interface.Telemetry.Tests.csproj">
+    <Platform Solution="*|arm64" Project="arm64" />
+    <Platform Solution="*|x64" Project="x64" />
+  </Project>
+  <Folder Name="/MejiroGetUI.Tui/">
+    <Project Path="MejiroGetUI.Tui/MejiroGetUI.Tui.csproj">
+      <Platform Solution="*|arm64" Project="arm64" />
+      <Platform Solution="*|x64" Project="x64" />
+    </Project>
+    <Project Path="MejiroGetUI.Tui.Tests/MejiroGetUI.Tui.Tests.csproj">
+      <Platform Solution="*|arm64" Project="arm64" />
+      <Platform Solution="*|x64" Project="x64" />
+    </Project>
+  </Folder>
+  <Project Path="MejiroGetUI.Tests/MejiroGetUI.Tests.csproj">
+    <Platform Solution="*|arm64" Project="arm64" />
+    <Platform Solution="*|x64" Project="x64" />
+  </Project>
+</Solution>

@@ -1,7 +1,7 @@
 #!/usr/bin/env pwsh
 <#
 .SYNOPSIS
-    Builds a local UniGetUI Chocolatey package.
+    Builds a local MejiroGetUI Chocolatey package.
 
 .DESCRIPTION
     Reproduces the Chocolatey packaging portion of Devolutions/release-notes CI.
@@ -11,7 +11,7 @@
     debugging.
 
 .PARAMETER Version
-    UniGetUI version to package, for example 2026.1.6. If omitted, the latest
+    MejiroGetUI version to package, for example 2026.1.6. If omitted, the latest
     GitHub release is used.
 
 .PARAMETER OutputPath
@@ -51,11 +51,11 @@ param(
 $ErrorActionPreference = 'Stop'
 
 $RepoRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
-$TemplateDir = Join-Path $RepoRoot "package" "chocolatey" "unigetui"
+$TemplateDir = Join-Path $RepoRoot "package" "chocolatey" "mejirogetui"
 $OutputPath = [System.IO.Path]::GetFullPath($OutputPath)
 $DownloadDir = Join-Path $OutputPath "downloads"
 $StagingRoot = Join-Path $OutputPath "staging"
-$StagingDir = Join-Path $StagingRoot "unigetui"
+$StagingDir = Join-Path $StagingRoot "mejirogetui"
 
 function Invoke-GitHubApi {
     param(
@@ -65,7 +65,7 @@ function Invoke-GitHubApi {
 
     $headers = @{
         'Accept' = 'application/vnd.github+json'
-        'User-Agent' = 'UniGetUI-Chocolatey-Local-Pack'
+        'User-Agent' = 'MejiroGetUI-Chocolatey-Local-Pack'
     }
 
     if ($env:GITHUB_TOKEN) {
@@ -84,7 +84,7 @@ function Download-File {
         [string] $DestinationPath
     )
 
-    $headers = @{ 'User-Agent' = 'UniGetUI-Chocolatey-Local-Pack' }
+    $headers = @{ 'User-Agent' = 'MejiroGetUI-Chocolatey-Local-Pack' }
     if ($env:GITHUB_TOKEN) {
         $headers['Authorization'] = "Bearer $($env:GITHUB_TOKEN)"
     }
@@ -98,12 +98,12 @@ function Get-Release {
     )
 
     if ([string]::IsNullOrWhiteSpace($RequestedVersion)) {
-        return Invoke-GitHubApi -Uri 'https://api.github.com/repos/Devolutions/UniGetUI/releases/latest'
+        return Invoke-GitHubApi -Uri 'https://api.github.com/repos/Aqua5624/MejiroGetUI/releases/latest'
     }
 
     $tag = if ($RequestedVersion.StartsWith('v')) { $RequestedVersion } else { "v$RequestedVersion" }
     $escapedTag = [System.Uri]::EscapeDataString($tag)
-    return Invoke-GitHubApi -Uri "https://api.github.com/repos/Devolutions/UniGetUI/releases/tags/$escapedTag"
+    return Invoke-GitHubApi -Uri "https://api.github.com/repos/Aqua5624/MejiroGetUI/releases/tags/$escapedTag"
 }
 
 function Get-CurrentPackageVersion {
@@ -156,7 +156,7 @@ if ($BuildLocalInstaller -and $InstallerPath) {
 }
 
 $useEmbeddedInstaller = $BuildLocalInstaller -or -not [string]::IsNullOrWhiteSpace($InstallerPath)
-$installerAssetName = 'UniGetUI.Installer.x64.exe'
+$installerAssetName = 'MejiroGetUI.Installer.x64.exe'
 $installerUrl = $null
 $release = $null
 
@@ -175,7 +175,7 @@ if ($BuildLocalInstaller) {
         $buildArgs['SkipTests'] = $true
     }
 
-    Write-Host 'Building local UniGetUI installer from the current checkout'
+    Write-Host 'Building local MejiroGetUI installer from the current checkout'
     & (Join-Path $PSScriptRoot 'build.ps1') @buildArgs
     if ($LASTEXITCODE -ne 0) {
         throw "Local installer build failed with exit code $LASTEXITCODE"
@@ -187,7 +187,7 @@ if ($BuildLocalInstaller) {
     }
 
     $packageVersion = if ([string]::IsNullOrWhiteSpace($Version)) { Get-CurrentPackageVersion } else { $Version }
-    Write-Host "Packaging UniGetUI Chocolatey package from local installer $InstallerPath"
+    Write-Host "Packaging MejiroGetUI Chocolatey package from local installer $InstallerPath"
 }
 elseif (-not [string]::IsNullOrWhiteSpace($InstallerPath)) {
     $InstallerPath = [System.IO.Path]::GetFullPath($InstallerPath)
@@ -196,7 +196,7 @@ elseif (-not [string]::IsNullOrWhiteSpace($InstallerPath)) {
     }
 
     $packageVersion = if ([string]::IsNullOrWhiteSpace($Version)) { Get-CurrentPackageVersion } else { $Version }
-    Write-Host "Packaging UniGetUI Chocolatey package from local installer $InstallerPath"
+    Write-Host "Packaging MejiroGetUI Chocolatey package from local installer $InstallerPath"
 }
 else {
     $release = Get-Release -RequestedVersion $Version
@@ -212,7 +212,7 @@ else {
         throw "Could not find asset 'checksums.txt' in release $($release.tag_name)"
     }
 
-    Write-Host "Packaging UniGetUI Chocolatey package for release $($release.tag_name)"
+    Write-Host "Packaging MejiroGetUI Chocolatey package for release $($release.tag_name)"
     Write-Host "Installer asset: $($installerAsset.browser_download_url)"
 
     $installerPath = Join-Path $DownloadDir $installerAsset.name
@@ -243,9 +243,9 @@ if ($useEmbeddedInstaller) {
     $sha256 = (Get-FileHash -Path $InstallerPath -Algorithm SHA256).Hash.ToUpperInvariant()
 }
 
-$nuspecTemplatePath = Join-Path $StagingDir 'unigetui.template.nuspec'
+$nuspecTemplatePath = Join-Path $StagingDir 'mejirogetui.template.nuspec'
 $installTemplatePath = Join-Path $StagingDir 'tools' 'chocolateyInstall.template.ps1'
-$nuspecPath = Join-Path $StagingDir 'unigetui.nuspec'
+$nuspecPath = Join-Path $StagingDir 'mejirogetui.nuspec'
 $installScriptPath = Join-Path $StagingDir 'tools' 'chocolateyInstall.ps1'
 
 $nuspecContent = (Get-Content $nuspecTemplatePath -Raw).Replace('$VAR1$', $packageVersion)
@@ -283,7 +283,7 @@ Set-Content -Path $installScriptPath -Value $installContent -Encoding utf8NoBOM
 
 Push-Location $StagingDir
 try {
-    & choco pack 'unigetui.nuspec' --outputdirectory $OutputPath
+    & choco pack 'mejirogetui.nuspec' --outputdirectory $OutputPath
     if ($LASTEXITCODE -ne 0) {
         throw "choco pack failed with exit code $LASTEXITCODE"
     }
@@ -292,9 +292,9 @@ finally {
     Pop-Location
 }
 
-$packagePath = Join-Path $OutputPath "unigetui.$packageVersion.nupkg"
+$packagePath = Join-Path $OutputPath "mejirogetui.$packageVersion.nupkg"
 if (-not (Test-Path $packagePath)) {
-    $packagePath = Get-ChildItem -Path $OutputPath -Filter 'unigetui.*.nupkg' | Sort-Object LastWriteTime -Descending | Select-Object -First 1 -ExpandProperty FullName
+    $packagePath = Get-ChildItem -Path $OutputPath -Filter 'mejirogetui.*.nupkg' | Sort-Object LastWriteTime -Descending | Select-Object -First 1 -ExpandProperty FullName
 }
 
 Write-Host "SHA256 (installer): $sha256"

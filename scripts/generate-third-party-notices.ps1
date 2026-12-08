@@ -28,17 +28,17 @@ $NoticesPath = Join-Path $OutputDir 'THIRD-PARTY-NOTICES.txt'
 Remove-Item -LiteralPath $NoticesPath, ([IO.Path]::ChangeExtension($NoticesPath, '.json')) -ErrorAction SilentlyContinue
 
 if (-not $DepsJson) {
-    $DepsJson = Get-ChildItem (Join-Path $RepoRoot 'src/UniGetUI.Avalonia/bin') -Recurse -File -Filter 'UniGetUI.deps.json' |
+    $DepsJson = Get-ChildItem (Join-Path $RepoRoot 'src/MejiroGetUI.Avalonia/bin') -Recurse -File -Filter 'MejiroGetUI.deps.json' |
         Where-Object { $_.Directory.Name -eq $RuntimeIdentifier -and $_.FullName -match '[\\/]Release[\\/]' } |
         Sort-Object LastWriteTimeUtc -Descending |
         Select-Object -First 1 -ExpandProperty FullName
     if (-not $DepsJson) {
-        throw "No Release UniGetUI.deps.json found for $RuntimeIdentifier under src/UniGetUI.Avalonia/bin. Build or publish UniGetUI for that runtime first."
+        throw "No Release MejiroGetUI.deps.json found for $RuntimeIdentifier under src/MejiroGetUI.Avalonia/bin. Build or publish MejiroGetUI for that runtime first."
     }
 }
 
 if (-not $Version) {
-    $CoreData = Get-Content (Join-Path $RepoRoot 'src/UniGetUI.Core.Data/CoreData.cs') -Raw
+    $CoreData = Get-Content (Join-Path $RepoRoot 'src/MejiroGetUI.Core.Data/CoreData.cs') -Raw
     if ($CoreData -notmatch 'VersionName\s*=\s*"([^"]+)"') {
         throw 'Could not read VersionName from CoreData.cs.'
     }
@@ -69,7 +69,7 @@ if ($IsWindowsTarget) {
     $PingetVersion = Get-PackageVersion 'Devolutions.Pinget.Cli.Rust'
     $CratesVersion = (Get-Content -LiteralPath $PingetCrates -Raw | ConvertFrom-Json).appVersion
     if ($PingetVersion -ne $CratesVersion) {
-        throw "config/pinget-crates.json lists the crates of pinget $CratesVersion, but UniGetUI ships pinget $PingetVersion. Run scripts/third-party-licenses/Update-PingetCrates.ps1."
+        throw "config/pinget-crates.json lists the crates of pinget $CratesVersion, but MejiroGetUI ships pinget $PingetVersion. Run scripts/third-party-licenses/Update-PingetCrates.ps1."
     }
     $ArtifactPaths += $PingetCrates
 }
@@ -103,7 +103,7 @@ try {
     Write-Host "Version   : $Version"
 
     & (Join-Path $ToolRoot 'Invoke-ThirdPartyLicenses.ps1') `
-        -AppName 'UniGetUI' `
+        -AppName 'MejiroGetUI' `
         -AppVersion $Version `
         -ArtifactPath $ArtifactPaths `
         -BinariesPath $PublishDir `

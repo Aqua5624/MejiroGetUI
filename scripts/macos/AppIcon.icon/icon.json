@@ -22,8 +22,8 @@
           "blend-mode" : "normal",
           "glass" : false,
           "hidden" : false,
-          "image-name" : "devolutions-unigetui-icon-fullbleed.svg",
-          "name" : "devolutions-unigetui-icon",
+          "image-name" : "devolutions-mejirogetui-icon-fullbleed.svg",
+          "name" : "devolutions-mejirogetui-icon",
           "position" : {
             "scale" : 14.222222,
             "translation-in-points" : [

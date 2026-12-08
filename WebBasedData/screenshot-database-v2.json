@@ -10049,23 +10049,23 @@
       "images": []
     },
     "Devolutions.Agent": {
-      "icon": "https://raw.githubusercontent.com/Devolutions/UniGetUI/main/WebBasedData/icons/devolutions-agent-icon.png",
+      "icon": "https://raw.githubusercontent.com/Aqua5624/MejiroGetUI/main/WebBasedData/icons/devolutions-agent-icon.png",
       "images": []
     },
     "Devolutions.Gateway": {
-      "icon": "https://raw.githubusercontent.com/Devolutions/UniGetUI/main/WebBasedData/icons/gateway-icon.png",
+      "icon": "https://raw.githubusercontent.com/Aqua5624/MejiroGetUI/main/WebBasedData/icons/gateway-icon.png",
       "images": []
     },
     "Devolutions.Jetsocat": {
-      "icon": "https://raw.githubusercontent.com/Devolutions/UniGetUI/main/WebBasedData/icons/gateway-icon.png",
+      "icon": "https://raw.githubusercontent.com/Aqua5624/MejiroGetUI/main/WebBasedData/icons/gateway-icon.png",
       "images": []
     },
     "Devolutions.Launcher": {
-      "icon": "https://raw.githubusercontent.com/Devolutions/UniGetUI/main/WebBasedData/icons/launcher-icon.png",
+      "icon": "https://raw.githubusercontent.com/Aqua5624/MejiroGetUI/main/WebBasedData/icons/launcher-icon.png",
       "images": []
     },
     "Devolutions.MsRdpEx": {
-      "icon": "https://raw.githubusercontent.com/Devolutions/UniGetUI/main/WebBasedData/icons/msrdpex-icon.png",
+      "icon": "https://raw.githubusercontent.com/Aqua5624/MejiroGetUI/main/WebBasedData/icons/msrdpex-icon.png",
       "images": [
         "https://raw.githubusercontent.com/Devolutions/MsRdpEx/master/images/MsRdpEx_installed.png"
       ]
@@ -10075,27 +10075,27 @@
       "images": []
     },
     "Devolutions.RemoteDesktopManager": {
-      "icon": "https://raw.githubusercontent.com/Devolutions/UniGetUI/main/WebBasedData/icons/remote-desktop-manager-icon.png",
+      "icon": "https://raw.githubusercontent.com/Aqua5624/MejiroGetUI/main/WebBasedData/icons/remote-desktop-manager-icon.png",
       "images": []
     },
     "Devolutions.RemoteDesktopManagerAgent": {
-      "icon": "https://raw.githubusercontent.com/Devolutions/UniGetUI/main/WebBasedData/icons/remote-desktop-manager-agent-icon.png",
+      "icon": "https://raw.githubusercontent.com/Aqua5624/MejiroGetUI/main/WebBasedData/icons/remote-desktop-manager-agent-icon.png",
       "images": []
     },
     "Devolutions.ServerConsole": {
-      "icon": "https://raw.githubusercontent.com/Devolutions/UniGetUI/main/WebBasedData/icons/server-icon.png",
+      "icon": "https://raw.githubusercontent.com/Aqua5624/MejiroGetUI/main/WebBasedData/icons/server-icon.png",
       "images": []
     },
     "Devolutions.UniGetUI": {
-      "icon": "https://raw.githubusercontent.com/Devolutions/UniGetUI/main/media/icon.png",
+      "icon": "https://raw.githubusercontent.com/Aqua5624/MejiroGetUI/main/media/icon.png",
       "images": [
-        "https://raw.githubusercontent.com/Devolutions/UniGetUI/main/media/UniGetUI_1.png",
-        "https://raw.githubusercontent.com/Devolutions/UniGetUI/main/media/UniGetUI_3.png",
-        "https://raw.githubusercontent.com/Devolutions/UniGetUI/main/media/UniGetUI_6.png"
+        "https://raw.githubusercontent.com/Aqua5624/MejiroGetUI/main/media/MejiroGetUI_1.png",
+        "https://raw.githubusercontent.com/Aqua5624/MejiroGetUI/main/media/MejiroGetUI_3.png",
+        "https://raw.githubusercontent.com/Aqua5624/MejiroGetUI/main/media/MejiroGetUI_6.png"
       ]
     },
     "Devolutions.Workspace": {
-      "icon": "https://raw.githubusercontent.com/Devolutions/UniGetUI/main/WebBasedData/icons/workspace-icon.png",
+      "icon": "https://raw.githubusercontent.com/Aqua5624/MejiroGetUI/main/WebBasedData/icons/workspace-icon.png",
       "images": []
     },
     "de4dot": {
@@ -44395,12 +44395,12 @@
       "icon": "",
       "images": []
     },
-    "unigetui": {
-      "icon": "https://raw.githubusercontent.com/Devolutions/UniGetUI/main/media/icon.png",
+    "mejirogetui": {
+      "icon": "https://raw.githubusercontent.com/Aqua5624/MejiroGetUI/main/media/icon.png",
       "images": [
-        "https://raw.githubusercontent.com/Devolutions/UniGetUI/main/media/UniGetUI_1.png",
-        "https://raw.githubusercontent.com/Devolutions/UniGetUI/main/media/UniGetUI_3.png",
-        "https://raw.githubusercontent.com/Devolutions/UniGetUI/main/media/UniGetUI_6.png"
+        "https://raw.githubusercontent.com/Aqua5624/MejiroGetUI/main/media/MejiroGetUI_1.png",
+        "https://raw.githubusercontent.com/Aqua5624/MejiroGetUI/main/media/MejiroGetUI_3.png",
+        "https://raw.githubusercontent.com/Aqua5624/MejiroGetUI/main/media/MejiroGetUI_6.png"
       ]
     },
     "unihex": {
@@ -48983,33 +48983,33 @@
       ]
     },
     "wingetui": {
-      "icon": "https://raw.githubusercontent.com/Devolutions/UniGetUI/main/media/icon.png",
+      "icon": "https://raw.githubusercontent.com/Aqua5624/MejiroGetUI/main/media/icon.png",
       "images": [
-        "https://raw.githubusercontent.com/Devolutions/UniGetUI/main/media/UniGetUI_1.png",
-        "https://raw.githubusercontent.com/Devolutions/UniGetUI/main/media/UniGetUI_2.png",
-        "https://raw.githubusercontent.com/Devolutions/UniGetUI/main/media/UniGetUI_3.png",
-        "https://raw.githubusercontent.com/Devolutions/UniGetUI/main/media/UniGetUI_4.png",
-        "https://raw.githubusercontent.com/Devolutions/UniGetUI/main/media/UniGetUI_5.png",
-        "https://raw.githubusercontent.com/Devolutions/UniGetUI/main/media/UniGetUI_6.png",
-        "https://raw.githubusercontent.com/Devolutions/UniGetUI/main/media/UniGetUI_7.png",
-        "https://raw.githubusercontent.com/Devolutions/UniGetUI/main/media/UniGetUI_8.png",
-        "https://raw.githubusercontent.com/Devolutions/UniGetUI/main/media/UniGetUI_9.png",
-        "https://raw.githubusercontent.com/Devolutions/UniGetUI/main/media/UniGetUI_10.png"
+        "https://raw.githubusercontent.com/Aqua5624/MejiroGetUI/main/media/MejiroGetUI_1.png",
+        "https://raw.githubusercontent.com/Aqua5624/MejiroGetUI/main/media/MejiroGetUI_2.png",
+        "https://raw.githubusercontent.com/Aqua5624/MejiroGetUI/main/media/MejiroGetUI_3.png",
+        "https://raw.githubusercontent.com/Aqua5624/MejiroGetUI/main/media/MejiroGetUI_4.png",
+        "https://raw.githubusercontent.com/Aqua5624/MejiroGetUI/main/media/MejiroGetUI_5.png",
+        "https://raw.githubusercontent.com/Aqua5624/MejiroGetUI/main/media/MejiroGetUI_6.png",
+        "https://raw.githubusercontent.com/Aqua5624/MejiroGetUI/main/media/MejiroGetUI_7.png",
+        "https://raw.githubusercontent.com/Aqua5624/MejiroGetUI/main/media/MejiroGetUI_8.png",
+        "https://raw.githubusercontent.com/Aqua5624/MejiroGetUI/main/media/MejiroGetUI_9.png",
+        "https://raw.githubusercontent.com/Aqua5624/MejiroGetUI/main/media/MejiroGetUI_10.png"
       ]
     },
     "wingetuistore": {
-      "icon": "https://raw.githubusercontent.com/Devolutions/UniGetUI/main/media/icon.png",
+      "icon": "https://raw.githubusercontent.com/Aqua5624/MejiroGetUI/main/media/icon.png",
       "images": [
-        "https://raw.githubusercontent.com/Devolutions/UniGetUI/main/media/UniGetUI_1.png",
-        "https://raw.githubusercontent.com/Devolutions/UniGetUI/main/media/UniGetUI_2.png",
-        "https://raw.githubusercontent.com/Devolutions/UniGetUI/main/media/UniGetUI_3.png",
-        "https://raw.githubusercontent.com/Devolutions/UniGetUI/main/media/UniGetUI_4.png",
-        "https://raw.githubusercontent.com/Devolutions/UniGetUI/main/media/UniGetUI_5.png",
-        "https://raw.githubusercontent.com/Devolutions/UniGetUI/main/media/UniGetUI_6.png",
-        "https://raw.githubusercontent.com/Devolutions/UniGetUI/main/media/UniGetUI_7.png",
-        "https://raw.githubusercontent.com/Devolutions/UniGetUI/main/media/UniGetUI_8.png",
-        "https://raw.githubusercontent.com/Devolutions/UniGetUI/main/media/UniGetUI_9.png",
-        "https://raw.githubusercontent.com/Devolutions/UniGetUI/main/media/UniGetUI_10.png"
+        "https://raw.githubusercontent.com/Aqua5624/MejiroGetUI/main/media/MejiroGetUI_1.png",
+        "https://raw.githubusercontent.com/Aqua5624/MejiroGetUI/main/media/MejiroGetUI_2.png",
+        "https://raw.githubusercontent.com/Aqua5624/MejiroGetUI/main/media/MejiroGetUI_3.png",
+        "https://raw.githubusercontent.com/Aqua5624/MejiroGetUI/main/media/MejiroGetUI_4.png",
+        "https://raw.githubusercontent.com/Aqua5624/MejiroGetUI/main/media/MejiroGetUI_5.png",
+        "https://raw.githubusercontent.com/Aqua5624/MejiroGetUI/main/media/MejiroGetUI_6.png",
+        "https://raw.githubusercontent.com/Aqua5624/MejiroGetUI/main/media/MejiroGetUI_7.png",
+        "https://raw.githubusercontent.com/Aqua5624/MejiroGetUI/main/media/MejiroGetUI_8.png",
+        "https://raw.githubusercontent.com/Aqua5624/MejiroGetUI/main/media/MejiroGetUI_9.png",
+        "https://raw.githubusercontent.com/Aqua5624/MejiroGetUI/main/media/MejiroGetUI_10.png"
       ]
     },
     "winginx": {
@@ -50465,11 +50465,11 @@
       ]
     },
     "XPFFTQ032PTPHF": {
-      "icon": "https://raw.githubusercontent.com/Devolutions/UniGetUI/main/media/icon.png",
+      "icon": "https://raw.githubusercontent.com/Aqua5624/MejiroGetUI/main/media/icon.png",
       "images": [
-        "https://raw.githubusercontent.com/Devolutions/UniGetUI/main/media/UniGetUI_1.png",
-        "https://raw.githubusercontent.com/Devolutions/UniGetUI/main/media/UniGetUI_3.png",
-        "https://raw.githubusercontent.com/Devolutions/UniGetUI/main/media/UniGetUI_6.png"
+        "https://raw.githubusercontent.com/Aqua5624/MejiroGetUI/main/media/MejiroGetUI_1.png",
+        "https://raw.githubusercontent.com/Aqua5624/MejiroGetUI/main/media/MejiroGetUI_3.png",
+        "https://raw.githubusercontent.com/Aqua5624/MejiroGetUI/main/media/MejiroGetUI_6.png"
       ]
     },
     "xpipe": {

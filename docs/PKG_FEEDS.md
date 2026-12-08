@@ -7,7 +7,7 @@ the vendor's `.pkg`, `.dmg` or `.zip` unchanged, and users install and update it
 Windows `.exe` and `.msi` installers are published the same way, from the same feed if you like:
 see [WINDOWS_INSTALLER_FEEDS.md](WINDOWS_INSTALLER_FEEDS.md).
 
-There is nothing to repackage and no detection rule to write. UniGetUI reads each file's
+There is nothing to repackage and no detection rule to write. MejiroGetUI reads each file's
 identifier, version and app from the file itself, then checks the Mac:
 
 - **`.pkg`:** installed when macOS holds its receipt (`pkgutil --pkgs`), at the receipt's version.
@@ -24,7 +24,7 @@ identifier, version and app from the file itself, then checks the Mac:
 A feed is a location holding `.pkg`, `.dmg` and `.zip` files. In the Catalog Editor, select a
 catalog and choose **Package feed**: enter the folder or web address, then **Check feed** lists
 every package it publishes and every file it skips, with the reason. Or declare it as the
-`pkgFeed` of a catalog in the machine-wide catalog file, `/Library/Application Support/Devolutions/UniGetUI/SoftwareCatalog.json`:
+`pkgFeed` of a catalog in the machine-wide catalog file, `/Library/Application Support/Devolutions/MejiroGetUI/SoftwareCatalog.json`:
 
 ```json
 {
@@ -42,7 +42,7 @@ every package it publishes and every file it skips, with the reason. Or declare 
 
 Every package in the feed appears in that catalog. `packages` may stay empty; any entry listed
 there as well is shown alongside the feed's packages. Keep `"packages": []` even when it is empty:
-UniGetUI versions without feed support reject a catalog without it.
+MejiroGetUI versions without feed support reject a catalog without it.
 
 A feed is identified by its catalog's `id`, so renaming the catalog keeps everything in place, and
 two catalogs may share a name or even a feed. Outside the catalog page (Installed, Updates, bundles,
@@ -52,18 +52,18 @@ and the feed catalog's `id` as `"Source"`.
 
 ### Signatures
 
-Before installing, UniGetUI asks Gatekeeper about the package the same way macOS checks anything
+Before installing, MejiroGetUI asks Gatekeeper about the package the same way macOS checks anything
 downloaded: it must be signed with a Developer ID and notarized by Apple. Vendors' own packages
 and disk images usually are. A package Gatekeeper rejects is not installed.
 
 To publish your own unsigned packages, add `"allowUnsignedPackages": true` to that catalog. Its
 packages are then installed as they are, so keep its feed where only administrators can change
-it: UniGetUI refuses an unsigned file, or a file in a folder, that any user on the Mac can write
+it: MejiroGetUI refuses an unsigned file, or a file in a folder, that any user on the Mac can write
 to (such as `/Users/Shared`).
 
 A feed can be:
 
-| Location | Example | What UniGetUI reads |
+| Location | Example | What MejiroGetUI reads |
 |---|---|---|
 | A web folder (https) | `https://software.example.com/mac/` | `index.json` in that folder |
 | A local folder or a mounted share | `/Volumes/Software/mac` | the `.pkg` and `.dmg` files directly |
@@ -80,7 +80,7 @@ deep are read too.
 folder:
 
 ```bash
-/Applications/UniGetUI.app/Contents/MacOS/uniget pkg-index /path/to/mac
+/Applications/MejiroGetUI.app/Contents/MacOS/uniget pkg-index /path/to/mac
 ```
 
 The command reads every `.pkg` and `.dmg` in the folder and writes `index.json` next to them, with
@@ -106,24 +106,24 @@ to an Intel Mac.
   `installer`, and a `.dmg`'s app is copied to `/Applications`, replacing the previous version
   only once the new one is in place. Once that step starts it cannot be canceled, since stopping
   it halfway would leave a broken app.
-- Packages cannot be uninstalled from UniGetUI.
+- Packages cannot be uninstalled from MejiroGetUI.
 - With the package helper installed (below), no password is asked, and standard users can
   install too.
-- When the feed is unreachable (off the VPN, share not mounted), UniGetUI keeps showing the
+- When the feed is unreachable (off the VPN, share not mounted), MejiroGetUI keeps showing the
   packages it last listed. Installing needs the feed again.
 
 ## Installing without an administrator password
 
 By default, installing asks for an administrator password, which standard users do not have. The
 package helper is a small root service, like a management agent's, that installs what the catalog
-publishes without asking. Set it up once per Mac from a deployment script, after UniGetUI itself:
+publishes without asking. Set it up once per Mac from a deployment script, after MejiroGetUI itself:
 
 ```bash
-sudo /Applications/UniGetUI.app/Contents/MacOS/UniGetUI pkg-helper install-daemon
+sudo /Applications/MejiroGetUI.app/Contents/MacOS/MejiroGetUI pkg-helper install-daemon
 ```
 
-It runs from `/Library/LaunchDaemons/com.devolutions.unigetui.pkghelper.plist` and logs to
-`/Library/Logs/UniGetUI-pkg-helper.log`. `pkg-helper remove-daemon` removes it.
+It runs from `/Library/LaunchDaemons/com.devolutions.mejirogetui.pkghelper.plist` and logs to
+`/Library/Logs/MejiroGetUI-pkg-helper.log`. `pkg-helper remove-daemon` removes it.
 
 A user can only ask it for a package by catalog id, package id and version. The helper reads the
 catalog, lists the feed, stages and checks the package itself, with the same hash, identity and
@@ -131,13 +131,13 @@ Gatekeeper checks as any install, and refuses:
 
 - anything a catalog does not publish;
 - a catalog file, folder feed or package file that a standard user could change: each must belong
-  to root or an administrator and be writable by no one else. So install UniGetUI with its
+  to root or an administrator and be writable by no one else. So install MejiroGetUI with its
   installer package (so that the app belongs to root), and keep feeds out of shared folders such as
   `/Users/Shared`.
 - a web feed that is not served over `https`, since any user could answer on a `localhost` port
   the real server left free.
 
-When the helper is not running, or refuses a package (such as one from an unprotected feed), UniGetUI
+When the helper is not running, or refuses a package (such as one from an unprotected feed), MejiroGetUI
 falls back to the administrator prompt, which an administrator can still approve.
 
 ## Limits

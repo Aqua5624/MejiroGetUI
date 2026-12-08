@@ -6,9 +6,9 @@ using System.Net;
 using System.Runtime.InteropServices;
 using System.Security.Cryptography;
 using System.Text;
-using UniGetUI.PackageEngine.Managers.CargoManager;
+using MejiroGetUI.PackageEngine.Managers.CargoManager;
 
-string root = Path.Join(Path.GetTempPath(), "unigetui-cargo-smoke-" + Guid.NewGuid().ToString("N"));
+string root = Path.Join(Path.GetTempPath(), "mejirogetui-cargo-smoke-" + Guid.NewGuid().ToString("N"));
 Directory.CreateDirectory(root);
 Directory.CreateDirectory(Path.Join(root, "cargo-home"));
 try

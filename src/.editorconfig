@@ -345,11 +345,11 @@ dotnet_diagnostic.IDE2000.severity = warning
 
 # WinUI code-behind relies on XAML-wired event handlers that Roslyn cannot
 # reliably see as C# references.
-[UniGetUI/**.cs]
+[MejiroGetUI/**.cs]
 dotnet_diagnostic.IDE0051.severity = suggestion
 dotnet_diagnostic.IDE0060.severity = suggestion
 
-[UniGetUI/Controls/SourceManager.xaml.cs]
+[MejiroGetUI/Controls/SourceManager.xaml.cs]
 dotnet_diagnostic.IDE0044.severity = suggestion
 
 ###### End of EditorConfig from dotnet/aspnetcore repository

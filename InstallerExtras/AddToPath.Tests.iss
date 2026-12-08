@@ -10,11 +10,11 @@
 #ifdef TestAppId
 AppId={#TestAppId}
 #else
-AppId=UniGetUI-Isolated-Path-Tests
+AppId=MejiroGetUI-Isolated-Path-Tests
 #endif
-AppName=UniGetUI isolated PATH tests
+AppName=MejiroGetUI isolated PATH tests
 AppVersion=1
-DefaultDirName={tmp}\UniGetUI-Path-Tests
+DefaultDirName={tmp}\MejiroGetUI-Path-Tests
 PrivilegesRequired=lowest
 Uninstallable=no
 CreateAppDir=no
@@ -43,7 +43,7 @@ RegAddToPath=Add the uniget command to PATH
 
 const
   TestRoot = '{#TestRegistryKey}';
-  TestEntry = 'C:\UniGetUI PATH Test';
+  TestEntry = 'C:\MejiroGetUI PATH Test';
 var
   Assertions: Integer;
 
@@ -162,8 +162,8 @@ begin
     CheckValue(TestEnv, Before, Kind);
     CheckOwned(False);
   end;
-  Entry := ExpandConstant('{win}') + '\UniGetUI PATH Test';
-  Before := 'C:\Other; "%SystemRoot%\UniGetUI PATH Test\" ';
+  Entry := ExpandConstant('{win}') + '\MejiroGetUI PATH Test';
+  Before := 'C:\Other; "%SystemRoot%\MejiroGetUI PATH Test\" ';
   ResetPath(Before, PathRegExpandSz);
   PathUpdate(HKCU, TestEnv, TestOwners, Entry, True);
   CheckValue(TestEnv, Before, PathRegExpandSz);

@@ -1,7 +1,7 @@
 # Checks the agent's change after it finishes, so the pull request reports results the agent
 # did not write itself:
 #   paths         nothing under .github/ changed
-#   build         the app builds (Start-UniGetUIDev.ps1 -NoLaunch)
+#   build         the app builds (Start-MejiroGetUIDev.ps1 -NoLaunch)
 #   tests         the test projects that depend on a changed project pass
 #   formatting    both AGENTS.md formatters leave the changed C# files unchanged
 #   translations  every literal user-facing string the change adds is in lang_en.json
@@ -64,14 +64,14 @@ try {
     $codeChanged = @($changed | Where-Object { $_ -match '\.(cs|axaml|csproj|props|targets)$' }).Count -gt 0
 
     # build
-    & (Join-Path $PSScriptRoot 'Stop-UniGetUIDev.ps1') | Out-Null
+    & (Join-Path $PSScriptRoot 'Stop-MejiroGetUIDev.ps1') | Out-Null
     $started = Get-Date
     if (-not $codeChanged) {
         Add-Result 'build' 'skipped' 'no code changed'
     }
     else {
         try {
-            & (Join-Path $PSScriptRoot 'Start-UniGetUIDev.ps1') -NoLaunch *> (Join-Path $logDir 'build.log')
+            & (Join-Path $PSScriptRoot 'Start-MejiroGetUIDev.ps1') -NoLaunch *> (Join-Path $logDir 'build.log')
             Add-Result 'build' 'passed' 'Debug win-x64 build succeeded' ((Get-Date) - $started).TotalSeconds
         }
         catch {
@@ -97,7 +97,7 @@ try {
     }
     # The TUI tests take about five minutes and their test host sometimes crashes on the desktop
     # runner, so they run here only when the TUI itself changed.
-    $onlyWhenChanged = @{ 'UniGetUI.Tui.Tests' = 'src/UniGetUI.Tui/' }
+    $onlyWhenChanged = @{ 'MejiroGetUI.Tui.Tests' = 'src/MejiroGetUI.Tui/' }
     $testProjects = @($projects.Values | Where-Object {
             $name = [System.IO.Path]::GetFileNameWithoutExtension($_.Path)
             $name -like '*.Tests' -and
@@ -116,7 +116,7 @@ try {
                 continue
             }
             $started = Get-Date
-            # Serial build, as in Start-UniGetUIDev.ps1 (CS2012), and results outside the
+            # Serial build, as in Start-MejiroGetUIDev.ps1 (CS2012), and results outside the
             # working tree so they stay out of the agent's patch.
             $exit = Invoke-Logged "test-$name.log" 'dotnet' @(
                 'test', $testProject, '/p:Platform=x64', '/p:BuildInParallel=false', '-m:1', '--nologo', '-v', 'q',
@@ -136,7 +136,7 @@ try {
         $started = Get-Date
         $include = @('--include') + $csFiles
         $whitespace = Invoke-Logged 'format-whitespace.log' 'dotnet' (@('format', 'whitespace', 'src', '--folder', '--verify-no-changes', '--verbosity', 'minimal') + $include)
-        $style = Invoke-Logged 'format-style.log' 'dotnet' (@('format', 'style', 'src/UniGetUI.Windows.slnx', '--no-restore', '--verify-no-changes', '--verbosity', 'minimal') + $include)
+        $style = Invoke-Logged 'format-style.log' 'dotnet' (@('format', 'style', 'src/MejiroGetUI.Windows.slnx', '--no-restore', '--verify-no-changes', '--verbosity', 'minimal') + $include)
         $failures = @(
             if ($whitespace -ne 0) { "whitespace:`n$(Get-LogTail 'format-whitespace.log')" }
             if ($style -ne 0) { "style:`n$(Get-LogTail 'format-style.log')" }

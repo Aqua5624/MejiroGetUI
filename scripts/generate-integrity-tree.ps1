@@ -3,7 +3,7 @@
 .SYNOPSIS
     Generates an IntegrityTree.json file containing SHA256 hashes of all files
     in the specified directory. Used at build time; verified at runtime by
-    UniGetUI.Core.Tools.IntegrityTester.
+    MejiroGetUI.Core.Tools.IntegrityTester.
 
 .PARAMETER Path
     The directory to scan (typically the publish/output directory).

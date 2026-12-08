@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <TargetFramework>$(WindowsTargetFramework)</TargetFramework>
+        <TargetFrameworks />
+    </PropertyGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\MejiroGetUI.Core.Classes\MejiroGetUI.Core.Classes.csproj" />
+        <ProjectReference Include="..\MejiroGetUI.Core.Data\MejiroGetUI.Core.Data.csproj" />
+        <ProjectReference Include="..\MejiroGetUI.Core.IconStore\MejiroGetUI.Core.IconEngine.csproj" />
+        <ProjectReference Include="..\MejiroGetUI.Core.LanguageEngine\MejiroGetUI.Core.LanguageEngine.csproj" />
+        <ProjectReference Include="..\MejiroGetUI.Core.Logger\MejiroGetUI.Core.Logging.csproj" />
+        <ProjectReference Include="..\MejiroGetUI.Core.Settings\MejiroGetUI.Core.Settings.csproj" />
+        <ProjectReference Include="..\MejiroGetUI.Core.Tools\MejiroGetUI.Core.Tools.csproj" />
+        <ProjectReference Include="..\MejiroGetUI.Interface.Enums\MejiroGetUI.Interface.Enums.csproj" />
+        <ProjectReference Include="..\MejiroGetUI.PackageEngine.Enums\MejiroGetUI.PackageEngine.Structs.csproj" />
+        <ProjectReference Include="..\MejiroGetUI.PackageEngine.Interfaces\MejiroGetUI.PackageEngine.Interfaces.csproj" />
+        <ProjectReference Include="..\MejiroGetUI.PackageEngine.Managers.Generic.NuGet\MejiroGetUI.PackageEngine.Managers.Generic.NuGet.csproj" />
+        <ProjectReference Include="..\MejiroGetUI.PackageEngine.PackageManagerClasses\MejiroGetUI.PackageEngine.Classes.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <Compile Include="..\SharedAssemblyInfo.cs" Link="SharedAssemblyInfo.cs" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="PhotoSauce.MagicScaler" Version="0.15.0" />
+    </ItemGroup>
+</Project>

@@ -1,6 +1,6 @@
 # Translations
 
-UniGetUI includes translations for the languages listed below.
+MejiroGetUI includes translations for the languages listed below.
 
 This page lists the supported languages, each locale file, current completion status, and the credited contributors for each translation.
 
@@ -74,7 +74,7 @@ Translation discussion and coordination also happens in [GitHub discussion #4510
 
 ## Contributors
 
-We are grateful to everyone who contributes translations to UniGetUI. Contributor credits are sourced from [Translators.json](src/Languages/Data/Translators.json). If you would like to be added to or removed from the list for a particular language, please open a pull request.
+We are grateful to everyone who contributes translations to MejiroGetUI. Contributor credits are sourced from [Translators.json](src/Languages/Data/Translators.json). If you would like to be added to or removed from the list for a particular language, please open a pull request.
 
 | Language | Code | Contributor(s) |
 | :-- | :-- | --- |

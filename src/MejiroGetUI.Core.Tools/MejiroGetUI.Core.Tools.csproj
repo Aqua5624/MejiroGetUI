@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <TargetFrameworks>$(SharedTargetFrameworks)</TargetFrameworks>
+        <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\MejiroGetUI.Core.Data\MejiroGetUI.Core.Data.csproj" />
+        <ProjectReference Include="..\MejiroGetUI.Core.LanguageEngine\MejiroGetUI.Core.LanguageEngine.csproj" />
+        <ProjectReference Include="..\MejiroGetUI.Core.Logger\MejiroGetUI.Core.Logging.csproj" />
+        <ProjectReference Include="..\MejiroGetUI.Core.Settings\MejiroGetUI.Core.Settings.csproj" />
+        <ProjectReference Include="..\MejiroGetUI.PackageEngine.Enums\MejiroGetUI.PackageEngine.Structs.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <Compile Include="..\SharedAssemblyInfo.cs" Link="SharedAssemblyInfo.cs" />
+    </ItemGroup>
+</Project>

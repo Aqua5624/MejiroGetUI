@@ -69,7 +69,7 @@ function Set-LinesByPrefix {
 }
 
 # --- CoreData.cs ---
-Set-LinesByPrefix -FilePath (Join-Path $RepoRoot "src" "UniGetUI.Core.Data" "CoreData.cs") -Replacements @{
+Set-LinesByPrefix -FilePath (Join-Path $RepoRoot "src" "MejiroGetUI.Core.Data" "CoreData.cs") -Replacements @{
     'public const string VersionName =' = "        public const string VersionName = `"$Version`"; // Do not modify this line, use file scripts/set-version.ps1"
     'public const int BuildNumber ='    = "        public const int BuildNumber = $BuildNumber; // Do not modify this line, use file scripts/set-version.ps1"
 }
@@ -81,15 +81,15 @@ Set-LinesByPrefix -FilePath (Join-Path $RepoRoot "src" "SharedAssemblyInfo.cs") 
     '[assembly: AssemblyInformationalVersion("' = "[assembly: AssemblyInformationalVersion(`"$Version`")]"
 }
 
-# --- UniGetUI.iss ---
-Set-LinesByPrefix -FilePath (Join-Path $RepoRoot "UniGetUI.iss") -Replacements @{
+# --- MejiroGetUI.iss ---
+Set-LinesByPrefix -FilePath (Join-Path $RepoRoot "MejiroGetUI.iss") -Replacements @{
     '#define MyAppVersion'   = "#define MyAppVersion `"$Version`""
     'VersionInfoVersion='    = "VersionInfoVersion=$FourPartVersion"
     'VersionInfoProductVersion=' = "VersionInfoProductVersion=$FourPartVersion"
 }
 
 # --- app.manifest (only the assemblyIdentity version, not manifestVersion) ---
-$ManifestPath = Join-Path $RepoRoot "src" "UniGetUI.Avalonia" "app.manifest"
+$ManifestPath = Join-Path $RepoRoot "src" "MejiroGetUI.Avalonia" "app.manifest"
 if (Test-Path $ManifestPath) {
     $content = Get-Content $ManifestPath -Raw -Encoding utf8BOM
     $content = $content -Replace '(?s)(<assemblyIdentity\b.*?\bversion\s*=\s*")[^"]*(")', "`${1}$FourPartVersion`${2}"

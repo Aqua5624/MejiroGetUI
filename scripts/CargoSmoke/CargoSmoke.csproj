@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>Exe</OutputType>
-    <AssemblyName>UniGetUI.Cargo.Smoke</AssemblyName>
+    <AssemblyName>MejiroGetUI.Cargo.Smoke</AssemblyName>
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
@@ -14,6 +14,6 @@
     <TomlSerializerIsReflectionEnabledByDefault>false</TomlSerializerIsReflectionEnabledByDefault>
   </PropertyGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\src\UniGetUI.PackageEngine.Managers.Cargo\UniGetUI.PackageEngine.Managers.Cargo.csproj" />
+    <ProjectReference Include="..\..\src\MejiroGetUI.PackageEngine.Managers.Cargo\MejiroGetUI.PackageEngine.Managers.Cargo.csproj" />
   </ItemGroup>
 </Project>

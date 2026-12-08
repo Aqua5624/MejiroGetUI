@@ -117,14 +117,14 @@ function Get-AgentMetrics {
         aiCredits = if ($usage -and $usage.PSObject.Properties['totalNanoAiu']) { [Math]::Round($usage.totalNanoAiu / 1e9, 2) } else { $null }
         toolCalls = $toolCalls.Count
         failedToolCalls = $failedTools
-        builds = & $countCommands 'Start-UniGetUIDev\.ps1|dotnet build'
+        builds = & $countCommands 'Start-MejiroGetUIDev\.ps1|dotnet build'
         testRuns = & $countCommands 'dotnet test'
         formatterRuns = & $countCommands 'dotnet format'
         publishes = & $countCommands 'dotnet publish'
-        waits = & $countCommands 'Wait-UniGetUIIdle'
+        waits = & $countCommands 'Wait-MejiroGetUIIdle'
         sleeps = & $countCommands 'Start-Sleep'
         clicks = [int] (@($commands | ForEach-Object { [regex]::Matches($_, 'Invoke-DesktopClick').Count }) | Measure-Object -Sum).Sum
-        screenshots = [int] (@($commands | ForEach-Object { [regex]::Matches($_, 'Save-DesktopScreenshot|Wait-UniGetUIIdle\.ps1[^\r\n|;]*-Screenshot').Count }) | Measure-Object -Sum).Sum
+        screenshots = [int] (@($commands | ForEach-Object { [regex]::Matches($_, 'Save-DesktopScreenshot|Wait-MejiroGetUIIdle\.ps1[^\r\n|;]*-Screenshot').Count }) | Measure-Object -Sum).Sum
         mcpCalls = $mcpCalls.Count
         mcpTools = @($mcpCalls | ForEach-Object { $_.toolName } | Sort-Object -Unique)
     }

@@ -1,11 +1,11 @@
 ---
 name: translation-review
-description: Reviews UniGetUI .json language files for localization quality, detects parity issues, English-equal entries, wrong-script content, and cross-language outliers, then generates a dataset for LLM-assisted linguistic review. Use when the user asks to review translations, audit localization, inspect i18n or l10n quality, or validate language files.
+description: Reviews MejiroGetUI .json language files for localization quality, detects parity issues, English-equal entries, wrong-script content, and cross-language outliers, then generates a dataset for LLM-assisted linguistic review. Use when the user asks to review translations, audit localization, inspect i18n or l10n quality, or validate language files.
 ---
 
 # translation review
 
-Use this skill when you need a quality review of an existing UniGetUI translation, not just coverage, but correctness, language integrity, and consistency against related languages.
+Use this skill when you need a quality review of an existing MejiroGetUI translation, not just coverage, but correctness, language integrity, and consistency against related languages.
 
 Typical triggers: review translations, check translation quality, mistranslations, wrong language in translation, untranslated strings, localization QA, translation audit, spot-check a language file.
 
@@ -23,7 +23,7 @@ Typical triggers: review translations, check translation quality, mistranslation
 
 ## Scripts
 
-- `scripts/review-translation-json.ps1`: Generate the review dataset for one UniGetUI language JSON file.
+- `scripts/review-translation-json.ps1`: Generate the review dataset for one MejiroGetUI language JSON file.
 
 ## Workflow
 

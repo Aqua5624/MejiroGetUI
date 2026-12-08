@@ -1,17 +1,17 @@
-# Contributing to UniGetUI
+# Contributing to MejiroGetUI
 
-Thank you for helping improve UniGetUI. Please follow the [Code of Conduct](CODE_OF_CONDUCT.md) in all project spaces.
+Thank you for helping improve MejiroGetUI. Please follow the [Code of Conduct](CODE_OF_CONDUCT.md) in all project spaces.
 
 ## Issues and feature requests
 
 Use the GitHub issue forms and choose the template that best matches your request:
 
-- **Bug or issue:** use the bug template, include the UniGetUI version, platform details, logs, and reproduction steps when available.
+- **Bug or issue:** use the bug template, include the MejiroGetUI version, platform details, logs, and reproduction steps when available.
 - **Hard crash:** use the hard-crash template.
 - **New feature:** use the feature request template.
 - **Improvement to an existing feature:** use the enhancement/improvement template.
 
-Before opening an issue, search for duplicates and check whether the problem is specific to UniGetUI. If the same behavior can be reproduced directly with the underlying package manager or package, report it to that project first.
+Before opening an issue, search for duplicates and check whether the problem is specific to MejiroGetUI. If the same behavior can be reproduced directly with the underlying package manager or package, report it to that project first.
 
 Do not include secrets, tokens, personal data, or private logs in public issues. Security vulnerabilities should be reported through the [Devolutions security page](https://devolutions.net/security/). Private non-security inquiries can be sent through the [Devolutions contact page](https://devolutions.net/contact/).
 
@@ -40,21 +40,21 @@ Useful local validation commands from the repository root:
 
 ```powershell
 dotnet format whitespace src --folder --verify-no-changes
-dotnet restore src/UniGetUI.Windows.slnx
-dotnet format style src/UniGetUI.Windows.slnx --no-restore --verify-no-changes
-dotnet test src/UniGetUI.Windows.slnx --no-restore --verbosity q --nologo /p:Platform=x64
+dotnet restore src/MejiroGetUI.Windows.slnx
+dotnet format style src/MejiroGetUI.Windows.slnx --no-restore --verify-no-changes
+dotnet test src/MejiroGetUI.Windows.slnx --no-restore --verbosity q --nologo /p:Platform=x64
 ```
 
 ## Coding guidelines
 
-UniGetUI is primarily a C#/.NET Avalonia application. Follow the existing codebase style and patterns:
+MejiroGetUI is primarily a C#/.NET Avalonia application. Follow the existing codebase style and patterns:
 
 - Use PascalCase for types, methods, and properties.
 - Follow existing private field conventions, including `_singleUnderscore` and `__doubleUnderscore` prefixes.
 - Keep nullable reference types and type safety intact; avoid unnecessary casts and broad catch blocks.
 - Use the `_UnSafe` suffix for internal unsafe package-manager methods when matching existing package-engine patterns.
 - Localize user-facing strings with `CoreTools.Translate(...)`.
-- Use the existing logging APIs from `UniGetUI.Core.Logging`.
+- Use the existing logging APIs from `MejiroGetUI.Core.Logging`.
 - Keep changes focused and avoid unrelated refactors.
 
 ## Commits

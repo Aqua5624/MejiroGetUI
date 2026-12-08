@@ -1,6 +1,6 @@
 name: Agent - Implement Ticket
 
-# An AI agent (GitHub Copilot CLI) implements a ticket in UniGetUI, builds and runs its change
+# An AI agent (GitHub Copilot CLI) implements a ticket in MejiroGetUI, builds and runs its change
 # on a live Windows desktop (see .github/actions/README.md), and checks it with screenshots.
 #
 #   resolve        turns the trigger into a request; acknowledges it on the issue or PR
@@ -354,7 +354,7 @@ jobs:
           ) | Add-Content -Path $env:GITHUB_ENV -Encoding utf8
 
           # Keep workflow scaffolding in the workspace out of the agent's patch.
-          @('/artifacts/', '/unigetui_bin/', '/output/', 'copilot-session-*.md') |
+          @('/artifacts/', '/mejirogetui_bin/', '/output/', 'copilot-session-*.md') |
             Add-Content -Path '.git/info/exclude' -Encoding utf8
 
       - name: Install .NET
@@ -369,9 +369,9 @@ jobs:
 
       # Restores packages and does the first build, so the agent's builds are incremental and
       # a broken base build shows up here rather than as an agent failure.
-      - name: Build UniGetUI
+      - name: Build MejiroGetUI
         shell: pwsh
-        run: .\.github\agent\implement-ticket\Start-UniGetUIDev.ps1 -NoLaunch
+        run: .\.github\agent\implement-ticket\Start-MejiroGetUIDev.ps1 -NoLaunch
 
       - name: Install Node.js
         uses: actions/setup-node@v7

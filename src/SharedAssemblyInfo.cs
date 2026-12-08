@@ -3,10 +3,10 @@ using System.Reflection;
 using System.Runtime.Versioning;
 #endif
 
-[assembly: AssemblyProduct("UniGetUI")]
-[assembly: AssemblyDescription("UniGetUI")]
-[assembly: AssemblyTitle("UniGetUI")]
-[assembly: AssemblyDefaultAlias("UniGetUI")]
+[assembly: AssemblyProduct("MejiroGetUI")]
+[assembly: AssemblyDescription("MejiroGetUI")]
+[assembly: AssemblyTitle("MejiroGetUI")]
+[assembly: AssemblyDefaultAlias("MejiroGetUI")]
 [assembly: AssemblyCompany("Devolutions Inc.")]
 [assembly: AssemblyCopyright("Copyright 2021-2026 Devolutions Inc.")]
 [assembly: AssemblyVersion("1.0.0.0")]

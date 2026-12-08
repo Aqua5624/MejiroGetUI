@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <TargetFrameworks>$(SharedTargetFrameworks)</TargetFrameworks>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\MejiroGetUI.Core.Data\MejiroGetUI.Core.Data.csproj" />
+        <ProjectReference Include="..\MejiroGetUI.Core.Logger\MejiroGetUI.Core.Logging.csproj" />
+        <ProjectReference Include="..\MejiroGetUI.Core.Settings\MejiroGetUI.Core.Settings.csproj" />
+        <ProjectReference Include="..\MejiroGetUI.Core.Tools\MejiroGetUI.Core.Tools.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <Compile Include="..\SharedAssemblyInfo.cs" Link="SharedAssemblyInfo.cs" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="PhotoSauce.MagicScaler" Version="0.15.0" />
+    </ItemGroup>
+</Project>

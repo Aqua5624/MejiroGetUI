@@ -1,13 +1,13 @@
-# UniGetUI background IPC API
+# MejiroGetUI background IPC API
 
-This file documents the **local automation API** used by the UniGetUI CLI.
+This file documents the **local automation API** used by the MejiroGetUI CLI.
 
 - For the public command-line interface built on top of this API, see [CLI.md](CLI.md).
 - This API is designed for **local automation**, not for remote exposure.
 
 ## Overview
 
-UniGetUI exposes a local HTTP API over one of two transports:
+MejiroGetUI exposes a local HTTP API over one of two transports:
 
 - **Named-pipe transport** (default)
   - Windows: Windows named pipe
@@ -23,26 +23,26 @@ All endpoints live under `/uniget/v1/...`.
 | --- | --- |
 | Default transport | `named-pipe` |
 | Default TCP port | `7058` |
-| Default pipe name | `UniGetUI.IPC` |
+| Default pipe name | `MejiroGetUI.IPC` |
 | Default Unix socket directory | `/tmp` |
 
-On non-Windows, a relative named-pipe name such as `UniGetUI.IPC` resolves to:
+On non-Windows, a relative named-pipe name such as `MejiroGetUI.IPC` resolves to:
 
 ```text
-/tmp/UniGetUI.IPC
+/tmp/MejiroGetUI.IPC
 ```
 
-An absolute path may also be supplied on non-Windows. On Windows, absolute pipe paths are rejected and UniGetUI falls back to the default pipe name.
+An absolute path may also be supplied on non-Windows. On Windows, absolute pipe paths are rejected and MejiroGetUI falls back to the default pipe name.
 
 ## Server-side configuration
 
-These options are read when UniGetUI starts its IPC API server.
+These options are read when MejiroGetUI starts its IPC API server.
 
 | Argument | Environment variable | Meaning |
 | --- | --- | --- |
-| `--ipc-api-transport {named-pipe\|tcp}` | `UNIGETUI_IPC_API_TRANSPORT` | Selects the server transport. |
-| `--ipc-api-port <port>` | `UNIGETUI_IPC_API_PORT` | Selects the TCP port when TCP is enabled. |
-| `--ipc-api-pipe-name <name-or-path>` | `UNIGETUI_IPC_API_PIPE_NAME` | Selects the pipe name or Unix socket path when named-pipe transport is enabled. |
+| `--ipc-api-transport {named-pipe\|tcp}` | `MEJIROGETUI_IPC_API_TRANSPORT` | Selects the server transport. |
+| `--ipc-api-port <port>` | `MEJIROGETUI_IPC_API_PORT` | Selects the TCP port when TCP is enabled. |
+| `--ipc-api-pipe-name <name-or-path>` | `MEJIROGETUI_IPC_API_PIPE_NAME` | Selects the pipe name or Unix socket path when named-pipe transport is enabled. |
 
 ## Client-side configuration
 
@@ -50,15 +50,15 @@ These options are read by the CLI and `IpcClient`.
 
 | Argument | Environment variable | Meaning |
 | --- | --- | --- |
-| `--transport {named-pipe\|tcp}` | `UNIGETUI_IPC_API_TRANSPORT` | Explicit client-side transport override. |
-| `--tcp-port <port>` | `UNIGETUI_IPC_API_PORT` | Explicit client-side TCP port override. |
-| `--pipe-name <name-or-path>` | `UNIGETUI_IPC_API_PIPE_NAME` | Explicit client-side pipe name or Unix socket override. |
+| `--transport {named-pipe\|tcp}` | `MEJIROGETUI_IPC_API_TRANSPORT` | Explicit client-side transport override. |
+| `--tcp-port <port>` | `MEJIROGETUI_IPC_API_PORT` | Explicit client-side TCP port override. |
+| `--pipe-name <name-or-path>` | `MEJIROGETUI_IPC_API_PIPE_NAME` | Explicit client-side pipe name or Unix socket override. |
 
 ## Session discovery
 
 When the client does **not** receive an explicit transport override:
 
-1. UniGetUI loads persisted endpoint registrations from the user configuration directory.
+1. MejiroGetUI loads persisted endpoint registrations from the user configuration directory.
 2. Registrations are ordered with this preference:
    1. headless sessions first
    2. newest persisted session first
@@ -72,7 +72,7 @@ When the client **does** receive an explicit override:
 ## Devolutions Agent registration
 
 On Windows, an unelevated GUI session separately attempts to register with the local Devolutions Agent service.
-Before sending registration data, UniGetUI verifies that the pipe server is the running Agent service in session 0.
+Before sending registration data, MejiroGetUI verifies that the pipe server is the running Agent service in session 0.
 This connection is separate from the local IPC API and remains active when that API is disabled.
 The registration connection answers `GetInventorySnapshot` and `RescanInventory`, and runs `ExecutePackageOperation` through the Agent's package broker.
 After a lost connection it retries with a growing delay, which starts over only when the lost session had stayed registered for at least 30 seconds.
@@ -95,17 +95,17 @@ Safely reportable sources observed in either completed scan remain available whe
 
 `RescanInventory` takes empty arguments and reloads the installed-package and available-update lists; the Agent sends it after a remote operation finishes, then asks for a snapshot.
 The scan that answers starts after the request arrived: a load already running is waited out rather than joined, and requests that arrive while a scan is queued share it.
-UniGetUI answers `ok:true` with an empty `result` once both scans have completed for every expected manager and been published, and `Failed` otherwise.
+MejiroGetUI answers `ok:true` with an empty `result` once both scans have completed for every expected manager and been published, and `Failed` otherwise.
 A remote rescan is the user's Reload minus recovery (Cargo), repair (`AttemptFastRepair`), automatic install or update of packages, and extension update checks.
 In this listing-only mode, command failures and parse errors fail the listing rather than keeping partial rows; PowerShell 7 also treats module-listing errors as terminating.
 Listing-only WinGet and Scoop calls bypass their short-lived installed-list caches, so a rescan immediately after an operation reads the changed installation state.
 Normal, listing-only and silent reloads arbitrate their start atomically within each loader.
 The package-index refresh a Reload performs runs only for managers whose refresh updates a catalogue and nothing else (WinGet, Apt, Pacman, Dnf, Flatpak, Snap, and the installer feeds), and is skipped for any manager whose refresh updates the manager itself or a working tree (Scoop, Homebrew, vcpkg).
 Managers that have no index refresh (Pip, npm, Bun, .NET Tool, PowerShell, PowerShell 7, Cargo, Chocolatey) are unaffected.
-When an interrupted UniGetUI Cargo installation still needs recovery, the Cargo listing is refused and the rescan fails; the log then contains `Remote rescan: Cargo listing refused because an interrupted UniGetUI Cargo installation needs recovery`, and reloading packages once in UniGetUI recovers it.
+When an interrupted MejiroGetUI Cargo installation still needs recovery, the Cargo listing is refused and the rescan fails; the log then contains `Remote rescan: Cargo listing refused because an interrupted MejiroGetUI Cargo installation needs recovery`, and reloading packages once in MejiroGetUI recovers it.
 
-While registered with an Agent, UniGetUI also reloads its installed-package list every 15 minutes in the same listing-only mode, so changes made on the machine by other means reach the inventory unasked.
-A tick is skipped while a load is running or a rescan is queued, and there is no such timer while UniGetUI is not registered.
+While registered with an Agent, MejiroGetUI also reloads its installed-package list every 15 minutes in the same listing-only mode, so changes made on the machine by other means reach the inventory unasked.
+A tick is skipped while a load is running or a rescan is queued, and there is no such timer while MejiroGetUI is not registered.
 
 ### Remote package operations
 
@@ -118,7 +118,7 @@ Update and uninstall act on the installation named by manager, package ID and th
 Install needs a source; update uses the named source or the manager's default; uninstall uses none.
 Once the grant may have reached the broker, the result is `Unknown`, whatever the broker answered, because a response frame alone does not prove the operation's outcome.
 A request refused before anything is sent is `Failed`.
-UniGetUI never retries a grant, never falls back to local package execution, and never sends a grant to another endpoint.
+MejiroGetUI never retries a grant, never falls back to local package execution, and never sends a grant to another endpoint.
 
 ## Authentication
 
@@ -129,7 +129,7 @@ UniGetUI never retries a grant, never falls back to local package execution, and
 
 Authentication details:
 
-- UniGetUI generates a per-session token at API startup.
+- MejiroGetUI generates a per-session token at API startup.
 - That token is persisted with the endpoint registration metadata.
 - `IpcClient` automatically appends `token=<value>` to authenticated requests.
 
@@ -137,7 +137,7 @@ Authentication details:
 
 - The default design is **local-only automation**.
 - TCP mode binds to `localhost`, not all interfaces.
-- On non-Windows named-pipe transport, UniGetUI applies Unix socket mode:
+- On non-Windows named-pipe transport, MejiroGetUI applies Unix socket mode:
 
 ```text
 user-read + user-write
@@ -145,7 +145,7 @@ user-read + user-write
 
 That is effectively `0600`-style same-user access on the socket file.
 
-- On Windows named-pipe transport, UniGetUI uses Kestrel named-pipe hosting and does not expose a filesystem socket path.
+- On Windows named-pipe transport, MejiroGetUI uses Kestrel named-pipe hosting and does not expose a filesystem socket path.
 
 ## Error model
 
@@ -208,7 +208,7 @@ All request bodies use **camelCase** JSON.
 
 | Field | Type | Meaning |
 | --- | --- | --- |
-| `launchBrowser` | boolean | Whether UniGetUI should try to open the verification URL automatically |
+| `launchBrowser` | boolean | Whether MejiroGetUI should try to open the verification URL automatically |
 
 #### Cloud backup request body
 
@@ -398,7 +398,7 @@ relocations they recorded are left alone, and are managed by the folder endpoint
 ### Start Menu folders
 
 A folder rule names the subfolder of the current user's Start Menu `Programs` directory where a
-package should keep its shortcuts. UniGetUI re-applies it after every install and upgrade, and
+package should keep its shortcuts. MejiroGetUI re-applies it after every install and upgrade, and
 deletes the relocated shortcuts when the package is uninstalled. `package` is the package
 identity, `manager\PackageId` (for example `winget\Python.Python.3.13`); the manager segment is
 lower-cased. `folder` must be a subfolder of that directory, so an absolute path, a `..` segment
@@ -511,8 +511,8 @@ list. A headless session queues them itself.
 ## Pending machine restarts
 
 Some installers finish successfully but only take effect after the machine reboots (WinGet
-`0x8A150109`/`0x8A15010B`, Chocolatey `3010`/`1641`). UniGetUI records those packages and keeps the
-record until the machine has actually rebooted — closing and reopening UniGetUI does not clear it.
+`0x8A150109`/`0x8A15010B`, Chocolatey `3010`/`1641`). MejiroGetUI records those packages and keeps the
+record until the machine has actually rebooted — closing and reopening MejiroGetUI does not clear it.
 
 These fields expose it, so a fleet tool can tell which machines are waiting on a restart and why:
 
@@ -535,10 +535,10 @@ These failures are intentional and surfaced as HTTP `400` with a descriptive mes
 
 ## Practical testing tip
 
-If you want to inspect the IPC API manually with generic tools such as `curl`, the easiest route is to start UniGetUI in **TCP mode**:
+If you want to inspect the IPC API manually with generic tools such as `curl`, the easiest route is to start MejiroGetUI in **TCP mode**:
 
 ```powershell
-UniGetUI.exe --headless --ipc-api-transport tcp --ipc-api-port 7058
+MejiroGetUI.exe --headless --ipc-api-transport tcp --ipc-api-port 7058
 ```
 
 Then:

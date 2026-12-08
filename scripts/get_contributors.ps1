@@ -1,6 +1,6 @@
 [CmdletBinding()]
 param(
-    [string]$Repository = 'Devolutions/UniGetUI',
+    [string]$Repository = 'Aqua5624/MejiroGetUI',
     [string]$OutputPath
 )
 
@@ -16,7 +16,7 @@ function Resolve-OutputPath {
         return [System.IO.Path]::GetFullPath($OutputPath)
     }
 
-    return Join-Path (Get-RepositoryRoot) 'src\UniGetUI.Core.Data\Assets\Data\Contributors.list'
+    return Join-Path (Get-RepositoryRoot) 'src\MejiroGetUI.Core.Data\Assets\Data\Contributors.list'
 }
 
 function Write-Utf8Lines {
@@ -42,7 +42,7 @@ $contributorsUrl = "https://api.github.com/repos/$Repository/contributors?anon=1
 
 try {
     Write-Output 'Getting contributors...'
-    $response = Invoke-RestMethod -Uri $contributorsUrl -Headers @{ 'User-Agent' = 'UniGetUI-Scripts' }
+    $response = Invoke-RestMethod -Uri $contributorsUrl -Headers @{ 'User-Agent' = 'MejiroGetUI-Scripts' }
     $contributors = @(
         $response |
             Where-Object { $_.type -eq 'User' -and -not [string]::IsNullOrWhiteSpace($_.login) } |

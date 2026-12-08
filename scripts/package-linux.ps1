@@ -15,7 +15,7 @@
     Directory containing the pre-built binaries to package.
 
 .PARAMETER OutputPath
-    Full path to the output package file (e.g. output/unigetui.deb).
+    Full path to the output package file (e.g. output/mejirogetui.deb).
 
 .PARAMETER Version
     Package version string, already formatted for the target format:
@@ -31,10 +31,10 @@
     RPM Release/iteration field (default: 1).  Ignored for .deb.
 
 .PARAMETER PackageName
-    Package name (default: unigetui).
+    Package name (default: mejirogetui).
 
 .PARAMETER InstallPrefix
-    Absolute install directory on the target system (default: /opt/unigetui).
+    Absolute install directory on the target system (default: /opt/mejirogetui).
 
 .PARAMETER Description
     One-line package description.
@@ -81,22 +81,22 @@ param(
     [string] $Architecture,
 
     [string] $Iteration     = '1',
-    [string] $PackageName   = 'unigetui',
-    [string] $InstallPrefix = '/opt/unigetui',
-    [string] $Description   = 'UniGetUI - GUI for package managers',
+    [string] $PackageName   = 'mejirogetui',
+    [string] $InstallPrefix = '/opt/mejirogetui',
+    [string] $Description   = 'MejiroGetUI - GUI for package managers',
     [string] $Maintainer    = 'Devolutions Inc. <support@devolutions.net>',
-    [string] $Url           = 'https://github.com/Devolutions/UniGetUI',
-    [string] $AppExecutableName = 'UniGetUI',
-    [string] $LauncherName      = 'unigetui',
+    [string] $Url           = 'https://github.com/Aqua5624/MejiroGetUI',
+    [string] $AppExecutableName = 'MejiroGetUI',
+    [string] $LauncherName      = 'mejirogetui',
     [string] $IconSourcePath    = (Join-Path $PSScriptRoot '..' 'src' 'SharedAssets' 'Assets' 'Images' 'icon.png'),
-    [string] $DesktopTemplatePath = (Join-Path $PSScriptRoot '..' 'src' 'SharedAssets' 'Linux' 'unigetui.desktop.in'),
+    [string] $DesktopTemplatePath = (Join-Path $PSScriptRoot '..' 'src' 'SharedAssets' 'Linux' 'mejirogetui.desktop.in'),
     [string] $MinGlibcVersion   = ''
 )
 
 $ErrorActionPreference = 'Stop'
 
 if ($LauncherName -eq 'uniget') {
-    throw "'uniget' is reserved for the UniGetUI command-line launcher"
+    throw "'uniget' is reserved for the MejiroGetUI command-line launcher"
 }
 
 $SourceDir  = (Resolve-Path $SourceDir).Path

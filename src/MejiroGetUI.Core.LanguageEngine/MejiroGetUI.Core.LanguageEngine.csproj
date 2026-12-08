@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <TargetFrameworks>$(SharedTargetFrameworks)</TargetFrameworks>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="MessageFormat" Version="7.1.3" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <Content Include="..\Languages\Data\LanguagesReference.json">
+            <Link>Assets\Data\LanguagesReference.json</Link>
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </Content>
+        <Content Include="..\Languages\Data\TranslatedPercentages.json">
+            <Link>Assets\Data\TranslatedPercentages.json</Link>
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </Content>
+        <Content Include="..\Languages\Data\Translators.json">
+            <Link>Assets\Data\Translators.json</Link>
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </Content>
+        <Content Include="..\Languages\lang_*.json">
+            <Link>Assets\Languages\%(Filename)%(Extension)</Link>
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </Content>
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\MejiroGetUI.Core.Classes\MejiroGetUI.Core.Classes.csproj" />
+        <ProjectReference Include="..\MejiroGetUI.Core.Data\MejiroGetUI.Core.Data.csproj" />
+        <ProjectReference Include="..\MejiroGetUI.Core.Logger\MejiroGetUI.Core.Logging.csproj" />
+        <ProjectReference Include="..\MejiroGetUI.Core.Settings\MejiroGetUI.Core.Settings.csproj" />
+        <ProjectReference Include="..\MejiroGetUI.PackageEngine.Enums\MejiroGetUI.PackageEngine.Structs.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <Compile Include="..\SharedAssemblyInfo.cs" Link="SharedAssemblyInfo.cs" />
+    </ItemGroup>
+</Project>

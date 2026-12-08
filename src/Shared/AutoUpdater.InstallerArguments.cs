@@ -1,6 +1,6 @@
 using Microsoft.Win32;
 
-namespace UniGetUI.Shared;
+namespace MejiroGetUI.Shared;
 
 internal enum WindowsInstallScope
 {

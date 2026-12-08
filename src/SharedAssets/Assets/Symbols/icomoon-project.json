@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "name": "UniGetUI",
+    "name": "MejiroGetUI",
     "lastOpened": 1418773394855,
     "created": 1731272040854
   },
@@ -1608,7 +1608,7 @@
     "fontPref": {
       "prefix": "icon-",
       "metadata": {
-        "fontFamily": "UniGetUI-Symbols",
+        "fontFamily": "MejiroGetUI-Symbols",
         "majorVersion": 1,
         "minorVersion": 2
       },
@@ -1632,7 +1632,7 @@
       "color": 0,
       "bgColor": 16777215,
       "classSelector": ".icon",
-      "name": "UniGetUI-Symbols",
+      "name": "MejiroGetUI-Symbols",
       "height": 32,
       "columns": 16,
       "margin": 16

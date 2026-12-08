@@ -1,6 +1,6 @@
-# Translate the missing UniGetUI strings for one language
+# Translate the missing MejiroGetUI strings for one language
 
-UniGetUI is a desktop GUI for package managers (WinGet, Scoop, Chocolatey, Pip, Npm,
+MejiroGetUI is a desktop GUI for package managers (WinGet, Scoop, Chocolatey, Pip, Npm,
 PowerShell Gallery, Cargo, .NET Tool, Vcpkg, and others). `src/Languages/lang_en.json` is the
 source of truth; every other `src/Languages/lang_<code>.json` file translates its keys. The
 workflow already found the English strings this language is missing and wrote them to a
@@ -48,7 +48,7 @@ If `plan.json` is an empty array, there is nothing to do: stop.
   the grammar.
 - Keep HTML-like tags, `\n` line breaks (same count), file names, command lines,
   command-line options, registry paths, URLs and keyboard key names unchanged.
-- Do not translate product and brand names: UniGetUI, WingetUI, WinGet, Scoop, Chocolatey,
+- Do not translate product and brand names: MejiroGetUI, WingetUI, WinGet, Scoop, Chocolatey,
   Pip, Npm, Bun, PowerShell, PowerShell Gallery, .NET, Cargo, Vcpkg, Homebrew, Apt, Dnf,
   Pacman, Snap, Flatpak, Microsoft Store, GitHub, Windows, macOS, Linux, Devolutions,
   Devolutions Agent.

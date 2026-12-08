@@ -29,27 +29,27 @@ jobs:
         include:
           - name: Windows (Avalonia)
             os: windows-latest
-            solution: UniGetUI.Windows.slnx
-            daemon_project: UniGetUI.Avalonia/UniGetUI.Avalonia.csproj
+            solution: MejiroGetUI.Windows.slnx
+            daemon_project: MejiroGetUI.Avalonia/MejiroGetUI.Avalonia.csproj
             daemon_build_args: '-p:Platform=x64'
             manifest: testing/automation/cli-e2e.manifest.windows.json
           - name: Windows (NativeAOT)
             os: windows-latest
-            solution: UniGetUI.Windows.slnx
-            daemon_project: UniGetUI.Avalonia/UniGetUI.Avalonia.csproj
+            solution: MejiroGetUI.Windows.slnx
+            daemon_project: MejiroGetUI.Avalonia/MejiroGetUI.Avalonia.csproj
             daemon_publish_profile: Win-x64-NativeAot
             daemon_build_args: '-p:Platform=x64'
             manifest: testing/automation/cli-e2e.manifest.windows.json
           - name: Linux (Avalonia)
             os: ubuntu-latest
-            solution: UniGetUI.Avalonia.slnx
-            daemon_project: UniGetUI.Avalonia/UniGetUI.Avalonia.csproj
+            solution: MejiroGetUI.Avalonia.slnx
+            daemon_project: MejiroGetUI.Avalonia/MejiroGetUI.Avalonia.csproj
             daemon_build_args: ''
             manifest: testing/automation/cli-e2e.manifest.linux.json
           - name: Linux (NativeAOT)
             os: ubuntu-latest
-            solution: UniGetUI.Avalonia.slnx
-            daemon_project: UniGetUI.Avalonia/UniGetUI.Avalonia.csproj
+            solution: MejiroGetUI.Avalonia.slnx
+            daemon_project: MejiroGetUI.Avalonia/MejiroGetUI.Avalonia.csproj
             daemon_publish_profile: linux-x64-NativeAot
             daemon_build_args: ''
             manifest: testing/automation/cli-e2e.manifest.linux-nativeaot.json
@@ -128,7 +128,7 @@ jobs:
             }
             dotnet @args
 
-            $exeName = if ('${{ runner.os }}' -eq 'Windows') { 'UniGetUI.exe' } else { 'UniGetUI' }
+            $exeName = if ('${{ runner.os }}' -eq 'Windows') { 'MejiroGetUI.exe' } else { 'MejiroGetUI' }
             $daemonExe = Join-Path $OutputPath $exeName
             if (-not (Test-Path $daemonExe)) {
               throw "NativeAOT daemon executable was not produced at $daemonExe"
@@ -136,7 +136,7 @@ jobs:
             if ('${{ runner.os }}' -ne 'Windows') {
               chmod +x $daemonExe
             }
-            echo "UNIGETUI_DAEMON_EXE=$daemonExe" >> $Env:GITHUB_ENV
+            echo "MEJIROGETUI_DAEMON_EXE=$daemonExe" >> $Env:GITHUB_ENV
           }
           else {
             $args = @(
@@ -171,8 +171,8 @@ jobs:
       - name: Run headless CLI E2E
         shell: pwsh
         env:
-          UNIGETUI_CLI_E2E_MANIFEST: ${{ matrix.manifest }}
-          UNIGETUI_CLI_E2E_ARTIFACTS: ${{ github.workspace }}/artifacts/cli-headless-e2e/${{ runner.os }}
+          MEJIROGETUI_CLI_E2E_MANIFEST: ${{ matrix.manifest }}
+          MEJIROGETUI_CLI_E2E_ARTIFACTS: ${{ github.workspace }}/artifacts/cli-headless-e2e/${{ runner.os }}
         run: ./testing/automation/run-cli-e2e.ps1
 
       - name: Upload CLI E2E artifacts

@@ -9,14 +9,14 @@ $repo = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
 $installerExtras = Join-Path $repo 'InstallerExtras'
 $run = Join-Path $ArtifactDirectory ("path-validation-" + [guid]::NewGuid().ToString('N'))
 $null = New-Item -ItemType Directory -Path $run -Force
-$testKey = "Software\Devolutions\UniGetUI\InstallerPathTests\" + [guid]::NewGuid().ToString('N')
+$testKey = "Software\Devolutions\MejiroGetUI\InstallerPathTests\" + [guid]::NewGuid().ToString('N')
 $registry = [Microsoft.Win32.RegistryKey]::OpenBaseKey(
     [Microsoft.Win32.RegistryHive]::CurrentUser, [Microsoft.Win32.RegistryView]::Registry64)
 $restrictedKeys = @()
 $previousRoots = @()
 # Keep AppId below Inno's 57-character CRC-shortening threshold so the seeded
 # prior-choice key has exactly the same name that the fixture looks up.
-$taskAppId = 'UniGetUI-PathTasks-' + [guid]::NewGuid().ToString('N')
+$taskAppId = 'MejiroGetUI-PathTasks-' + [guid]::NewGuid().ToString('N')
 $previousKey = "Software\Microsoft\Windows\CurrentVersion\Uninstall\${taskAppId}_is1"
 function Restore-TestAcl($Restricted) {
     $acl = [Security.AccessControl.RegistrySecurity]::new()
@@ -90,7 +90,7 @@ try {
 
     # Reuse the production task declarations and the exact alias startup helpers.
     # The fixture cancels on its tasks page, never installs or calls UpdateUnigetPath.
-    $script = [IO.File]::ReadAllText((Join-Path $repo 'UniGetUI.iss'))
+    $script = [IO.File]::ReadAllText((Join-Path $repo 'MejiroGetUI.iss'))
     $tasks = [regex]::Match($script, '(?ms)^\[Tasks\]\r?\n(?<tasks>.*?)(?=^\[)')
     if (-not $tasks.Success) { throw 'Cannot locate production task declarations' }
     $tasksFile = Join-Path $run 'Tasks-under-test.iss'
@@ -101,7 +101,7 @@ try {
     foreach ($view in @([Microsoft.Win32.RegistryView]::Registry32, [Microsoft.Win32.RegistryView]::Registry64)) {
         $previousRoots += [Microsoft.Win32.RegistryKey]::OpenBaseKey([Microsoft.Win32.RegistryHive]::CurrentUser, $view)
     }
-    $entry = 'C:\UniGetUI PATH Test'
+    $entry = 'C:\MejiroGetUI PATH Test'
     $ownerName = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData(
         [Text.Encoding]::Unicode.GetBytes($entry.ToLowerInvariant()))).ToLowerInvariant()
     $cases = @(
@@ -230,24 +230,24 @@ try {
     # This validates task/custom-message/event integration without secrets or production output.
     $fixtureRoot = Join-Path $run 'installer-fixture'
     $extras = Join-Path $fixtureRoot 'InstallerExtras'
-    $payload = Join-Path $fixtureRoot 'unigetui_bin'
+    $payload = Join-Path $fixtureRoot 'mejirogetui_bin'
     $icons = Join-Path $fixtureRoot 'src\SharedAssets\Assets\Images'
     $null = New-Item -ItemType Directory -Path $extras, $payload, $icons -Force
-    foreach ($pattern in @('*.iss', '*.png', 'ForceUniGetUIPortable')) {
+    foreach ($pattern in @('*.iss', '*.png', 'ForceMejiroGetUIPortable')) {
         Get-ChildItem (Join-Path $installerExtras $pattern) -File | Copy-Item -Destination $extras
     }
     Copy-Item (Join-Path $repo 'src\SharedAssets\Assets\Images\icon.ico') $icons
-    foreach ($name in @('UniGetUI.exe', 'uniget.exe', 'IntegrityTree.json')) {
+    foreach ($name in @('MejiroGetUI.exe', 'uniget.exe', 'IntegrityTree.json')) {
         [IO.File]::WriteAllText((Join-Path $payload $name), 'isolated compiler fixture, not executable')
     }
     [IO.File]::WriteAllText((Join-Path $extras 'netcorecheck_x64.exe'), 'isolated compiler fixture')
-    $script = [IO.File]::ReadAllText((Join-Path $repo 'UniGetUI.iss'))
+    $script = [IO.File]::ReadAllText((Join-Path $repo 'MejiroGetUI.iss'))
     $script = $script -replace '(?m)^SignTool=azsign\r?$', '; Signing disabled in isolated compiler fixture'
     $script = $script -replace '(?m)^SignedUninstaller=yes\r?$', 'SignedUninstaller=no'
-    [IO.File]::WriteAllText((Join-Path $fixtureRoot 'UniGetUI.iss'), $script)
-    & $Compiler /Q "/O$run" '/FUniGetUI-unsigned-isolated' '/DInstallerCompression=none' (Join-Path $fixtureRoot 'UniGetUI.iss')
+    [IO.File]::WriteAllText((Join-Path $fixtureRoot 'MejiroGetUI.iss'), $script)
+    & $Compiler /Q "/O$run" '/FMejiroGetUI-unsigned-isolated' '/DInstallerCompression=none' (Join-Path $fixtureRoot 'MejiroGetUI.iss')
     if ($LASTEXITCODE -ne 0) { throw "Isolated full installer compile failed ($LASTEXITCODE)" }
-    Write-Host "PASS: unsigned full installer compiled, NOT executed: $run\UniGetUI-unsigned-isolated.exe"
+    Write-Host "PASS: unsigned full installer compiled, NOT executed: $run\MejiroGetUI-unsigned-isolated.exe"
     Write-Host "Artifacts: $run"
 } finally {
     foreach ($root in $previousRoots) {

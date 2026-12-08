@@ -311,7 +311,7 @@ function Test-IconUrls {
 
     $client = [System.Net.Http.HttpClient]::new()
     $client.Timeout = [TimeSpan]::FromSeconds($RequestTimeoutSeconds)
-    $client.DefaultRequestHeaders.UserAgent.ParseAdd('UniGetUI-IconValidator/2.0')
+    $client.DefaultRequestHeaders.UserAgent.ParseAdd('MejiroGetUI-IconValidator/2.0')
 
     $newInvalidUrls = [System.Collections.Generic.List[string]]::new()
     $inspectedPackages = 0

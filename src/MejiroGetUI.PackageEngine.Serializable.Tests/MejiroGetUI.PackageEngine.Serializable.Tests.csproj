@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <TargetFramework>$(PortableTargetFramework)</TargetFramework>
+        <TargetFrameworks />
+        <IsPackable>false</IsPackable>
+        <IsTestProject>true</IsTestProject>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="coverlet.collector" Version="6.0.4" />
+        <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+        <PackageReference Include="NSubstitute" Version="5.3.0" />
+        <PackageReference Include="xunit" Version="2.9.3" />
+        <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4">
+            <PrivateAssets>all</PrivateAssets>
+            <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+        </PackageReference>
+    </ItemGroup>
+
+    <ItemGroup>
+        <Using Include="Xunit" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\MejiroGetUI.PackageEngine.Serializable\MejiroGetUI.PackageEngine.Serializable.csproj" />
+        <ProjectReference Include="..\MejiroGetUI.PackageEngine.PackageManagerClasses\MejiroGetUI.PackageEngine.Classes.csproj" />
+        <ProjectReference Include="..\MejiroGetUI.PackageEngine.Interfaces\MejiroGetUI.PackageEngine.Interfaces.csproj" />
+        <ProjectReference Include="..\MejiroGetUI.Interface.Enums\MejiroGetUI.Interface.Enums.csproj" />
+    </ItemGroup>
+</Project>

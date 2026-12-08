@@ -1,6 +1,6 @@
 ---
 name: translation-diff-import
-description: Merges translated key-value pairs from a UniGetUI JSON localization patch back into the full language file and validates the merged result. Use when the user asks to apply, merge, or import a translation patch.
+description: Merges translated key-value pairs from a MejiroGetUI JSON localization patch back into the full language file and validates the merged result. Use when the user asks to apply, merge, or import a translation patch.
 ---
 
 # translation diff import

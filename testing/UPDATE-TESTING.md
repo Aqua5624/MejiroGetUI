@@ -1,17 +1,17 @@
-# UniGetUI Auto-Update Testing Guide (ProductInfo-only path)
+# MejiroGetUI Auto-Update Testing Guide (ProductInfo-only path)
 
 This guide validates the ProductInfo-only auto-update flow that reads from `productinfo.json`.
 
-UniGetUI no longer falls back to the legacy updater logic. If the ProductInfo lookup fails, the update check fails.
+MejiroGetUI no longer falls back to the legacy updater logic. If the ProductInfo lookup fails, the update check fails.
 
 ## Files used
 
-- `testing/productinfo.unigetui.test.json`
+- `testing/productinfo.mejirogetui.test.json`
 - Test artifacts expected by that file:
-	- `UniGetUI.Installer.x64.exe`
-	- `UniGetUI.Installer.arm64.exe`
-	- `UniGetUI.x64.zip`
-	- `UniGetUI.arm64.zip`
+	- `MejiroGetUI.Installer.x64.exe`
+	- `MejiroGetUI.Installer.arm64.exe`
+	- `MejiroGetUI.x64.zip`
+	- `MejiroGetUI.arm64.zip`
 
 ## What is being tested
 
@@ -19,13 +19,13 @@ UniGetUI no longer falls back to the legacy updater logic. If the ProductInfo lo
 - Product key lookup for `Devolutions.UniGetUI`.
 - Architecture-aware installer selection (`x64`/`arm64`, `exe` preferred).
 - Hash validation (enabled by default).
-- Debug-only override behavior via registry keys under `HKLM\Software\Devolutions\UniGetUI`.
+- Debug-only override behavior via registry keys under `HKLM\Software\Devolutions\MejiroGetUI`.
 
 ## Release vs Debug behavior
 
-- Release builds honor only `UpdaterProductInfoUrl` from `HKLM\Software\Devolutions\UniGetUI`.
+- Release builds honor only `UpdaterProductInfoUrl` from `HKLM\Software\Devolutions\MejiroGetUI`.
 - Release builds ignore `UpdaterProductKey` and all validation-bypass flags.
-- Debug builds can read updater overrides from `HKLM\Software\Devolutions\UniGetUI` for local testing.
+- Debug builds can read updater overrides from `HKLM\Software\Devolutions\MejiroGetUI` for local testing.
 - Dangerous validation bypasses are for Debug/dev testing only:
 	- `UpdaterAllowUnsafeUrls`
 	- `UpdaterSkipHashValidation`
@@ -44,9 +44,9 @@ Pop-Location
 
 Make sure these URLs are reachable:
 
-- `http://127.0.0.1:8080/productinfo.unigetui.test.json`
-- `http://127.0.0.1:8080/UniGetUI.Installer.x64.exe`
-- `http://127.0.0.1:8080/UniGetUI.Installer.arm64.exe`
+- `http://127.0.0.1:8080/productinfo.mejirogetui.test.json`
+- `http://127.0.0.1:8080/MejiroGetUI.Installer.x64.exe`
+- `http://127.0.0.1:8080/MejiroGetUI.Installer.arm64.exe`
 
 ## 2) Configure updater overrides (test mode)
 
@@ -55,11 +55,11 @@ These steps apply to a Debug build only.
 Run in PowerShell:
 
 ```powershell
-$regPath = 'HKLM:\Software\Devolutions\UniGetUI'
+$regPath = 'HKLM:\Software\Devolutions\MejiroGetUI'
 New-Item -Path $regPath -Force | Out-Null
 
 # Point updater to local productinfo
-Set-ItemProperty -Path $regPath -Name 'UpdaterProductInfoUrl' -Value 'http://127.0.0.1:8080/productinfo.unigetui.test.json'
+Set-ItemProperty -Path $regPath -Name 'UpdaterProductInfoUrl' -Value 'http://127.0.0.1:8080/productinfo.mejirogetui.test.json'
 
 # Product key inside productinfo JSON
 Set-ItemProperty -Path $regPath -Name 'UpdaterProductKey' -Value 'Devolutions.UniGetUI'
@@ -77,15 +77,15 @@ Set-ItemProperty -Path $regPath -Name 'UpdaterSkipSignerThumbprintCheck' -Type D
 Set-ItemProperty -Path $regPath -Name 'UpdaterDisableTlsValidation' -Type DWord -Value 0
 ```
 
-## 3) Trigger update check in UniGetUI
+## 3) Trigger update check in MejiroGetUI
 
-1. Launch UniGetUI.
+1. Launch MejiroGetUI.
 2. Go to **Settings → General**.
 3. Click **Check for updates**.
 
 Expected result:
 
-- Updater reads the local `productinfo.unigetui.test.json`.
+- Updater reads the local `productinfo.mejirogetui.test.json`.
 - It picks the correct architecture `exe` installer.
 - Download starts and hash is validated.
 - Update banner/toast appears when update is ready.
@@ -107,7 +107,7 @@ Expected result:
 Set:
 
 ```powershell
-Set-ItemProperty -Path 'HKLM:\Software\Devolutions\UniGetUI' -Name 'UpdaterAllowUnsafeUrls' -Type DWord -Value 0
+Set-ItemProperty -Path 'HKLM:\Software\Devolutions\MejiroGetUI' -Name 'UpdaterAllowUnsafeUrls' -Type DWord -Value 0
 ```
 
 Expected result with local `http://127.0.0.1` URLs:
@@ -126,13 +126,13 @@ Use one of these methods:
 Example:
 
 ```powershell
-Set-ItemProperty -Path 'HKLM:\Software\Devolutions\UniGetUI' -Name 'UpdaterProductInfoUrl' -Value 'http://127.0.0.1:8080/does-not-exist.json'
+Set-ItemProperty -Path 'HKLM:\Software\Devolutions\MejiroGetUI' -Name 'UpdaterProductInfoUrl' -Value 'http://127.0.0.1:8080/does-not-exist.json'
 ```
 
 Expected result:
 
 - Productinfo check fails.
-- UniGetUI reports the update-check failure.
+- MejiroGetUI reports the update-check failure.
 - No fallback source is used.
 
 ## 7) Optional: disable signer thumbprint check (test-only)
@@ -140,7 +140,7 @@ Expected result:
 Use this only if your local installer is unsigned or signed with a non-Devolutions certificate.
 
 ```powershell
-Set-ItemProperty -Path 'HKLM:\Software\Devolutions\UniGetUI' -Name 'UpdaterSkipSignerThumbprintCheck' -Type DWord -Value 1
+Set-ItemProperty -Path 'HKLM:\Software\Devolutions\MejiroGetUI' -Name 'UpdaterSkipSignerThumbprintCheck' -Type DWord -Value 1
 ```
 
 ## 8) Release-build hardening check
@@ -159,7 +159,7 @@ Expected result:
 Reset to default production behavior:
 
 ```powershell
-$regPath = 'HKLM:\Software\Devolutions\UniGetUI'
+$regPath = 'HKLM:\Software\Devolutions\MejiroGetUI'
 Remove-ItemProperty -Path $regPath -Name 'UpdaterProductInfoUrl' -ErrorAction SilentlyContinue
 Remove-ItemProperty -Path $regPath -Name 'UpdaterProductKey' -ErrorAction SilentlyContinue
 Remove-ItemProperty -Path $regPath -Name 'UpdaterAllowUnsafeUrls' -ErrorAction SilentlyContinue
@@ -168,7 +168,7 @@ Remove-ItemProperty -Path $regPath -Name 'UpdaterSkipSignerThumbprintCheck' -Err
 Remove-ItemProperty -Path $regPath -Name 'UpdaterDisableTlsValidation' -ErrorAction SilentlyContinue
 ```
 
-With all override values removed, UniGetUI uses:
+With all override values removed, MejiroGetUI uses:
 
 - `https://devolutions.net/productinfo.json`
 - product key `Devolutions.UniGetUI`

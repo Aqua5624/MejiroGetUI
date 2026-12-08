@@ -1,17 +1,17 @@
 ---
 name: translation-source-sync
-description: Synchronizes the UniGetUI English language file with source-code usage, identifies missing translation keys, removes unused entries, reports localization drift, and can reorder locale files to match the English key ordering. Use when the user asks to sync language files, missing translations, i18n drift, or align locale file ordering with English.
+description: Synchronizes the MejiroGetUI English language file with source-code usage, identifies missing translation keys, removes unused entries, reports localization drift, and can reorder locale files to match the English key ordering. Use when the user asks to sync language files, missing translations, i18n drift, or align locale file ordering with English.
 ---
 
 # translation source sync
 
-Use this skill when UniGetUI source code changed and you need to keep [src/Languages/lang_en.json](src/Languages/lang_en.json) aligned with the strings actually used by the application, or when you need downstream locale files reordered to match the English key ordering.
+Use this skill when MejiroGetUI source code changed and you need to keep [src/Languages/lang_en.json](src/Languages/lang_en.json) aligned with the strings actually used by the application, or when you need downstream locale files reordered to match the English key ordering.
 
 It scans supported C#, WinUI XAML, and Avalonia AXAML patterns, finds missing English keys, removes unused entries, reports translation-source warnings that still need manual cleanup, and can align locale file ordering to the English layout.
 
 ## Scope
 
-- Extract literal translation keys from supported UniGetUI source patterns.
+- Extract literal translation keys from supported MejiroGetUI source patterns.
 - Add new English keys missing from `lang_en.json`.
 - Remove English keys that are no longer used.
 - Reorder non-English locale files to match the English key ordering.

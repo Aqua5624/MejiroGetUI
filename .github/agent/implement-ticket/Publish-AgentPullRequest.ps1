@@ -129,7 +129,7 @@ if ($screenshots.Count -gt 0) {
             Invoke-Native git worktree add --quiet --detach $assetsDir | Out-Null
             Invoke-Native git -C $assetsDir checkout --quiet --orphan "$AssetsBranch-$RunId" | Out-Null
             Invoke-Native git -C $assetsDir rm -r --force --quiet . | Out-Null
-            "Screenshots published by the implement-ticket agent workflow, one folder per run. Not part of UniGetUI." |
+            "Screenshots published by the implement-ticket agent workflow, one folder per run. Not part of MejiroGetUI." |
                 Set-Content -Path (Join-Path $assetsDir 'README.md') -Encoding utf8NoBOM
         }
 

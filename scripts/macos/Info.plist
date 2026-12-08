@@ -3,19 +3,19 @@
 <plist version="1.0">
 <dict>
     <key>CFBundleIdentifier</key>
-    <string>io.github.marticliment.unigetui</string>
+    <string>io.github.marticliment.mejirogetui</string>
     <key>CFBundleName</key>
-    <string>UniGetUI</string>
+    <string>MejiroGetUI</string>
     <key>CFBundleDisplayName</key>
-    <string>UniGetUI</string>
+    <string>MejiroGetUI</string>
     <key>CFBundleExecutable</key>
-    <string>UniGetUI</string>
+    <string>MejiroGetUI</string>
     <!-- CFBundleIconName (Assets.car, compiled from AppIcon.icon) drives the macOS 26 appearance
-         styling; CFBundleIconFile (UniGetUI.icns) is the static fallback for macOS < 26. -->
+         styling; CFBundleIconFile (MejiroGetUI.icns) is the static fallback for macOS < 26. -->
     <key>CFBundleIconName</key>
     <string>AppIcon</string>
     <key>CFBundleIconFile</key>
-    <string>UniGetUI</string>
+    <string>MejiroGetUI</string>
     <key>CFBundlePackageType</key>
     <string>APPL</string>
     <key>CFBundleVersion</key>

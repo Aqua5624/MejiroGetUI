@@ -62,25 +62,25 @@ jobs:
 
     - name: Install dependencies
       working-directory: src
-      run: dotnet restore UniGetUI.Windows.slnx
+      run: dotnet restore MejiroGetUI.Windows.slnx
 
     - name: Check whitespace formatting
       run: dotnet format whitespace src --folder --verify-no-changes --verbosity minimal
 
     - name: Check code style formatting (Avalonia Windows solution)
       working-directory: src
-      run: dotnet format style UniGetUI.Windows.slnx --no-restore --verify-no-changes --verbosity minimal
+      run: dotnet format style MejiroGetUI.Windows.slnx --no-restore --verify-no-changes --verbosity minimal
 
     - name: Build Avalonia Windows solution
       working-directory: src
-      run: dotnet build UniGetUI.Windows.slnx --no-restore --verbosity minimal /p:Platform=x64 /m:2
+      run: dotnet build MejiroGetUI.Windows.slnx --no-restore --verbosity minimal /p:Platform=x64 /m:2
 
     - name: Run Tests
       working-directory: src
       env:
         GITHUB_TOKEN: ${{ github.token }}
       # Keep test hosts serial: several suites share on-disk settings and package-manager state.
-      run: dotnet test UniGetUI.Windows.slnx --no-build --no-restore --verbosity q --nologo /p:Platform=x64 /m:1
+      run: dotnet test MejiroGetUI.Windows.slnx --no-build --no-restore --verbosity q --nologo /p:Platform=x64 /m:1
 
   test-linux-self-update:
     runs-on: ubuntu-latest
@@ -107,13 +107,13 @@ jobs:
     - name: Run the Linux and macOS self-update tests
       working-directory: src
       run: >-
-        dotnet test UniGetUI.Core.Tools.Tests/UniGetUI.Core.Tools.Tests.csproj --verbosity q --nologo
+        dotnet test MejiroGetUI.Core.Tools.Tests/MejiroGetUI.Core.Tools.Tests.csproj --verbosity q --nologo
         --filter "FullyQualifiedName~LinuxUpdateTargetTests|FullyQualifiedName~LinuxSwapScriptTests|FullyQualifiedName~MacUpdateTargetTests"
 
     - name: Run the Linux desktop entry tests
       working-directory: src
       run: >-
-        dotnet test UniGetUI.Tests/UniGetUI.Tests.csproj --verbosity q --nologo
+        dotnet test MejiroGetUI.Tests/MejiroGetUI.Tests.csproj --verbosity q --nologo
         --filter "FullyQualifiedName~LinuxDesktopEntryTests"
 
   publish-nativeaot:
@@ -140,19 +140,19 @@ jobs:
       working-directory: src
       shell: pwsh
       run: |
-        dotnet restore UniGetUI.Avalonia/UniGetUI.Avalonia.csproj `
+        dotnet restore MejiroGetUI.Avalonia/MejiroGetUI.Avalonia.csproj `
           --runtime win-x64 `
           /p:Configuration=Release `
           /p:Platform=x64 `
           /p:PublishAot=true `
           /p:SelfContained=true
         if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-        dotnet publish UniGetUI.Avalonia/UniGetUI.Avalonia.csproj `
+        dotnet publish MejiroGetUI.Avalonia/MejiroGetUI.Avalonia.csproj `
           --no-restore `
           --configuration Release `
           --runtime win-x64 `
           --self-contained true `
-          --output "${{ runner.temp }}\unigetui-nativeaot-publish" `
+          --output "${{ runner.temp }}\mejirogetui-nativeaot-publish" `
           /m:1 `
           /p:Platform=x64 `
           /p:PublishProfile=Win-x64-NativeAot `
@@ -160,8 +160,8 @@ jobs:
           /p:UseSharedCompilation=false `
           --verbosity minimal
         if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-        if (-not (Test-Path "${{ runner.temp }}\unigetui-nativeaot-publish\UniGetUI.exe")) {
-          throw "NativeAOT publish did not produce UniGetUI.exe."
+        if (-not (Test-Path "${{ runner.temp }}\mejirogetui-nativeaot-publish\MejiroGetUI.exe")) {
+          throw "NativeAOT publish did not produce MejiroGetUI.exe."
         }
 
   # Preserve the existing required check: neither tests nor NativeAOT may fail or be skipped.

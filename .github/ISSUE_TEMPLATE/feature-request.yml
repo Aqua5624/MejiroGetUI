@@ -1,5 +1,5 @@
 name: '💡 Propose a new feature'
-description: Propose a new feature that could be useful in UniGetUI.
+description: Propose a new feature that could be useful in MejiroGetUI.
 title: "[FEATURE REQUEST] (Enter your description here)"
 labels: ["new-feature"]
 body:
@@ -10,7 +10,7 @@ body:
       options:
         - label: I have searched for my feature proposal and have not found a work-in-progress/duplicate/resolved/discarded issue.
           required: true
-        - label: This proposal is a completely new feature. If you want to suggest an improvement or an enhancement, please use [this template](https://github.com/Devolutions/UniGetUI/issues/new?labels=enhancement&projects=&template=enhancement-improvement.yml&title=%5BENHANCEMENT%5D+%28Enter+your+description+here%29).
+        - label: This proposal is a completely new feature. If you want to suggest an improvement or an enhancement, please use [this template](https://github.com/Aqua5624/MejiroGetUI/issues/new?labels=enhancement&projects=&template=enhancement-improvement.yml&title=%5BENHANCEMENT%5D+%28Enter+your+description+here%29).
           required: true
   - type: textarea
     attributes:

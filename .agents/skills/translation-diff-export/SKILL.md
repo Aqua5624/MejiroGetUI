@@ -1,11 +1,11 @@
 ---
 name: translation-diff-export
-description: Compares UniGetUI JSON locale files against English, identifies untranslated or source-changed keys, and generates patch, reference, and handoff files for a target language. Use when the user asks to export missing translations, untranslated strings, i18n diffs, or locale-file changes.
+description: Compares MejiroGetUI JSON locale files against English, identifies untranslated or source-changed keys, and generates patch, reference, and handoff files for a target language. Use when the user asks to export missing translations, untranslated strings, i18n diffs, or locale-file changes.
 ---
 
 # translation diff export
 
-Use this skill when you need a small UniGetUI translation patch instead of sending a full language JSON file for review or translation.
+Use this skill when you need a small MejiroGetUI translation patch instead of sending a full language JSON file for review or translation.
 
 It exports only the active untranslated or source-changed strings, creates the translator handoff files, and prepares the patch set needed by `translation-diff-translate` and `translation-diff-import`.
 
@@ -20,7 +20,7 @@ When source strings changed, run `translation-source-sync` first so `lang_en.jso
 ## Scripts
 
 - `scripts/export-translation-diff.ps1`: Exports JSON patch artifacts and generates a translation handoff prompt.
-- `scripts/test-translation-diff.ps1`: Runs a local end-to-end smoke test against the checked-in UniGetUI language files.
+- `scripts/test-translation-diff.ps1`: Runs a local end-to-end smoke test against the checked-in MejiroGetUI language files.
 
 Use this skill's wrapper scripts first; the downstream translate and import steps are documented in [translation-diff-translate](../translation-diff-translate/SKILL.md) and [translation-diff-import](../translation-diff-import/SKILL.md).
 

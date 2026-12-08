@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <TargetFrameworks>$(SharedTargetFrameworks)</TargetFrameworks>
+    </PropertyGroup>
+
+    <PropertyGroup>
+        <SupportedOSPlatformVersion Condition="'$(TargetFramework)' == '$(WindowsTargetFramework)'"
+            >10.0.19041.0</SupportedOSPlatformVersion
+        >
+        <FileVersion>3.1.0.0</FileVersion>
+        <InformationalVersion>3.1.0-beta0</InformationalVersion>
+        <Product>MejiroGetUI</Product>
+        <ApplicationVersion>3.1.0-beta0</ApplicationVersion>
+        <Copyright>Copyright 2021-2026 Devolutions Inc.</Copyright>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="PhotoSauce.MagicScaler" Version="0.15.0" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\MejiroGetUI.Core.Classes\MejiroGetUI.Core.Classes.csproj" />
+        <ProjectReference Include="..\MejiroGetUI.Core.Data\MejiroGetUI.Core.Data.csproj" />
+        <ProjectReference Include="..\MejiroGetUI.Core.IconStore\MejiroGetUI.Core.IconEngine.csproj" />
+        <ProjectReference Include="..\MejiroGetUI.Core.LanguageEngine\MejiroGetUI.Core.LanguageEngine.csproj" />
+        <ProjectReference Include="..\MejiroGetUI.Core.Logger\MejiroGetUI.Core.Logging.csproj" />
+        <ProjectReference Include="..\MejiroGetUI.Core.Settings\MejiroGetUI.Core.Settings.csproj" />
+        <ProjectReference Include="..\MejiroGetUI.Core.Tools\MejiroGetUI.Core.Tools.csproj" />
+        <ProjectReference Include="..\MejiroGetUI.Interface.Enums\MejiroGetUI.Interface.Enums.csproj" />
+        <ProjectReference Include="..\MejiroGetUI.PackageEngine.Enums\MejiroGetUI.PackageEngine.Structs.csproj" />
+        <ProjectReference Include="..\MejiroGetUI.PackageEngine.Serializable\MejiroGetUI.PackageEngine.Serializable.csproj" />
+    </ItemGroup>
+</Project>

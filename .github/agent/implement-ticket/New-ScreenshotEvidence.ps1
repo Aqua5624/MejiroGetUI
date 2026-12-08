@@ -145,7 +145,7 @@ if ($PullRequestBody -and (Test-Path -LiteralPath $PullRequestBody)) {
 
 $screenshots = @(Get-ChildItem -LiteralPath $ScreenshotsDir -Filter '*.png' -File -ErrorAction SilentlyContinue)
 
-# Crop the taskbar off screenshots of the whole desktop (UniGetUI is maximized above it).
+# Crop the taskbar off screenshots of the whole desktop (MejiroGetUI is maximized above it).
 foreach ($file in $screenshots) {
     $bitmap = [System.Drawing.Bitmap]::new($file.FullName)
     try {

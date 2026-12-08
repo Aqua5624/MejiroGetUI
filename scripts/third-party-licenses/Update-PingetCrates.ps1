@@ -32,7 +32,7 @@ $packageReference = 'Devolutions.Pinget.Cli.Rust'
 
 if (-not $Version)
 {
-    $project = Get-Content (Join-Path $repoRoot 'src/UniGetUI.Avalonia/UniGetUI.Avalonia.csproj') -Raw
+    $project = Get-Content (Join-Path $repoRoot 'src/MejiroGetUI.Avalonia/MejiroGetUI.Avalonia.csproj') -Raw
     if ($project -notmatch "Include=`"$([regex]::Escape($packageReference))`"\s+Version=`"([^`"]+)`"") { throw "No $packageReference reference found." }
     $Version = $Matches[1]
 }
@@ -74,7 +74,7 @@ try
 
         $nugetRoot = if ($env:NUGET_PACKAGES) { $env:NUGET_PACKAGES } else { Join-Path $HOME '.nuget/packages' }
         $binaries = @(Get-ChildItem (Join-Path $nugetRoot "$($packageReference.ToLowerInvariant())/$Version/runtimes") -Recurse -File -Filter 'pinget.exe' -ErrorAction SilentlyContinue)
-        if (-not $binaries) { throw "No pinget.exe found for $packageReference $Version in $nugetRoot. Restore UniGetUI first." }
+        if (-not $binaries) { throw "No pinget.exe found for $packageReference $Version in $nugetRoot. Restore MejiroGetUI first." }
 
         $cratePath = [regex]'index\.crates\.io-[0-9a-f]+[\\/]([A-Za-z0-9_\-]+?)-(\d+\.\d+\.\d+(?:-[0-9A-Za-z.\-]+)?(?:\+[0-9A-Za-z.\-]+)?)[\\/]'
         $inBinaries = [Collections.Generic.HashSet[string]]::new()

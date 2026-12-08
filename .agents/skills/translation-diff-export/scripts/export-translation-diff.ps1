@@ -114,8 +114,8 @@ function Test-IntentionalSourceEqualValue {
 
     if ($SourceValue -in @(
         'OK',
-        'UniGetUI',
-        'UniGetUI - {0} {1}'
+        'MejiroGetUI',
+        'MejiroGetUI - {0} {1}'
     )) {
         return $true
     }
@@ -272,8 +272,8 @@ function Test-IntentionalSourceEqualValue {
         'Telemetry',
         'Text',
         'URL',
-        'UniGetUI',
-        'UniGetUI - {0} {1}',
+        'MejiroGetUI',
+        'MejiroGetUI - {0} {1}',
         'User',
         'Username',
         'Verbose',
@@ -399,7 +399,7 @@ $promptPath = Join-Path $outputRoot ('{0}.diff.{1}.prompt.md' -f $baseName, $lan
 
 $neutralMap = Read-OrderedJsonMap -Path $neutralPath
 $targetMap = Read-OrderedJsonMap -Path $targetPath
-$baseSummary = 'No git baseline was provided. The patch contains untranslated UniGetUI entries only.'
+$baseSummary = 'No git baseline was provided. The patch contains untranslated MejiroGetUI entries only.'
 $changedSourceKeys = New-Object System.Collections.Generic.HashSet[string] ([System.StringComparer]::Ordinal)
 $missingTargetKeys = Get-CirupKeySet -Arguments @('file-diff', $neutralPath, $cirupTargetPath)
 $rawEqualEnglishKeys = Get-CirupKeySet -Arguments @('file-intersect', $neutralPath, $cirupTargetPath)

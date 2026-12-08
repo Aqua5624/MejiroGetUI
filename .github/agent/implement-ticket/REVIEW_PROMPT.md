@@ -1,6 +1,6 @@
-# Review an AI agent's change to UniGetUI
+# Review an AI agent's change to MejiroGetUI
 
-You are working in a checkout of the UniGetUI repository (the current directory) on the
+You are working in a checkout of the MejiroGetUI repository (the current directory) on the
 Windows runner where another agent just implemented a ticket. Its change is in the working
 tree, on top of `HEAD`; the whole change is also in `change.patch` (see below). Review it
 before a human maintainer does, so their time goes to the decisions only they can make.
@@ -67,7 +67,7 @@ Also write `review.json` to the same directory, with the same findings in the sa
     {
       "id": "R1",
       "severity": "major",
-      "file": "src/UniGetUI.Avalonia/ViewModels/SoftwarePages/PackagesPageViewModel.cs",
+      "file": "src/MejiroGetUI.Avalonia/ViewModels/SoftwarePages/PackagesPageViewModel.cs",
       "line": 123,
       "title": "One line naming the problem",
       "details": "Why it is a problem and how it shows up.",

@@ -5,7 +5,7 @@ the vendor's `.exe` or `.msi` unchanged, and users install, update and uninstall
 **Software Catalog** page. This is the Windows counterpart of the macOS feeds described in
 [PKG_FEEDS.md](PKG_FEEDS.md), and one feed folder can serve both.
 
-For most installers there is nothing to write. UniGetUI reads each file's identity, version and
+For most installers there is nothing to write. MejiroGetUI reads each file's identity, version and
 silent switches from the file itself, then looks for the app in **Apps and Features** (the
 `Uninstall` registry keys of the machine and of the user):
 
@@ -14,7 +14,7 @@ silent switches from the file itself, then looks for the app in **Apps and Featu
   product itself. Installed with `msiexec /i <file> /qn /norestart`.
 - **`.exe`:** identified by the product name in its version resource, at its product version.
   Installed when an Apps and Features entry carries that name (a trailing version or architecture
-  is ignored) from the same publisher. UniGetUI recognizes these installer technologies and their
+  is ignored) from the same publisher. MejiroGetUI recognizes these installer technologies and their
   silent switches:
 
   | Technology | Recognized by | Install | Uninstall |
@@ -34,7 +34,7 @@ are offered for it.
 A feed is a folder, a share or a web folder holding `.exe` and `.msi` files. In the Catalog Editor,
 select a catalog and choose **Package feed**: enter the folder or web address, then **Check feed**
 lists every package it publishes and every file it skips, with the reason. Or declare it as the
-`pkgFeed` of a catalog in the machine-wide catalog file, `%ProgramData%\Devolutions\UniGetUI\SoftwareCatalog.json`:
+`pkgFeed` of a catalog in the machine-wide catalog file, `%ProgramData%\Devolutions\MejiroGetUI\SoftwareCatalog.json`:
 
 ```json
 {
@@ -56,7 +56,7 @@ package's source, as in `Installer packages: windows-apps`.
 
 A feed can be:
 
-| Location | Example | What UniGetUI reads |
+| Location | Example | What MejiroGetUI reads |
 |---|---|---|
 | A web folder (https) | `https://software.example.com/windows/` | `index.json` in that folder |
 | A local folder or a share | `\\fileserver\software\windows` | the `.exe` and `.msi` files directly |
@@ -66,7 +66,7 @@ since they are uninstallers.
 
 ### Signatures
 
-Before installing, UniGetUI checks the installer's Authenticode signature the way Windows checks a
+Before installing, MejiroGetUI checks the installer's Authenticode signature the way Windows checks a
 download (`WinVerifyTrust`, with revocation checks). Vendors' installers are signed. An installer
 that is unsigned, tampered with, or signed by a certificate this computer does not trust is not
 installed.
@@ -77,7 +77,7 @@ keep its feed where only administrators can change it.
 ## When the file cannot say it: the manifest
 
 A `.json` file with the installer's name (`Vendor.exe` → `Vendor.json`) fills in or overrides what
-UniGetUI reads. Every field is optional:
+MejiroGetUI reads. Every field is optional:
 
 ```json
 {
@@ -96,7 +96,7 @@ UniGetUI reads. Every field is optional:
 ```
 
 - `installArguments`: the switches that install without any window or restart. Required for an
-  installer UniGetUI does not recognize; for an `.msi` they replace `/qn /norestart`.
+  installer MejiroGetUI does not recognize; for an `.msi` they replace `/qn /norestart`.
 - `uninstallArguments`: the switches added to the uninstaller the app registers (its
   `UninstallString`) to make it silent. Given, they are used even when the app registers a silent
   command of its own. For an `.msi` they replace `/qn /norestart`.
@@ -108,7 +108,7 @@ UniGetUI reads. Every field is optional:
   installer whatever it installs, so give it when the feed holds one build per architecture.
 - `scope`: `user` or `machine`. An `.exe` starts without administrator rights and asks for them
   itself when it needs them, as Inno Setup, WiX bundles and most installers do; give `machine` for
-  one that fails instead of asking, so that UniGetUI shows the UAC prompt first. An `.msi` is
+  one that fails instead of asking, so that MejiroGetUI shows the UAC prompt first. An `.msi` is
   installed for every user, behind the UAC prompt, unless it is a per-user package
   (no `ALLUSERS`, or `ALLUSERS=2` with `MSIINSTALLPERUSER=1`) or the manifest gives `user`.
 
@@ -121,7 +121,7 @@ The manifest is read with the file: changing it is enough, no restart needed.
 **Web feed:** copy the files into the folder you publish, then regenerate its index and upload the folder:
 
 ```powershell
-& "$env:ProgramFiles\UniGetUI\UniGetUI.exe" pkg-index D:\publish\windows
+& "$env:ProgramFiles\MejiroGetUI\MejiroGetUI.exe" pkg-index D:\publish\windows
 ```
 
 The command reads every `.exe` and `.msi` in the folder, with their manifests, and writes
@@ -131,7 +131,7 @@ Run it again after every change. A file it cannot read is reported and left out 
 A folder can hold the packages of both platforms. Run `pkg-index` on Windows for the `.exe` and
 `.msi` files and on a Mac for the `.pkg`, `.dmg` and `.zip` files: each keeps the entries the other
 wrote, as long as those files are unchanged. Windows entries are listed separately in `index.json`,
-so Macs, including those on older UniGetUI releases, never offer a Windows installer, and Windows
+so Macs, including those on older MejiroGetUI releases, never offer a Windows installer, and Windows
 never offers a Mac package.
 
 Each package shows the icon of its installer: an `.exe`'s own icon, or the product icon an `.msi`
@@ -150,11 +150,11 @@ computer an `arm64` build wins over an `x64` one, which wins over an `x86` one.
   cannot be canceled.
 - **Uninstall** runs what the app registered in Apps and Features, made silent: `msiexec /x` for an
   `.msi`, the app's silent uninstall command when it registers one, else its uninstaller with the
-  switches of its technology or of the manifest. An app UniGetUI cannot uninstall silently is refused.
+  switches of its technology or of the manifest. An app MejiroGetUI cannot uninstall silently is refused.
 - Some installers register a slightly different version than their own (with a build number added
-  or dropped). After UniGetUI installs a package, it remembers which version that left, so the same
+  or dropped). After MejiroGetUI installs a package, it remembers which version that left, so the same
   update is not offered again.
-- When the feed is unreachable (off the VPN, share not reachable), UniGetUI keeps showing the
+- When the feed is unreachable (off the VPN, share not reachable), MejiroGetUI keeps showing the
   packages it last listed. Installing needs the feed again.
 
 ## Limits

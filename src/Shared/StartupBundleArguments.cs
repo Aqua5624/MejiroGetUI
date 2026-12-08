@@ -1,6 +1,6 @@
-using UniGetUI.Interface;
+using MejiroGetUI.Interface;
 
-namespace UniGetUI.Shared;
+namespace MejiroGetUI.Shared;
 
 internal static class StartupBundleArguments
 {

@@ -1,9 +1,9 @@
-# UniGetUI command-line interface
+# MejiroGetUI command-line interface
 
-This file documents the **public command-line surface** exposed by UniGetUI in the 2026 CLI redesign.
+This file documents the **public command-line surface** exposed by MejiroGetUI in the 2026 CLI redesign.
 
 - For the background IPC API that powers these commands, see [IPC.md](IPC.md).
-- For portable installations and where UniGetUI stores its data, see [PORTABLE.md](PORTABLE.md).
+- For portable installations and where MejiroGetUI stores its data, see [PORTABLE.md](PORTABLE.md).
 - For developer-only Avalonia diagnostics toggles, see the project source and build props; they are intentionally not documented here as public CLI arguments.
 
 ## Quick start
@@ -18,8 +18,8 @@ elsewhere will not work.
   user or system `PATH` according to the install mode. Open a new terminal after installation. Without this option, run
   `.\uniget.exe` from the installation directory.
 - **Linux:** The `.deb` and `.rpm` packages expose `uniget` on `PATH`; from an extracted tarball,
-  run `./uniget` in the directory containing `UniGetUI`.
-- **macOS:** The launcher is at `/Applications/UniGetUI.app/Contents/MacOS/uniget` after moving
+  run `./uniget` in the directory containing `MejiroGetUI`.
+- **macOS:** The launcher is at `/Applications/MejiroGetUI.app/Contents/MacOS/uniget` after moving
   the app to `/Applications`; run it by its full path.
 
 The commands below assume PowerShell is in the installation directory on Windows:
@@ -38,7 +38,7 @@ For a silent Windows installation, include `ADDTOPATH=0` to opt out, or `ADDTOPA
 explicitly select **Add to PATH** (for example, over a previously saved opt-out):
 
 ```powershell
-.\UniGetUI.Installer.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART ADDTOPATH=0
+.\MejiroGetUI.Installer.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART ADDTOPATH=0
 ```
 
 The property name is case-insensitive and accepts only `0` or `1`. It overrides the saved
@@ -50,12 +50,12 @@ the `PATH` entry added by this installer; a pre-existing entry is left intact.
 
 ## Terminal UI
 
-`unigetui tui` opens the interactive terminal UI inside the main executable.
+`mejirogetui tui` opens the interactive terminal UI inside the main executable.
 On Windows PowerShell, use `.\uniget.exe tui` (or `uniget tui` on PATH): the launcher
-forwards to the same command and waits for the session to exit. A direct `.\UniGetUI.exe tui`
+forwards to the same command and waits for the session to exit. A direct `.\MejiroGetUI.exe tui`
 launch does not block the PowerShell prompt, which then competes with the TUI for console
 input and can cause a startup failure. To launch the main executable itself, use
-`Start-Process -FilePath .\UniGetUI.exe -ArgumentList 'tui' -NoNewWindow -Wait`.
+`Start-Process -FilePath .\MejiroGetUI.exe -ArgumentList 'tui' -NoNewWindow -Wait`.
 
 Use `uniget tui --help` for its options, or `uniget tui --fake-data` to try it without
 calling real package managers. See [TUI.md](TUI.md) for keyboard controls and more options.
@@ -64,9 +64,9 @@ included in the same application package; no separate TUI executable is installe
 
 ## Agent Skills
 
-`unigetui skills [args...]` runs the bundled Agent Skills CLI in the current directory without
-starting the GUI or connecting to the UniGetUI IPC API. For example, `unigetui skills list`
-lists installed agent skills, and `unigetui skills add <source>` installs skills from a source.
+`mejirogetui skills [args...]` runs the bundled Agent Skills CLI in the current directory without
+starting the GUI or connecting to the MejiroGetUI IPC API. For example, `mejirogetui skills list`
+lists installed agent skills, and `mejirogetui skills add <source>` installs skills from a source.
 On Windows PowerShell, use `.\uniget.exe skills [args...]` to wait for completion and return its exit code.
 Skill discovery searches your configured repositories, websites and Notion databases by default.
 Enable the optional desktop extension under **Settings > Extensions > Agent Skills & Plugins** to use its
@@ -78,7 +78,7 @@ explicit public-catalog searches of at least two characters in **Skills > Discov
 submitting **Search skills.sh** sends search text to skills.sh. Local filtering and **Refresh sources** do not.
 This applies only to discovery on the Agent Skills
 extension page; the bundled `skills` CLI does not provide a public-catalog `find` command.
-Arguments and exit codes after `skills` belong to that CLI, not to the UniGetUI automation
+Arguments and exit codes after `skills` belong to that CLI, not to the MejiroGetUI automation
 commands documented below.
 
 The extension's separate **Plugins** section has Browse/Installed views and full-page item details.
@@ -87,10 +87,10 @@ Choose **Add marketplace** and paste `/plugin marketplace add
 Devolutions/ux-prototypes`, then use **Install by identifier** with `/plugin install
 ux-design-agents@devolutions-ux` or `/plugin install ux-skills@devolutions-ux` into its
 plugin field. These are recognized input formats, not arbitrary shell commands.
-The bundled `unigetui skills` CLI still installs individual cross-agent skills; it
+The bundled `mejirogetui skills` CLI still installs individual cross-agent skills; it
 does not interpret `/plugin` commands or manage native plugin enablement.
 For terminal plugin management use `claude plugin marketplace add <source>` and
-`claude plugin install <name>@<marketplace> --scope user` directly. UniGetUI does not
+`claude plugin install <name>@<marketplace> --scope user` directly. MejiroGetUI does not
 silently install Claude Code or approve marketplace-provided commands.
 
 Select **Codex** in that section to use its native marketplace and plugin commands.
@@ -103,17 +103,17 @@ codex plugin marketplace upgrade copilot-resources
 codex plugin remove copilot@copilot-resources
 ```
 
-Codex requires a recent CLI exposing these commands. UniGetUI uses its native executable
+Codex requires a recent CLI exposing these commands. MejiroGetUI uses its native executable
 (including the Windows binary shipped by npm), not a shell command string. Codex owns
 configuration and authentication; enable/disable plugins in Codex itself.
 
 The **Cursor** provider imports complete compatible bundles into Cursor's documented
-`~/.cursor/plugins/local` directory using UniGetUI-managed source snapshots. Add
+`~/.cursor/plugins/local` directory using MejiroGetUI-managed source snapshots. Add
 `awakecoding/copilot-resources`, then select `copilot@copilot-resources` to install.
 Reload Cursor and check **Customize** afterward. This is local import, not a Cursor
 CLI marketplace command or a hosted/team marketplace; Enterprise policy can block it.
 Only managed local imports can be updated/uninstalled here, and existing local plugins
-are not overwritten. The bundled `unigetui skills` CLI remains independent of these
+are not overwritten. The bundled `mejirogetui skills` CLI remains independent of these
 plugin providers.
 
 The **GitHub Copilot** plugin provider uses the installed native `copilot` executable, not an npm
@@ -149,11 +149,11 @@ reported as an installation.
 The desktop Skills library reuses saved repository/website metadata across restarts.
 **Refresh sources** explicitly refetches it; installs and previews still retrieve source content.
 **Update all N** applies only the known skill updates shown by the current filters.
-These desktop behaviors do not change the bundled `unigetui skills` CLI.
+These desktop behaviors do not change the bundled `mejirogetui skills` CLI.
 
 ## Global transport options
 
-These options select how the CLI connects to the local UniGetUI automation session.
+These options select how the CLI connects to the local MejiroGetUI automation session.
 
 | Option | Meaning |
 | --- | --- |
@@ -165,9 +165,9 @@ Related environment variables:
 
 | Variable | Meaning |
 | --- | --- |
-| `UNIGETUI_IPC_API_TRANSPORT` | Same as `--transport`. |
-| `UNIGETUI_IPC_API_PORT` | Same as `--tcp-port`. |
-| `UNIGETUI_IPC_API_PIPE_NAME` | Same as `--pipe-name`. |
+| `MEJIROGETUI_IPC_API_TRANSPORT` | Same as `--transport`. |
+| `MEJIROGETUI_IPC_API_PORT` | Same as `--tcp-port`. |
+| `MEJIROGETUI_IPC_API_PIPE_NAME` | Same as `--pipe-name`. |
 
 ## Exit codes
 
@@ -196,12 +196,12 @@ Related environment variables:
 
 ### Cargo prerequisites and installation behavior
 
-The Cargo manager requires Cargo, not `cargo-binstall` or `cargo-update`. UniGetUI never
+The Cargo manager requires Cargo, not `cargo-binstall` or `cargo-update`. MejiroGetUI never
 installs or invokes those extensions. Existing installations of those tools remain ordinary
 Cargo packages and are not removed.
 
 Installed packages are listed with `cargo install --list`, independently of network access.
-UniGetUI checks crates.io versions itself, excluding yanked and prerelease updates by default.
+MejiroGetUI checks crates.io versions itself, excluding yanked and prerelease updates by default.
 Git, local-path, and other-registry packages remain listed with their source identity; they
 are not matched against crates.io for updates. Their details, version catalogs, and source
 downloads are not substituted with potentially unrelated same-name crates.io packages.
@@ -235,14 +235,14 @@ other custom roots.
 
 Uninstallation remains `cargo uninstall`. Command previews, manual-install commands, and
 exported install scripts use ordinary Cargo source commands; the managed binary optimization
-runs only inside UniGetUI's operation pipeline. Broker-owned operations stay with the Agent:
+runs only inside MejiroGetUI's operation pipeline. Broker-owned operations stay with the Agent:
 they never fall back to a local installer after policy denial or broker failure. The Agent's
 own Cargo implementation determines its execution prerequisites and binary/source behavior;
 client-side helper removal does not change an externally installed Agent.
 
 The standalone NativeAOT interoperability check is
 `dotnet publish scripts\CargoSmoke\CargoSmoke.csproj -c Release -r win-x64 --self-contained true /p:Platform=x64`,
-followed by `.\scripts\CargoSmoke\bin\x64\Release\net10.0\win-x64\publish\UniGetUI.Cargo.Smoke.exe`.
+followed by `.\scripts\CargoSmoke\bin\x64\Release\net10.0\win-x64\publish\MejiroGetUI.Cargo.Smoke.exe`.
 It uses fixture downloads and an isolated temporary install root, verifies real Cargo
 listing/uninstallation, and treats trim/AOT warnings as errors. Use the matching RID on
 other hosts; this does not substitute for their native lock-contention tests.
@@ -252,7 +252,7 @@ other hosts; this does not substitute for their native lock-contention tests.
 | Command | Required options | Optional options | Notes |
 | --- | --- | --- | --- |
 | `status` | None | None | Returns transport, endpoint, and build information for the selected automation session. |
-| `version` | None | None | Returns the UniGetUI build number through the IPC API. |
+| `version` | None | None | Returns the MejiroGetUI build number through the IPC API. |
 
 ### App
 
@@ -307,7 +307,7 @@ that build requires a newer macOS, the install dialog asks for an explicit **Ins
 Intel) is preferred when there is one, then the universal one, then an archive whose architecture is
 unknown. A specifically requested build and architecture are not substituted.
 
-**Download** saves the selected release's archive to UniGetUI's cache without installing Xcode.
+**Download** saves the selected release's archive to MejiroGetUI's cache without installing Xcode.
 An installed version offers this action only when the catalog contains its exact version, build
 and architecture. The action uses the same Apple account, cache, resumable downloads and
 available catalog checksums as installation. A `.xip` archive is kept only if macOS reports it as
@@ -336,22 +336,22 @@ installation folder requires administrator rights, its path must be on the syste
 by root, free of access-control lists and inaccessible for modification by the requesting user.
 The first-launch steps (enabling developer mode, accepting the license and installing its
 components) and, when asked, selecting it with `xcode-select` run in one macOS administrator
-prompt. Once approved, administrator setup cannot safely be canceled; UniGetUI waits for it to
+prompt. Once approved, administrator setup cannot safely be canceled; MejiroGetUI waits for it to
 finish before quitting. An interrupted earlier copy may leave an Xcode folder to inspect or remove
 before retrying. Selecting requires a non-symlinked bundle approved by Gatekeeper and signed by
 Apple as Xcode; the administrator step protects and rechecks that bundle before calling
-`xcode-select`. After installing or selecting, UniGetUI reports when the installed copy or
+`xcode-select`. After installing or selecting, MejiroGetUI reports when the installed copy or
 selected path cannot be confirmed. While a download, install or selection runs, its browser row and details
 show progress and a confirmation-protected **Cancel** action; the operation panel keeps a bounded,
 redacted log if it fails. Quitting during an install asks first, and stopping it keeps the partial
-download for a retry when it can be verified. The archive is kept in the UniGetUI cache folder unless
-**Delete the download once Xcode is unpacked** is on. A second UniGetUI process cannot use the same
+download for a retry when it can be verified. The archive is kept in the MejiroGetUI cache folder unless
+**Delete the download once Xcode is unpacked** is on. A second MejiroGetUI process cannot use the same
 cached archive until the install finishes.
 
 The account card signs in to Apple with an Apple ID that can download from developer.apple.com,
 using Apple's SRP sign-in with two-factor codes from a trusted device or by text message. Apple's
 public sign-in configuration is fetched separately, without account cookies or following its sign-out
-redirect. The Apple ID, its password and the session are kept in UniGetUI's own login-keychain item, never in
+redirect. The Apple ID, its password and the session are kept in MejiroGetUI's own login-keychain item, never in
 logs or settings, so later downloads do not ask again. **Verify session** checks the session with
 Apple, **Use a different Apple ID** signs in with another account, and **Sign out** forgets all
 three; installed versions and downloads are kept. Accounts that require a security key, and
@@ -360,12 +360,12 @@ install stops if the saved Apple ID changed while its confirmation was open. Whe
 access (HTTP 401 or 403), the failed-operation panel keeps the original log and offers **Use a
 different Apple ID**, the Apple Developer account page (where new agreements may need to be
 accepted), and an explicit retry; a 401 or 403 does not by itself identify the cause.
-UniGetUI also rechecks its saved account before validating a session or starting an authenticated
+MejiroGetUI also rechecks its saved account before validating a session or starting an authenticated
 catalog request or download, and after validation. If it detects an external change, it stops and asks
 you to refresh the account. Another process can still change the Keychain while a request is in
-flight; UniGetUI checks again before saving that request's cookies.
+flight; MejiroGetUI checks again before saving that request's cookies.
 
-UniGetUI does not delete Xcode itself: **Uninstall...** shows the selected copy in Finder so you
+MejiroGetUI does not delete Xcode itself: **Uninstall...** shows the selected copy in Finder so you
 can move it to the Trash yourself. After an update, the shortcut to the older copy appears only
 when its path, version, build, and architecture still match. An update is the newest stable
 release when it is newer than every installed Xcode (a pre-release counts when **Include
@@ -385,7 +385,7 @@ update checks, selection, and installations; changing it changes which installed
 can see. It cannot be changed while an Xcode operation or account action is running.
 
 **Archive directory** accepts an existing absolute folder, or an empty value to keep downloaded
-Xcode archives in UniGetUI's cache folder. Temporary expansion folders during installation are
+Xcode archives in MejiroGetUI's cache folder. Temporary expansion folders during installation are
 created beside the cached archive in that directory as well. Existing cached archives in a
 previous folder are not moved automatically, and an inaccessible custom folder fails before Apple
 sign-in rather than falling back to the default cache. It cannot be changed while an Xcode
@@ -417,14 +417,14 @@ For supported modern Apple catalog entries,
 **Install with Xcode** asks Xcode to download and install the selected build and architecture.
 This needs Xcode 16.1 or later with explicit architecture selection, or Xcode 26 or later for an
 Apple Silicon runtime; the dialog identifies the developer tools that will be used. Xcode manages
-its own Apple account and may ask for administrator authorization; the Apple ID UniGetUI downloads Xcode
+its own Apple account and may ask for administrator authorization; the Apple ID MejiroGetUI downloads Xcode
 with is not used.
-The installed build and architecture must be reported ready by `simctl` before UniGetUI reports
+The installed build and architecture must be reported ready by `simctl` before MejiroGetUI reports
 success. **Export with Xcode** asks the same selected Xcode for the specified platform, build and
 architecture and saves an image in a folder you choose. Xcode may also install the runtime on this
 Mac. The image is first written to a private system temporary directory and then copied and checked
 before publication under a new name; existing files are not overwritten. Allow enough space in both
-locations. Xcode determines the image contents: UniGetUI verifies the copy, but does not
+locations. Xcode determines the image contents: MejiroGetUI verifies the copy, but does not
 independently verify the exported image's build or Apple signature. Cancelling requests that
 `xcodebuild` stop, but macOS or Xcode may finish system-managed work afterwards. Temporary data or
 an incomplete `.partial` copy may remain after cancellation or failure, and their paths are shown
@@ -433,7 +433,7 @@ in the notice.
 For legacy simulator packages that Apple's catalog explicitly hosts on its public
 `devimages-cdn.apple.com` server, **Download from Apple** saves the image without using an Apple
 account or installing it. A fresh catalog entry and confirmation are required; authenticated
-sources and redirects are not used. UniGetUI checks that the saved bytes match the response but
+sources and redirects are not used. MejiroGetUI checks that the saved bytes match the response but
 does not independently verify the image's build, Apple signature, or compatibility with the
 selected Xcode. The catalog size is approximate. Downloads are capped at 20 GiB, do not overwrite
 existing files, and cannot be resumed; an incomplete `.partial` file may remain after cancellation
@@ -487,7 +487,7 @@ Actions that need the manager's own executable are only listed once the manager 
 
 #### Manager health
 
-`manager list` and `manager maintenance` include a `health` object built from a record UniGetUI keeps
+`manager list` and `manager maintenance` include a `health` object built from a record MejiroGetUI keeps
 for each manager across restarts, in `ManagerHealth.json` in its data folder:
 
 | Field | Meaning |
@@ -533,8 +533,8 @@ startup warning, additionally only report a failure or malfunction seen since th
 
 Available keys live in:
 
-- [`src/UniGetUI.Core.Settings/SettingsEngine_Names.cs`](src/UniGetUI.Core.Settings/SettingsEngine_Names.cs)
-- [`src/UniGetUI.Core.SecureSettings/SecureSettings.cs`](src/UniGetUI.Core.SecureSettings/SecureSettings.cs)
+- [`src/MejiroGetUI.Core.Settings/SettingsEngine_Names.cs`](src/MejiroGetUI.Core.Settings/SettingsEngine_Names.cs)
+- [`src/MejiroGetUI.Core.SecureSettings/SecureSettings.cs`](src/MejiroGetUI.Core.SecureSettings/SecureSettings.cs)
 
 ### Shortcuts
 
@@ -558,9 +558,9 @@ Windows only. Deletion verdicts are keyed by shortcut path and are re-applied wh
 
 ### Start Menu folders
 
-Windows only. A folder rule names the subfolder of the current user's Start Menu `Programs` directory where a package should keep its shortcuts. UniGetUI re-applies it after every install and upgrade, and deletes the relocated shortcuts when the package is uninstalled.
+Windows only. A folder rule names the subfolder of the current user's Start Menu `Programs` directory where a package should keep its shortcuts. MejiroGetUI re-applies it after every install and upgrade, and deletes the relocated shortcuts when the package is uninstalled.
 
-`--package` is the rule key, in `manager\PackageId` form, for example `winget\Python.Python.3.13`; the manager segment is lower-cased. Note that the key carries no source, unlike package equivalence elsewhere in UniGetUI, so two packages sharing a manager and an id but coming from different sources share a single rule and cannot be placed in different folders. `--folder` must be a subfolder of the Start Menu `Programs` directory, so an absolute path, a `..` segment or the machine-wide directory is rejected.
+`--package` is the rule key, in `manager\PackageId` form, for example `winget\Python.Python.3.13`; the manager segment is lower-cased. Note that the key carries no source, unlike package equivalence elsewhere in MejiroGetUI, so two packages sharing a manager and an id but coming from different sources share a single rule and cannot be placed in different folders. `--folder` must be a subfolder of the Start Menu `Programs` directory, so an absolute path, a `..` segment or the machine-wide directory is rejected.
 
 | Command | Required options | Optional options | Notes |
 | --- | --- | --- | --- |
@@ -600,7 +600,7 @@ Windows only. A folder rule names the subfolder of the current user's Start Menu
 | `bundle export` | None | `--path <path>` | Exports the current bundle, optionally to disk. |
 | `bundle add` | `--id <package-id>` | `--manager <id>`, `--source <source>`, `--version <version>`, `--scope <scope>`, `--pre-release`, `--selection <search\|installed\|updates\|auto>` | Resolves a package and adds it to the bundle. |
 | `bundle remove` | `--id <package-id>` | `--manager <id>`, `--source <source>`, `--version <version>`, `--scope <scope>`, `--pre-release`, `--selection <mode>` | Removes matching package entries from the bundle. |
-| `bundle install` | None | `--include-installed true\|false`, `--elevated true\|false`, `--interactive true\|false`, `--skip-hash true\|false` | Installs the bundle through UniGetUI’s shared operation pipeline. |
+| `bundle install` | None | `--include-installed true\|false`, `--elevated true\|false`, `--interactive true\|false`, `--skip-hash true\|false` | Installs the bundle through MejiroGetUI’s shared operation pipeline. |
 
 An explicitly requested scope on a bundle entry is used for its installation while other inherited options continue to follow manager defaults.
 
@@ -620,7 +620,7 @@ An explicitly requested scope on a bundle entry is used for its installation whi
 | `package update` | `--id <package-id>` | Same options as `package install` | Updates one package. |
 | `package uninstall` | `--id <package-id>` | `--manager <id>`, `--source <source>`, `--scope <scope>`, `--remove-data true\|false`, `--elevated true\|false`, `--interactive true\|false`, `--wait true\|false`, `--detach` | Uninstalls a package. |
 | `package show` | `--id <package-id>`, `--source <source>` | None | Opens the package details UI flow. |
-| `package ignored list` | None | None | Lists ignored-update rules tracked by UniGetUI. |
+| `package ignored list` | None | None | Lists ignored-update rules tracked by MejiroGetUI. |
 | `package ignored add` | `--id <package-id>` | `--manager <id>`, `--version <version>`, `--source <source>` | Adds an ignored-update rule. |
 | `package ignored remove` | `--id <package-id>` | `--manager <id>`, `--version <version>`, `--source <source>` | Removes an ignored-update rule. |
 | `package update-all` | None | `--manager <id>`, `--wait true\|false`, `--timeout <seconds>`, `--delay <seconds>` | Queues an update for every available update and returns their operation ids. With `--wait true`, waits for all of them (default timeout 3600 seconds) and exits with `1` if any did not succeed or the wait timed out. Works in headless sessions. |
@@ -630,19 +630,19 @@ For package operations, `--scope` accepts `user` or `local` and `machine` or `gl
 
 ## Headless behavior
 
-When UniGetUI is started with `--headless`, it exposes the same automation API without opening a window.
+When MejiroGetUI is started with `--headless`, it exposes the same automation API without opening a window.
 
 | Command | Headless behavior |
 | --- | --- |
 | `status`, `app status`, `app quit` | Fully supported. |
-| `app show` | Fails with “the current UniGetUI session is running headless and has no window to show.” |
-| `app navigate` | Fails with “the current UniGetUI session is running headless and cannot navigate UI pages.” |
+| `app show` | Fails with “the current MejiroGetUI session is running headless and has no window to show.” |
+| `app navigate` | Fails with “the current MejiroGetUI session is running headless and cannot navigate UI pages.” |
 | `package show` | UI-oriented; may fail or be meaningless in pure headless sessions. |
 | `package update-all`, `package update-manager` | Fully supported. The headless session queues the updates itself. |
 
 ## Headless IPC options
 
-When UniGetUI is started with `--headless`, these options control the IPC listener:
+When MejiroGetUI is started with `--headless`, these options control the IPC listener:
 
 | Option | Meaning |
 | --- | --- |
@@ -656,12 +656,12 @@ These parameters are accepted by the app executables in addition to the automati
 
 | Parameter | Meaning | Notes |
 | --- | --- | --- |
-| `--daemon` | Starts UniGetUI minimized to the notification area. | Requires the corresponding startup setting. |
+| `--daemon` | Starts MejiroGetUI minimized to the notification area. | Requires the corresponding startup setting. |
 | `--updateapps` | Forces automatic installation of available updates. | Historical compatibility flag. |
-| `--uninstall-unigetui` | Unregisters UniGetUI from the notification panel and quits. | Historical; only valid for specific old versions. |
+| `--uninstall-mejirogetui` | Unregisters MejiroGetUI from the notification panel and quits. | Historical; only valid for specific old versions. |
 | `--uninstall-wingetui` | Unregisters the legacy WingetUI install from the notification panel and quits. | Historical; used by the WingetUI uninstaller. |
-| `--migrate-wingetui-to-unigetui` | Migrates legacy WingetUI data and shortcuts, then quits. | Migration helper. |
-| `--register-autostart` | Registers UniGetUI to start minimized at login for the current user, then quits. | Windows. Run once per user at logon by per-machine installs; the on/off toggle in Startup Apps is kept. |
+| `--migrate-wingetui-to-mejirogetui` | Migrates legacy WingetUI data and shortcuts, then quits. | Migration helper. |
+| `--register-autostart` | Registers MejiroGetUI to start minimized at login for the current user, then quits. | Windows. Run once per user at logon by per-machine installs; the on/off toggle in Startup Apps is kept. |
 | `--help` / `-h` | Prints CLI help. | For the direct verb-based CLI. |
 | `--import-settings <file>` | Imports settings from a JSON file. | Existing settings are replaced. |
 | `--export-settings <file>` | Exports settings to a JSON file. | Creates or overwrites the file. |
@@ -670,7 +670,7 @@ These parameters are accepted by the app executables in addition to the automati
 | `--no-corrupt-dialog` | Shows the verbose crash report instead of the simplified dialog. | Troubleshooting flag. |
 | `--enable-secure-setting <key>` / `--disable-secure-setting <key>` | Toggles one secure setting for the current user. | May require elevation. |
 | `--enable-secure-setting-for-user <user> <key>` / `--disable-secure-setting-for-user <user> <key>` | Toggles one secure setting for a specified user. | May require elevation. |
-| `--delete-shortcuts <path> [<path>...]` | Deletes desktop or Start Menu shortcuts, then quits. | Used by UniGetUI to remove shortcuts the current user is not allowed to delete; refuses any path that is not a `.lnk` or `.url` under a desktop or Start Menu folder. |
+| `--delete-shortcuts <path> [<path>...]` | Deletes desktop or Start Menu shortcuts, then quits. | Used by MejiroGetUI to remove shortcuts the current user is not allowed to delete; refuses any path that is not a `.lnk` or `.url` under a desktop or Start Menu folder. |
 | `<bundle-file>` | Loads a valid bundle file into the Package Bundles page. | Supported extensions include `.ubundle`, `.json`, `.yaml`, and `.xml`. |
 | `pkg-helper install-daemon` / `remove-daemon` | Installs (or removes) the root service that lets standard users install catalog packages without an administrator password. | macOS, as root. `pkg-helper serve` is what the service runs. See [PKG_FEEDS.md](PKG_FEEDS.md). |
 | `pkg-index <folder>` | Writes the `index.json` that publishes a folder of packages as a web feed, then quits: `.exe` and `.msi` files on Windows, `.pkg`, `.dmg` and `.zip` files elsewhere. Entries another platform wrote are kept while their files are unchanged. | `.dmg` files are read on macOS only. Exits 3 when a file in the folder could not be read. See [PKG_FEEDS.md](PKG_FEEDS.md) and [WINDOWS_INSTALLER_FEEDS.md](WINDOWS_INSTALLER_FEEDS.md). |
@@ -681,23 +681,23 @@ These are read by the application itself rather than by the CLI client.
 
 | Variable | Values | Meaning |
 | --- | --- | --- |
-| `UNIGETUI_WINGET_CLI` | `default`, `winget`, `pinget` | Chooses which WinGet command-line tool the WinGet manager drives. Takes precedence over the `WinGetCliToolPreference` setting. |
-| `UNIGETUI_WINGET_COM` | `default`, `enabled`/`enable`/`on`/`true`/`1`, `disabled`/`disable`/`off`/`false`/`0` | Forces the WinGet COM API on or off instead of letting UniGetUI decide. Takes precedence over the `WinGetComApiPolicy` setting. |
-| `UNIGETUI_FONT_FAMILY` | A font family name | Prepends a family to the UI font chain, ahead of the platform default (Segoe UI on Windows, the bundled Inter on Linux, the system font on macOS). Ignored when the "use the system UI font" setting is on, which itself does not apply on macOS. An entry containing the Avalonia `$Default` family is discarded. |
-| `UNIGETUI_FORCE_NATIVE_LINUX_DECORATIONS` | `1`/`true`/`on`/`yes`/`enabled`, `0`/`false`/`off`/`no`/`disabled` | Linux only. Forces the window manager's own title bar on or off instead of auto-detecting. An unrecognized value is ignored with a warning. |
-| `UNIGETUI_GITHUB_TOKEN_NAMESPACE` | Any string | Suffixes the credential-store entry holding the GitHub backup token, so several UniGetUI instances on one machine can hold separate logins. |
+| `MEJIROGETUI_WINGET_CLI` | `default`, `winget`, `pinget` | Chooses which WinGet command-line tool the WinGet manager drives. Takes precedence over the `WinGetCliToolPreference` setting. |
+| `MEJIROGETUI_WINGET_COM` | `default`, `enabled`/`enable`/`on`/`true`/`1`, `disabled`/`disable`/`off`/`false`/`0` | Forces the WinGet COM API on or off instead of letting MejiroGetUI decide. Takes precedence over the `WinGetComApiPolicy` setting. |
+| `MEJIROGETUI_FONT_FAMILY` | A font family name | Prepends a family to the UI font chain, ahead of the platform default (Segoe UI on Windows, the bundled Inter on Linux, the system font on macOS). Ignored when the "use the system UI font" setting is on, which itself does not apply on macOS. An entry containing the Avalonia `$Default` family is discarded. |
+| `MEJIROGETUI_FORCE_NATIVE_LINUX_DECORATIONS` | `1`/`true`/`on`/`yes`/`enabled`, `0`/`false`/`off`/`no`/`disabled` | Linux only. Forces the window manager's own title bar on or off instead of auto-detecting. An unrecognized value is ignored with a warning. |
+| `MEJIROGETUI_GITHUB_TOKEN_NAMESPACE` | Any string | Suffixes the credential-store entry holding the GitHub backup token, so several MejiroGetUI instances on one machine can hold separate logins. |
 | `WEBVIEW2_BROWSER_EXECUTABLE_FOLDER` | A directory path | Windows only. Points the embedded web view at a fixed-version WebView2 runtime instead of the installed evergreen one. |
 
 ## Deep links
 
-The Windows installer registers a `unigetui://` protocol handler for regular installations; a portable install does not register it, see [PORTABLE.md](PORTABLE.md).
+The Windows installer registers a `mejirogetui://` protocol handler for regular installations; a portable install does not register it, see [PORTABLE.md](PORTABLE.md).
 
 ### Package links
 
-A package link opens a package's details in UniGetUI, from where the user can install it:
+A package link opens a package's details in MejiroGetUI, from where the user can install it:
 
 ```
-unigetui://package?manager=winget&source=winget&id=TechSmith.Snagit.2025&name=Snagit%202025
+mejirogetui://package?manager=winget&source=winget&id=TechSmith.Snagit.2025&name=Snagit%202025
 ```
 
 Right-click a package on the Discover Packages or Installed Packages page and choose **Copy link** to put a link to it on the clipboard.
@@ -705,16 +705,16 @@ Right-click a package on the Discover Packages or Installed Packages page and ch
 | Parameter | Required | Meaning |
 | --- | --- | --- |
 | `id` | Yes | The package identifier. It must match exactly, ignoring case. |
-| `manager` | No | The package manager's identifier, as `unigetui manager list` prints it (`winget`, `chocolatey`, `scoop`, `npm`, ...). Without it, every enabled package manager is searched. |
+| `manager` | No | The package manager's identifier, as `mejirogetui manager list` prints it (`winget`, `chocolatey`, `scoop`, `npm`, ...). Without it, every enabled package manager is searched. |
 | `source` | No | The source name, for package managers with several sources (`winget`, `msstore`, `community`, ...). Without it, any source matches. |
 | `version` | No | The version to install instead of the latest one. |
-| `name` | No | The package's name. It is only shown while UniGetUI looks for the package and if the package is not found; it is never used to find the package. |
+| `name` | No | The package's name. It is only shown while MejiroGetUI looks for the package and if the package is not found; it is never used to find the package. |
 
 Values are percent-encoded. Unknown parameters are ignored. A link is refused if it has no `id`, repeats a parameter, contains a control character, has a value longer than 256 characters, or is longer than 2048 characters.
 
 A link only names a package. Opening one never installs anything by itself: it shows the package details, and the package is installed only if the user clicks Install. The installation uses the user's own install options for that package, and no installer address, argument or other install option can be passed in a link. A package that is only known to this computer, such as a WinGet "Local PC" entry, cannot be linked to.
 
-The link works whether or not UniGetUI is already running. If the package manager is disabled or not available, or the package is not found, UniGetUI says so and opens nothing.
+The link works whether or not MejiroGetUI is already running. If the package manager is disabled or not available, or the package is not found, MejiroGetUI says so and opens nothing.
 
 ### Notification actions
 
@@ -722,26 +722,26 @@ These links route notification clicks back into a running instance:
 
 | Deep link | Meaning |
 | --- | --- |
-| `unigetui://openUniGetUI` | Shows UniGetUI and brings the window to the front. |
-| `unigetui://openUniGetUIOnUpdatesTab` | Shows UniGetUI on the Software Updates page. |
-| `unigetui://updateAll` | Starts an update for every available package update. |
-| `unigetui://releaseSelfUpdateLock` | Allows a pending UniGetUI self-update to proceed. |
+| `mejirogetui://openMejiroGetUI` | Shows MejiroGetUI and brings the window to the front. |
+| `mejirogetui://openMejiroGetUIOnUpdatesTab` | Shows MejiroGetUI on the Software Updates page. |
+| `mejirogetui://updateAll` | Starts an update for every available package update. |
+| `mejirogetui://releaseSelfUpdateLock` | Allows a pending MejiroGetUI self-update to proceed. |
 
-Anything else after `unigetui://` is ignored. A notification action is only dispatched when UniGetUI is already running: a link that cold-starts the app launches it normally and the action is dropped. To drive UniGetUI programmatically, use the verb commands above or the [IPC API](IPC.md) rather than deep links.
+Anything else after `mejirogetui://` is ignored. A notification action is only dispatched when MejiroGetUI is already running: a link that cold-starts the app launches it normally and the action is dropped. To drive MejiroGetUI programmatically, use the verb commands above or the [IPC API](IPC.md) rather than deep links.
 
 ## Installer parameters
 
-The installer is Inno Setup based. It supports the standard [Inno Setup command-line parameters](https://jrsoftware.org/ishelp/index.php?topic=setupcmdline) plus these UniGetUI-specific switches:
+The installer is Inno Setup based. It supports the standard [Inno Setup command-line parameters](https://jrsoftware.org/ishelp/index.php?topic=setupcmdline) plus these MejiroGetUI-specific switches:
 
 | Parameter | Meaning |
 | --- | --- |
-| `/NoAutoStart` | Do not launch UniGetUI after installation. |
-| `/NoRunOnStartup` | Do not register UniGetUI to start minimized at login. On a per-machine install this applies to every user: an earlier all-users registration is removed, and each user's entry from it is deleted at their next logon. |
+| `/NoAutoStart` | Do not launch MejiroGetUI after installation. |
+| `/NoRunOnStartup` | Do not register MejiroGetUI to start minimized at login. On a per-machine install this applies to every user: an earlier all-users registration is removed, and each user's entry from it is deleted at their next logon. |
 | `/NoVCRedist` | Skip installation of the MSVC x64 runtime. |
 | `/NoEdgeWebView` | Skip installation of the Microsoft Edge WebView runtime. |
 | `/NoChocolatey` | Deprecated no-op kept for compatibility. |
 | `/EnableSystemChocolatey` | Deprecated no-op kept for compatibility. |
 | `/NoWinGet` | Do not install WinGet and Microsoft.WinGet.Client if they are missing. |
-| `/MSStore` | Microsoft Store install mode: skip the MSVC and WebView2 dependency installers, do not launch UniGetUI after installation, and disable startup at login. Use with `/CURRENTUSER` to select user-local scope. |
+| `/MSStore` | Microsoft Store install mode: skip the MSVC and WebView2 dependency installers, do not launch MejiroGetUI after installation, and disable startup at login. Use with `/CURRENTUSER` to select user-local scope. |
 
 The installation type is an Inno Setup task rather than a switch. Pass `/TASKS="portableinstall"` for a portable installation; the default is `regularinstall`, which additionally accepts `regularinstall\startmenuicon` and `regularinstall\desktopicon`. A portable install keeps its settings beside the executable and registers no protocol handler, file association, shortcuts or startup entry, see [PORTABLE.md](PORTABLE.md).

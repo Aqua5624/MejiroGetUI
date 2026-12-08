@@ -1,7 +1,7 @@
 #!/usr/bin/env pwsh
 <#
 .SYNOPSIS
-    Builds UniGetUI, produces the published output, and packages artifacts.
+    Builds MejiroGetUI, produces the published output, and packages artifacts.
 
 .PARAMETER Configuration
     Build configuration (Debug or Release). Default: Release.
@@ -40,9 +40,9 @@ $ErrorActionPreference = 'Stop'
 
 $RepoRoot = Resolve-Path (Join-Path $PSScriptRoot "..")
 $SrcDir = Join-Path $RepoRoot "src"
-$WindowsSolution = Join-Path $SrcDir "UniGetUI.Windows.slnx"
-$PublishProject = Join-Path $SrcDir "UniGetUI.Avalonia" "UniGetUI.Avalonia.csproj"
-$BinDir = Join-Path $RepoRoot "unigetui_bin"
+$WindowsSolution = Join-Path $SrcDir "MejiroGetUI.Windows.slnx"
+$PublishProject = Join-Path $SrcDir "MejiroGetUI.Avalonia" "MejiroGetUI.Avalonia.csproj"
+$BinDir = Join-Path $RepoRoot "mejirogetui_bin"
 $BuildPropsPath = Join-Path $SrcDir "Directory.Build.props"
 [xml] $BuildProps = Get-Content $BuildPropsPath
 $PortableTargetFramework = @($BuildProps.Project.PropertyGroup | Where-Object { $_.PortableTargetFramework } | Select-Object -First 1).PortableTargetFramework
@@ -53,7 +53,7 @@ if ([string]::IsNullOrWhiteSpace($PortableTargetFramework) -or [string]::IsNullO
 }
 
 $TargetFramework = "$PortableTargetFramework-windows$WindowsTargetPlatformVersion"
-$PublishDir = Join-Path $SrcDir "UniGetUI.Avalonia" "bin" $Platform $Configuration $TargetFramework "win-$Platform" "publish"
+$PublishDir = Join-Path $SrcDir "MejiroGetUI.Avalonia" "bin" $Platform $Configuration $TargetFramework "win-$Platform" "publish"
 
 # --- Version stamping ---
 if ($Version) {
@@ -65,7 +65,7 @@ if ($Version) {
 $AssemblyInfoPath = Join-Path $SrcDir "SharedAssemblyInfo.cs"
 $VersionMatch = Select-String -Path $AssemblyInfoPath -Pattern 'AssemblyInformationalVersion\("([^"]+)"\)'
 $PackageVersion = if ($VersionMatch) { $VersionMatch.Matches[0].Groups[1].Value } else { "0.0.0" }
-Write-Host "Building UniGetUI version: $PackageVersion"
+Write-Host "Building MejiroGetUI version: $PackageVersion"
 
 # --- Test ---
 if (-not $SkipTests) {
@@ -88,10 +88,10 @@ if ($LASTEXITCODE -ne 0) {
 # --- Stage binaries ---
 if (Test-Path $BinDir) { Remove-Item $BinDir -Recurse -Force }
 New-Item $BinDir -ItemType Directory | Out-Null
-# Move published output into unigetui_bin
+# Move published output into mejirogetui_bin
 Get-ChildItem $PublishDir | Move-Item -Destination $BinDir -Force
 
-$WindowsAppHostPath = Join-Path $BinDir "UniGetUI.exe"
+$WindowsAppHostPath = Join-Path $BinDir "MejiroGetUI.exe"
 if (-not (Test-Path $WindowsAppHostPath)) {
     throw "Windows app host was not produced at $WindowsAppHostPath"
 }
@@ -103,7 +103,7 @@ if (-not (Test-Path -LiteralPath $CliLauncherPath -PathType Leaf)) {
 
 # The elevated policy-write helper is authenticated by exact path at runtime, so a missing or
 # misplaced helper must fail the build rather than silently ship an install that cannot elevate.
-$PolicyElevatorPath = Join-Path $BinDir "Assets\Utilities\UniGetUI.PolicyElevator.exe"
+$PolicyElevatorPath = Join-Path $BinDir "Assets\Utilities\MejiroGetUI.PolicyElevator.exe"
 if (-not (Test-Path $PolicyElevatorPath)) {
     throw "Elevated policy helper was not staged at $PolicyElevatorPath"
 }
@@ -125,7 +125,7 @@ if ($PdbsToRemove.Count -gt 0) {
 if (Test-Path $OutputPath) { Remove-Item $OutputPath -Recurse -Force }
 New-Item $OutputPath -ItemType Directory | Out-Null
 
-$ZipPath = Join-Path $OutputPath "UniGetUI.$Platform.zip"
+$ZipPath = Join-Path $OutputPath "MejiroGetUI.$Platform.zip"
 Write-Host "`n=== Refreshing integrity tree before zip packaging ===" -ForegroundColor Cyan
 & (Join-Path $PSScriptRoot "refresh-integrity-tree.ps1") -Path $BinDir -FailOnUnexpectedFiles
 
@@ -146,8 +146,8 @@ if (-not $SkipInstaller) {
 
     if ($IsccPath) {
         Write-Host "`n=== Building installer ===" -ForegroundColor Cyan
-        $InstallerBaseName = "UniGetUI.Installer.$Platform"
-        $IssPath = Join-Path $RepoRoot "UniGetUI.iss"
+        $InstallerBaseName = "MejiroGetUI.Installer.$Platform"
+        $IssPath = Join-Path $RepoRoot "MejiroGetUI.iss"
         $IssContent = Get-Content $IssPath -Raw
 
         Write-Host "`n=== Refreshing integrity tree before installer packaging ===" -ForegroundColor Cyan

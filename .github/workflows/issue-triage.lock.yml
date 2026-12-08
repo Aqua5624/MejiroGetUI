@@ -23,7 +23,7 @@
 #
 # For more information: https://github.github.com/gh-aw/introduction/overview/
 #
-# Triages new UniGetUI issues: labels them by type and priority, flags likely
+# Triages new MejiroGetUI issues: labels them by type and priority, flags likely
 # duplicates, and asks the author clarifying questions when the report is
 # unclear. Runs once per new issue. Never closes, edits, or removes labels from
 # issues.
@@ -51,7 +51,7 @@
 #   - ghcr.io/github/gh-aw-node@sha256:2c2ea524e648b91c8333ce246e3838fcf5b19ac70e45baac1a51b9207299749f
 #   - ghcr.io/github/github-mcp-server:v2.0.3@sha256:250bc6ce70788207608ef74cef4397230ff2e8481218da74d6093e4bd9101132
 
-name: "UniGetUI Issue Triage"
+name: "MejiroGetUI Issue Triage"
 on:
   issues:
     types:
@@ -76,12 +76,12 @@ concurrency:
   group: gh-aw-${{ github.workflow }}-${{ github.event.issue.number || github.event.inputs.issue_number || github.run_id }}
   queue: max
 
-run-name: "UniGetUI Issue Triage"
+run-name: "MejiroGetUI Issue Triage"
 
 env:
   OTEL_EXPORTER_OTLP_ENDPOINT: ${{ secrets.GH_AW_DEFAULT_OTLP_ENDPOINT || vars.GH_AW_DEFAULT_OTLP_ENDPOINT }}
   OTEL_SERVICE_NAME: gh-aw.issue-triage
-  OTEL_RESOURCE_ATTRIBUTES: 'gh-aw.workflow.name=UniGetUI%20Issue%20Triage,gh-aw.repository=${{ github.repository }},gh-aw.run.id=${{ github.run_id }},github.run_id=${{ github.run_id }},gh-aw.engine.id=copilot'
+  OTEL_RESOURCE_ATTRIBUTES: 'gh-aw.workflow.name=MejiroGetUI%20Issue%20Triage,gh-aw.repository=${{ github.repository }},gh-aw.run.id=${{ github.run_id }},github.run_id=${{ github.run_id }},gh-aw.engine.id=copilot'
   OTEL_EXPORTER_OTLP_HEADERS: ${{ secrets.GH_AW_DEFAULT_OTLP_HEADERS }}
   GH_AW_OTLP_ENDPOINTS: '[{"url":"${{ secrets.GH_AW_DEFAULT_OTLP_ENDPOINT || vars.GH_AW_DEFAULT_OTLP_ENDPOINT }}","headers":"${{ secrets.GH_AW_DEFAULT_OTLP_HEADERS }}"}]'
   GH_AW_OTLP_IF_MISSING: ignore
@@ -128,7 +128,7 @@ jobs:
           job-name: ${{ github.job }}
           safe-output-artifact-client: ${{ env.GH_AW_MAX_DAILY_AI_CREDITS != '' }}
         env:
-          GH_AW_SETUP_WORKFLOW_NAME: "UniGetUI Issue Triage"
+          GH_AW_SETUP_WORKFLOW_NAME: "MejiroGetUI Issue Triage"
           GH_AW_CURRENT_WORKFLOW_REF: ${{ github.repository }}/.github/workflows/issue-triage.lock.yml@${{ github.ref }}
           GH_AW_INFO_VERSION: "1.0.103"
           GH_AW_INFO_AWF_VERSION: "v0.29.0"
@@ -145,7 +145,7 @@ jobs:
           GH_AW_INFO_VERSION: "1.0.103"
           GH_AW_INFO_AGENT_VERSION: "1.0.103"
           GH_AW_INFO_CLI_VERSION: "v1.0.1"
-          GH_AW_INFO_WORKFLOW_NAME: "UniGetUI Issue Triage"
+          GH_AW_INFO_WORKFLOW_NAME: "MejiroGetUI Issue Triage"
           GH_AW_INFO_WORKFLOW_ID: ${{ job.workflow_ref }}
           GH_AW_INFO_EXPERIMENTAL: "false"
           GH_AW_INFO_SUPPORTS_TOOLS_ALLOWLIST: "true"
@@ -190,7 +190,7 @@ jobs:
         if: ${{ env.GH_AW_ADMISSION_RESULT != 'admitted' && env.GH_AW_MAX_DAILY_AI_CREDITS != '' }}
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         env:
-          GH_AW_WORKFLOW_NAME: "UniGetUI Issue Triage"
+          GH_AW_WORKFLOW_NAME: "MejiroGetUI Issue Triage"
           GH_AW_WORKFLOW_ID: "issue-triage"
           GH_AW_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           GH_AW_WORKFLOW_DISPATCH_AW_CONTEXT: ${{ github.event.inputs.aw_context || '' }}
@@ -278,7 +278,7 @@ jobs:
           GH_AW_COMPILED_VERSION: "v1.0.1"
           GH_AW_HAS_SAFE_OUTPUTS: "true"
           GH_AW_BLOCKED_VERSION_REPORT_AS_ISSUE: "false"
-          GH_AW_WORKFLOW_NAME: "UniGetUI Issue Triage"
+          GH_AW_WORKFLOW_NAME: "MejiroGetUI Issue Triage"
         with:
           script: |
             const path = require('path');
@@ -505,7 +505,7 @@ jobs:
           trace-id: ${{ needs.activation.outputs.setup-trace-id }}
           parent-span-id: ${{ needs.activation.outputs.setup-parent-span-id || needs.activation.outputs.setup-span-id }}
         env:
-          GH_AW_SETUP_WORKFLOW_NAME: "UniGetUI Issue Triage"
+          GH_AW_SETUP_WORKFLOW_NAME: "MejiroGetUI Issue Triage"
           GH_AW_CURRENT_WORKFLOW_REF: ${{ github.repository }}/.github/workflows/issue-triage.lock.yml@${{ github.ref }}
           GH_AW_INFO_VERSION: "1.0.103"
           GH_AW_INFO_AWF_VERSION: "v0.29.0"
@@ -585,7 +585,7 @@ jobs:
           GH_AW_GITHUB_TOKEN: ${{ secrets.GH_AW_GITHUB_TOKEN }}
           GH_AW_GITHUB_MCP_SERVER_TOKEN: ${{ secrets.GH_AW_GITHUB_MCP_SERVER_TOKEN }}
           GH_AW_GITHUB_MIN_INTEGRITY: 'none'
-          GH_AW_GITHUB_REPOS: '["devolutions/unigetui"]'
+          GH_AW_GITHUB_REPOS: '["devolutions/mejirogetui"]'
         with:
           script: |
             const path = require('path');
@@ -626,7 +626,7 @@ jobs:
         env:
           GH_AW_FILE_ROOT: "${{ runner.temp }}/gh-aw"
           GH_AW_FILE_CONFIG: "{\"files\":[{\"path\":\"safeoutputs/config.json\",\"content_env\":\"GH_AW_SAFE_OUTPUTS_CONFIG\"}]}"
-          GH_AW_SAFE_OUTPUTS_CONFIG: "{\"add_comment\":{\"max\":1,\"target\":\"${{ github.event.issue.number || github.event.inputs.issue_number }}\"},\"add_labels\":{\"allowed\":[\"bug\",\"new-feature\",\"enhancement\",\"priority: high\",\"priority: medium\",\"priority: low\",\"duplicate\",\"needs-author-answer\",\"possibly-upstream\",\"appearance\",\"translations\",\"widgets-for-unigetui\",\"winget\",\"scoop\",\"chocolatey\",\"pip\",\"npm\",\"powershell\",\"cargo\",\"dotnet-tool\",\"vcpkg\"],\"max\":1,\"max_labels\":5,\"target\":\"${{ github.event.issue.number || github.event.inputs.issue_number }}\"},\"create_report_incomplete_issue\":{},\"noop\":{\"max\":2,\"report-as-issue\":\"false\"},\"report_incomplete\":{},\"report_missing_data\":{},\"report_missing_tool\":{}}"
+          GH_AW_SAFE_OUTPUTS_CONFIG: "{\"add_comment\":{\"max\":1,\"target\":\"${{ github.event.issue.number || github.event.inputs.issue_number }}\"},\"add_labels\":{\"allowed\":[\"bug\",\"new-feature\",\"enhancement\",\"priority: high\",\"priority: medium\",\"priority: low\",\"duplicate\",\"needs-author-answer\",\"possibly-upstream\",\"appearance\",\"translations\",\"widgets-for-mejirogetui\",\"winget\",\"scoop\",\"chocolatey\",\"pip\",\"npm\",\"powershell\",\"cargo\",\"dotnet-tool\",\"vcpkg\"],\"max\":1,\"max_labels\":5,\"target\":\"${{ github.event.issue.number || github.event.inputs.issue_number }}\"},\"create_report_incomplete_issue\":{},\"noop\":{\"max\":2,\"report-as-issue\":\"false\"},\"report_incomplete\":{},\"report_missing_data\":{},\"report_missing_tool\":{}}"
         with:
           script: |
             const path = require('path');
@@ -641,7 +641,7 @@ jobs:
             {
               "description_suffixes": {
                 "add_comment": " CONSTRAINTS: Maximum 1 comment(s) can be added. Target: ${GH_AW_EXPR_726AD1D2}. Supports reply_to_id for discussion threading.",
-                "add_labels": " CONSTRAINTS: Maximum 1 add_labels call(s) allowed. Maximum 5 label(s) per call. Only these labels are allowed: [\"bug\" \"new-feature\" \"enhancement\" \"priority: high\" \"priority: medium\" \"priority: low\" \"duplicate\" \"needs-author-answer\" \"possibly-upstream\" \"appearance\" \"translations\" \"widgets-for-unigetui\" \"winget\" \"scoop\" \"chocolatey\" \"pip\" \"npm\" \"powershell\" \"cargo\" \"dotnet-tool\" \"vcpkg\"]. Target: ${GH_AW_EXPR_726AD1D2}."
+                "add_labels": " CONSTRAINTS: Maximum 1 add_labels call(s) allowed. Maximum 5 label(s) per call. Only these labels are allowed: [\"bug\" \"new-feature\" \"enhancement\" \"priority: high\" \"priority: medium\" \"priority: low\" \"duplicate\" \"needs-author-answer\" \"possibly-upstream\" \"appearance\" \"translations\" \"widgets-for-mejirogetui\" \"winget\" \"scoop\" \"chocolatey\" \"pip\" \"npm\" \"powershell\" \"cargo\" \"dotnet-tool\" \"vcpkg\"]. Target: ${GH_AW_EXPR_726AD1D2}."
               },
               "repo_params": {},
               "dynamic_tools": []
@@ -857,7 +857,7 @@ jobs:
                     "blocked-users": ${GH_AW_GUARD_BLOCKED_USERS},
                     "min-integrity": "none",
                     "repos": [
-                      "devolutions/unigetui"
+                      "devolutions/mejirogetui"
                     ],
                     "trusted-users": ${GH_AW_GUARD_TRUSTED_USERS}
                   }
@@ -899,7 +899,7 @@ jobs:
                 "guard-policies": {
                   "write-sink": {
                     "accept": [
-                      "private:devolutions/unigetui"
+                      "private:devolutions/mejirogetui"
                     ],
                     "sink-visibility": "${GH_AW_SINK_VISIBILITY}"
                   }
@@ -1349,7 +1349,7 @@ jobs:
           trace-id: ${{ needs.activation.outputs.setup-trace-id }}
           parent-span-id: ${{ needs.activation.outputs.setup-parent-span-id || needs.activation.outputs.setup-span-id }}
         env:
-          GH_AW_SETUP_WORKFLOW_NAME: "UniGetUI Issue Triage"
+          GH_AW_SETUP_WORKFLOW_NAME: "MejiroGetUI Issue Triage"
           GH_AW_CURRENT_WORKFLOW_REF: ${{ github.repository }}/.github/workflows/issue-triage.lock.yml@${{ github.ref }}
           GH_AW_INFO_VERSION: "1.0.103"
           GH_AW_INFO_AWF_VERSION: "v0.29.0"
@@ -1401,7 +1401,7 @@ jobs:
         env:
           GH_AW_AGENT_OUTPUT: ${{ steps.setup-agent-output-env.outputs.GH_AW_AGENT_OUTPUT }}
           GH_AW_NOOP_MAX: "2"
-          GH_AW_WORKFLOW_NAME: "UniGetUI Issue Triage"
+          GH_AW_WORKFLOW_NAME: "MejiroGetUI Issue Triage"
           GH_AW_WORKFLOW_SOURCE_URL: "${{ github.server_url }}/${{ github.repository }}/blob/${{ github.ref_name }}/.github/workflows/issue-triage.md"
           GH_AW_ENGINE_ID: "copilot"
           GH_AW_ENGINE_MODEL: ${{ needs.agent.outputs.model }}
@@ -1427,7 +1427,7 @@ jobs:
         env:
           GH_AW_AGENT_OUTPUT: ${{ steps.setup-agent-output-env.outputs.GH_AW_AGENT_OUTPUT }}
           GH_AW_MISSING_TOOL_CREATE_ISSUE: "true"
-          GH_AW_WORKFLOW_NAME: "UniGetUI Issue Triage"
+          GH_AW_WORKFLOW_NAME: "MejiroGetUI Issue Triage"
           GH_AW_WORKFLOW_SOURCE_URL: "${{ github.server_url }}/${{ github.repository }}/blob/${{ github.ref_name }}/.github/workflows/issue-triage.md"
           GH_AW_ENGINE_ID: "copilot"
           GH_AW_ENGINE_MODEL: ${{ needs.agent.outputs.model }}
@@ -1446,7 +1446,7 @@ jobs:
         env:
           GH_AW_AGENT_OUTPUT: ${{ steps.setup-agent-output-env.outputs.GH_AW_AGENT_OUTPUT }}
           GH_AW_REPORT_INCOMPLETE_CREATE_ISSUE: "true"
-          GH_AW_WORKFLOW_NAME: "UniGetUI Issue Triage"
+          GH_AW_WORKFLOW_NAME: "MejiroGetUI Issue Triage"
           GH_AW_WORKFLOW_SOURCE_URL: "${{ github.server_url }}/${{ github.repository }}/blob/${{ github.ref_name }}/.github/workflows/issue-triage.md"
           GH_AW_ENGINE_ID: "copilot"
           GH_AW_ENGINE_MODEL: ${{ needs.agent.outputs.model }}
@@ -1465,7 +1465,7 @@ jobs:
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         env:
           GH_AW_AGENT_OUTPUT: ${{ steps.setup-agent-output-env.outputs.GH_AW_AGENT_OUTPUT }}
-          GH_AW_WORKFLOW_NAME: "UniGetUI Issue Triage"
+          GH_AW_WORKFLOW_NAME: "MejiroGetUI Issue Triage"
           GH_AW_WORKFLOW_SOURCE_URL: "${{ github.server_url }}/${{ github.repository }}/blob/${{ github.ref_name }}/.github/workflows/issue-triage.md"
           GH_AW_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           GH_AW_AGENT_CONCLUSION: ${{ needs.agent.result }}
@@ -1522,7 +1522,7 @@ jobs:
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         env:
           GH_AW_AGENT_OUTPUT: ${{ steps.setup-agent-output-env.outputs.GH_AW_AGENT_OUTPUT }}
-          GH_AW_WORKFLOW_NAME: "UniGetUI Issue Triage"
+          GH_AW_WORKFLOW_NAME: "MejiroGetUI Issue Triage"
           GH_AW_WORKFLOW_SOURCE_URL: "${{ github.server_url }}/${{ github.repository }}/blob/${{ github.ref_name }}/.github/workflows/issue-triage.md"
           GH_AW_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           GH_AW_REPORT_FAILED_JOBS: "true"
@@ -1667,7 +1667,7 @@ jobs:
           trace-id: ${{ needs.activation.outputs.setup-trace-id }}
           parent-span-id: ${{ needs.activation.outputs.setup-parent-span-id || needs.activation.outputs.setup-span-id }}
         env:
-          GH_AW_SETUP_WORKFLOW_NAME: "UniGetUI Issue Triage"
+          GH_AW_SETUP_WORKFLOW_NAME: "MejiroGetUI Issue Triage"
           GH_AW_CURRENT_WORKFLOW_REF: ${{ github.repository }}/.github/workflows/issue-triage.lock.yml@${{ github.ref }}
           GH_AW_INFO_VERSION: "1.0.103"
           GH_AW_INFO_AWF_VERSION: "v0.29.0"
@@ -1748,8 +1748,8 @@ jobs:
         if: always() && steps.detection_guard.outputs.run_detection == 'true'
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         env:
-          WORKFLOW_NAME: "UniGetUI Issue Triage"
-          WORKFLOW_DESCRIPTION: "Triages new UniGetUI issues: labels them by type and priority, flags likely\nduplicates, and asks the author clarifying questions when the report is\nunclear. Runs once per new issue. Never closes, edits, or removes labels from\nissues."
+          WORKFLOW_NAME: "MejiroGetUI Issue Triage"
+          WORKFLOW_DESCRIPTION: "Triages new MejiroGetUI issues: labels them by type and priority, flags likely\nduplicates, and asks the author clarifying questions when the report is\nunclear. Runs once per new issue. Never closes, edits, or removes labels from\nissues."
           HAS_PATCH: ${{ needs.agent.outputs.has_patch }}
           GH_AW_DETECTION_CONTINUE_ON_ERROR: "false"
           GH_AW_DETECTION_SKIP_PROMPT_SUMMARY: "true"
@@ -1819,8 +1819,8 @@ jobs:
           RUNNER_TEMP: ${{ runner.temp }}
           S2STOKENS: true
           TRACEPARENT: ${{ env.GITHUB_AW_OTEL_TRACE_ID != '' && env.GITHUB_AW_OTEL_PARENT_SPAN_ID != '' && format('00-{0}-{1}-01', env.GITHUB_AW_OTEL_TRACE_ID, env.GITHUB_AW_OTEL_PARENT_SPAN_ID) || '' }}
-          WORKFLOW_NAME: "UniGetUI Issue Triage"
-          WORKFLOW_DESCRIPTION: "Triages new UniGetUI issues: labels them by type and priority, flags likely\nduplicates, and asks the author clarifying questions when the report is\nunclear. Runs once per new issue. Never closes, edits, or removes labels from\nissues."
+          WORKFLOW_NAME: "MejiroGetUI Issue Triage"
+          WORKFLOW_DESCRIPTION: "Triages new MejiroGetUI issues: labels them by type and priority, flags likely\nduplicates, and asks the author clarifying questions when the report is\nunclear. Runs once per new issue. Never closes, edits, or removes labels from\nissues."
           HAS_PATCH: ${{ needs.agent.outputs.has_patch }}
           GH_AW_DETECTION_CONTINUE_ON_ERROR: "false"
         run: |
@@ -2013,7 +2013,7 @@ jobs:
       GH_AW_RUN_DETECTION: ${{ needs.detection.outputs.run_detection }}
       GH_AW_THREAT_DETECTION_AIC: ${{ needs.detection.outputs.aic }}
       GH_AW_WORKFLOW_ID: "issue-triage"
-      GH_AW_WORKFLOW_NAME: "UniGetUI Issue Triage"
+      GH_AW_WORKFLOW_NAME: "MejiroGetUI Issue Triage"
       GH_AW_WORKFLOW_SOURCE_URL: "${{ github.server_url }}/${{ github.repository }}/blob/${{ github.ref_name }}/.github/workflows/issue-triage.md"
     outputs:
       code_push_failure_count: ${{ steps.process_safe_outputs.outputs.code_push_failure_count }}
@@ -2041,7 +2041,7 @@ jobs:
           trace-id: ${{ needs.activation.outputs.setup-trace-id }}
           parent-span-id: ${{ needs.activation.outputs.setup-parent-span-id || needs.activation.outputs.setup-span-id }}
         env:
-          GH_AW_SETUP_WORKFLOW_NAME: "UniGetUI Issue Triage"
+          GH_AW_SETUP_WORKFLOW_NAME: "MejiroGetUI Issue Triage"
           GH_AW_CURRENT_WORKFLOW_REF: ${{ github.repository }}/.github/workflows/issue-triage.lock.yml@${{ github.ref }}
           GH_AW_INFO_VERSION: "1.0.103"
           GH_AW_INFO_AWF_VERSION: "v0.29.0"
@@ -2086,7 +2086,7 @@ jobs:
           GH_AW_ALLOWED_DOMAINS: "api.snapcraft.io,archive.ubuntu.com,azure.archive.ubuntu.com,crl.geotrust.com,crl.globalsign.com,crl.identrust.com,crl.sectigo.com,crl.thawte.com,crl.usertrust.com,crl.verisign.com,crl3.digicert.com,crl4.digicert.com,crls.ssl.com,json-schema.org,json.schemastore.org,keyserver.ubuntu.com,ocsp.digicert.com,ocsp.geotrust.com,ocsp.globalsign.com,ocsp.identrust.com,ocsp.sectigo.com,ocsp.ssl.com,ocsp.thawte.com,ocsp.usertrust.com,ocsp.verisign.com,packagecloud.io,packages.cloud.google.com,packages.microsoft.com,ppa.launchpad.net,s.symcb.com,s.symcd.com,security.ubuntu.com,ts-crl.ws.symantec.com,ts-ocsp.ws.symantec.com,www.googleapis.com"
           GITHUB_SERVER_URL: ${{ github.server_url }}
           GITHUB_API_URL: ${{ github.api_url }}
-          GH_AW_SAFE_OUTPUTS_HANDLER_CONFIG: "{\"add_comment\":{\"max\":1,\"target\":\"${{ github.event.issue.number || github.event.inputs.issue_number }}\"},\"add_labels\":{\"allowed\":[\"bug\",\"new-feature\",\"enhancement\",\"priority: high\",\"priority: medium\",\"priority: low\",\"duplicate\",\"needs-author-answer\",\"possibly-upstream\",\"appearance\",\"translations\",\"widgets-for-unigetui\",\"winget\",\"scoop\",\"chocolatey\",\"pip\",\"npm\",\"powershell\",\"cargo\",\"dotnet-tool\",\"vcpkg\"],\"max\":1,\"max_labels\":5,\"target\":\"${{ github.event.issue.number || github.event.inputs.issue_number }}\"},\"create_report_incomplete_issue\":{},\"noop\":{\"max\":2,\"report-as-issue\":\"false\"},\"report_incomplete\":{},\"report_missing_data\":{},\"report_missing_tool\":{}}"
+          GH_AW_SAFE_OUTPUTS_HANDLER_CONFIG: "{\"add_comment\":{\"max\":1,\"target\":\"${{ github.event.issue.number || github.event.inputs.issue_number }}\"},\"add_labels\":{\"allowed\":[\"bug\",\"new-feature\",\"enhancement\",\"priority: high\",\"priority: medium\",\"priority: low\",\"duplicate\",\"needs-author-answer\",\"possibly-upstream\",\"appearance\",\"translations\",\"widgets-for-mejirogetui\",\"winget\",\"scoop\",\"chocolatey\",\"pip\",\"npm\",\"powershell\",\"cargo\",\"dotnet-tool\",\"vcpkg\"],\"max\":1,\"max_labels\":5,\"target\":\"${{ github.event.issue.number || github.event.inputs.issue_number }}\"},\"create_report_incomplete_issue\":{},\"noop\":{\"max\":2,\"report-as-issue\":\"false\"},\"report_incomplete\":{},\"report_missing_data\":{},\"report_missing_tool\":{}}"
           GH_AW_GITHUB_TOKEN_SOURCE: ${{ secrets.GH_AW_GITHUB_TOKEN != '' && 'pat' || 'github_actions' }}
         with:
           github-token: ${{ secrets.GH_AW_GITHUB_TOKEN || secrets.GITHUB_TOKEN }}

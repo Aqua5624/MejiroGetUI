@@ -27,7 +27,7 @@
         "DisplayName" = "8:Debug"
         "IsDebugOnly" = "11:TRUE"
         "IsReleaseOnly" = "11:FALSE"
-        "OutputFilename" = "8:UniGetUISetup.msi"
+        "OutputFilename" = "8:MejiroGetUISetup.msi"
         "PackageFilesAs" = "3:2"
         "PackageFileSize" = "3:-2147483648"
         "CabType" = "3:1"
@@ -69,7 +69,7 @@
         "DisplayName" = "8:Release"
         "IsDebugOnly" = "11:FALSE"
         "IsReleaseOnly" = "11:TRUE"
-        "OutputFilename" = "8:UniGetUISetup.msi"
+        "OutputFilename" = "8:MejiroGetUISetup.msi"
         "PackageFilesAs" = "3:2"
         "PackageFileSize" = "3:-2147483648"
         "CabType" = "3:1"
@@ -113,7 +113,7 @@
         {
             "{4AA51A2D-7D85-4A59-BA75-B0809FC8B380}:_BF756C7619CC4B4BBFD0B9E127183C43"
             {
-            "Name" = "8:%ProgramFiles%\\UniGetUI\\unins000.exe"
+            "Name" = "8:%ProgramFiles%\\MejiroGetUI\\unins000.exe"
             "Condition" = "8:"
             "Object" = "8:_A22A7552D1EC4801A0A4D984FCF18331"
             "FileType" = "3:2"
@@ -127,7 +127,7 @@
             }
             "{4AA51A2D-7D85-4A59-BA75-B0809FC8B380}:_D68AA58489F8420F9DFCC894A884B2A9"
             {
-            "Name" = "8:UniGetUI Installer.exe"
+            "Name" = "8:MejiroGetUI Installer.exe"
             "Condition" = "8: "
             "Object" = "8:_A22A7552D1EC4801A0A4D984FCF18331"
             "FileType" = "3:2"
@@ -157,8 +157,8 @@
         {
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_A22A7552D1EC4801A0A4D984FCF18331"
             {
-            "SourcePath" = "8:UniGetUI Installer.exe"
-            "TargetName" = "8:UniGetUI Installer.exe"
+            "SourcePath" = "8:MejiroGetUI Installer.exe"
+            "TargetName" = "8:MejiroGetUI Installer.exe"
             "Tag" = "8:"
             "Folder" = "8:_B08F8663334547FDBF4D0DC7F957E164"
             "Condition" = "8:"
@@ -242,7 +242,7 @@
         "Product"
         {
         "Name" = "8:Microsoft Visual Studio"
-        "ProductName" = "8:UniGetUI"
+        "ProductName" = "8:MejiroGetUI"
         "ProductCode" = "8:{4896DCDD-E250-45EE-814B-0A6591D1AC00}"
         "PackageCode" = "8:{03CA204E-D817-4486-B0C3-C2A31BD2EBA1}"
         "UpgradeCode" = "8:{AA73EEF1-B0C1-4CDD-AA20-97C49E1085DA}"
@@ -255,7 +255,7 @@
         "Manufacturer" = "8:Martí Climent"
         "ARPHELPTELEPHONE" = "8:"
         "ARPHELPLINK" = "8:"
-        "Title" = "8:UniGetUI"
+        "Title" = "8:MejiroGetUI"
         "Subject" = "8:"
         "ARPCONTACT" = "8:Martí Climent"
         "Keywords" = "8:"

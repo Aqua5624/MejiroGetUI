@@ -1,7 +1,7 @@
-# UniGetUI Terminal UI
+# MejiroGetUI Terminal UI
 
 The terminal UI lets you search, install, update and remove software without opening the
-UniGetUI desktop window. It is included with UniGetUI; no separate terminal application or
+MejiroGetUI desktop window. It is included with MejiroGetUI; no separate terminal application or
 package is needed.
 
 It uses the same package managers, settings, installation options, ignored updates, bundles
@@ -11,7 +11,7 @@ apply. Use [demo mode](#try-it-without-changing-your-computer) to explore safely
 
 ## Getting started
 
-Install UniGetUI using the [installation guide](../README.md#installation). You do not need
+Install MejiroGetUI using the [installation guide](../README.md#installation). You do not need
 to build it from source to use the terminal UI.
 
 If `uniget` is on your `PATH`, open a terminal and run:
@@ -24,24 +24,24 @@ Otherwise, use the launcher included with your installation:
 
 | Platform | How to start |
 | --- | --- |
-| Windows | Open PowerShell in the UniGetUI installation folder and run `.\uniget.exe tui`. |
+| Windows | Open PowerShell in the MejiroGetUI installation folder and run `.\uniget.exe tui`. |
 | Linux | Installed `.deb` and `.rpm` packages provide `uniget tui`. From an extracted archive, open its folder and run `./uniget tui`. |
-| macOS | After installing in Applications, run `/Applications/UniGetUI.app/Contents/MacOS/uniget tui`. From an extracted archive, run `./uniget tui` in its folder. |
+| macOS | After installing in Applications, run `/Applications/MejiroGetUI.app/Contents/MacOS/uniget tui`. From an extracted archive, run `./uniget tui` in its folder. |
 
 On Windows, the **Add to PATH** installer option (on by default) lets you use `uniget` from any
 folder. Open a new terminal after installation. Portable installations do not change `PATH`;
 run the launcher from the portable folder. See [the CLI guide](CLI.md#quick-start) for more
 launch options and [portable mode](PORTABLE.md) for portable installation details.
 
-**In PowerShell, use `uniget.exe`, not `UniGetUI.exe` directly.** The launcher keeps PowerShell
-waiting while you use the TUI. If you need to launch `UniGetUI.exe` itself, run this from its
+**In PowerShell, use `uniget.exe`, not `MejiroGetUI.exe` directly.** The launcher keeps PowerShell
+waiting while you use the TUI. If you need to launch `MejiroGetUI.exe` itself, run this from its
 installation folder:
 
 ```powershell
-Start-Process -FilePath .\UniGetUI.exe -ArgumentList 'tui' -NoNewWindow -Wait
+Start-Process -FilePath .\MejiroGetUI.exe -ArgumentList 'tui' -NoNewWindow -Wait
 ```
 
-At startup, a version banner and `Initializing UniGetUI engine (loading package managers)...`
+At startup, a version banner and `Initializing MejiroGetUI engine (loading package managers)...`
 appear while your package managers load. The interactive screen opens afterwards; there is
 no progress bar during this initial step.
 
@@ -50,7 +50,7 @@ Press **F1** for help at any time and **Ctrl+Q** to quit.
 ## Try it without changing your computer
 
 Demo mode provides sample packages so you can try searching, installing, updating and
-uninstalling without calling real package managers or changing your normal UniGetUI settings:
+uninstalling without calling real package managers or changing your normal MejiroGetUI settings:
 
 ```shell
 uniget tui --fake-data
@@ -89,7 +89,7 @@ support **Ctrl+1** through **Ctrl+9**.
 | 5 Operations | Follow installation progress and output, cancel operations, or retry failures. |
 | 6 Managers | Check package manager status, enable or disable managers, and manage package sources. |
 | 7 Settings | Change preferences, default installation options, update behavior, backups and scheduled maintenance. |
-| 8 Logs | Read and export UniGetUI and package manager logs. |
+| 8 Logs | Read and export MejiroGetUI and package manager logs. |
 | 9 History | Review previous operations, view their logs, or run them again. |
 
 Use **Tab** and **Shift+Tab** to move between controls. **F10** opens the menu bar; use the
@@ -223,7 +223,7 @@ Most package-management tasks are available in both interfaces. The terminal UI 
 progress and notifications within the terminal rather than using a tray icon or system
 notifications. Settings that only affect the desktop window are labelled **(desktop app)**.
 
-The TUI does not update UniGetUI itself. Install application updates through the desktop app
+The TUI does not update MejiroGetUI itself. Install application updates through the desktop app
 or your usual installation method; the **Help** menu links to the release page.
 The Devolutions Agent policy inspector and editor are available only in the desktop app.
 
@@ -231,8 +231,8 @@ The Devolutions Agent policy inspector and editor are available only in the desk
 
 | Problem | What to try |
 | --- | --- |
-| `uniget` is not recognized | Open a new terminal after adding UniGetUI to `PATH`, or run the launcher from the installation folder. |
-| PowerShell shows another prompt while the TUI starts, or reports "The parameter is incorrect" | Use `.\uniget.exe tui`, or the explicit `Start-Process` command above. Do not launch `.\UniGetUI.exe tui` directly from an interactive PowerShell prompt. |
+| `uniget` is not recognized | Open a new terminal after adding MejiroGetUI to `PATH`, or run the launcher from the installation folder. |
+| PowerShell shows another prompt while the TUI starts, or reports "The parameter is incorrect" | Use `.\uniget.exe tui`, or the explicit `Start-Process` command above. Do not launch `.\MejiroGetUI.exe tui` directly from an interactive PowerShell prompt. |
 | The startup screen stays on "loading package managers" | Initialization must finish before the interactive screen appears. If startup fails, keep the error message for troubleshooting. |
 | A package manager is unavailable or a package action is missing | Check **Managers** for its status and enabled state. Available actions depend on the manager and platform. |
 | Alt shortcuts do not work | Use **F10** and the arrow keys for menus. On macOS Terminal, enable **Settings > Profiles > Keyboard > Use Option as Meta key**. |
@@ -243,5 +243,5 @@ Run the TUI in an interactive terminal, not with its input or output redirected 
 pipeline.
 
 For more help, press **F1** or use the **Help** menu. When reporting a problem, include your
-UniGetUI version, operating system, terminal application, and the error or relevant logs.
+MejiroGetUI version, operating system, terminal application, and the error or relevant logs.
 **Help > About** provides terminal diagnostics, and **Logs** lets you export logs for review.

@@ -1,10 +1,10 @@
 @font-face {
-  font-family: 'UniGetUI-Symbols';
-  src:  url('fonts/UniGetUI-Symbols.eot?ktqh67');
-  src:  url('fonts/UniGetUI-Symbols.eot?ktqh67#iefix') format('embedded-opentype'),
-    url('fonts/UniGetUI-Symbols.ttf?ktqh67') format('truetype'),
-    url('fonts/UniGetUI-Symbols.woff?ktqh67') format('woff'),
-    url('fonts/UniGetUI-Symbols.svg?ktqh67#UniGetUI-Symbols') format('svg');
+  font-family: 'MejiroGetUI-Symbols';
+  src:  url('fonts/MejiroGetUI-Symbols.eot?ktqh67');
+  src:  url('fonts/MejiroGetUI-Symbols.eot?ktqh67#iefix') format('embedded-opentype'),
+    url('fonts/MejiroGetUI-Symbols.ttf?ktqh67') format('truetype'),
+    url('fonts/MejiroGetUI-Symbols.woff?ktqh67') format('woff'),
+    url('fonts/MejiroGetUI-Symbols.svg?ktqh67#MejiroGetUI-Symbols') format('svg');
   font-weight: normal;
   font-style: normal;
   font-display: block;
@@ -12,7 +12,7 @@
 
 [class^="icon-"], [class*=" icon-"] {
   /* use !important to prevent issues with browser extensions that change fonts */
-  font-family: 'UniGetUI-Symbols' !important;
+  font-family: 'MejiroGetUI-Symbols' !important;
   speak: never;
   font-style: normal;
   font-weight: normal;

@@ -1,11 +1,11 @@
 ---
 name: translation-status
-description: Analyzes checked-in UniGetUI language files to calculate translation percentages, surface untranslated coverage data, and generate localization status reports.
+description: Analyzes checked-in MejiroGetUI language files to calculate translation percentages, surface untranslated coverage data, and generate localization status reports.
 ---
 
 # translation status
 
-Use this skill when the user asks for UniGetUI translation progress, localization or i18n coverage, untranslated-language reports, or a language support status summary.
+Use this skill when the user asks for MejiroGetUI translation progress, localization or i18n coverage, untranslated-language reports, or a language support status summary.
 
 ## Prerequisites
 

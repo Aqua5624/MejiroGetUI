@@ -29,7 +29,7 @@ param(
     [Parameter(Mandatory = $true)]
     [string]$OutputPrompt,
 
-    [string]$BaseSummary = 'No git baseline was provided. The patch contains untranslated UniGetUI entries only.'
+    [string]$BaseSummary = 'No git baseline was provided. The patch contains untranslated MejiroGetUI entries only.'
 )
 
 Set-StrictMode -Version Latest

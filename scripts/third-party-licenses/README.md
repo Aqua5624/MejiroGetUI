@@ -1,6 +1,6 @@
 # Third-party licenses
 
-Generates `THIRD-PARTY-NOTICES.txt` and `THIRD-PARTY-NOTICES.json` from a UniGetUI build, as
+Generates `THIRD-PARTY-NOTICES.txt` and `THIRD-PARTY-NOTICES.json` from a MejiroGetUI build, as
 required by PI-831 (UNI-33): one block per third-party component the build ships, with its own
 copyright and license text. The About page and the TUI About dialog read the JSON; the text file
 is what they open as "the full notices file".
@@ -8,17 +8,17 @@ is what they open as "the full notices file".
 The tool is a copy of `DevTools/ThirdPartyLicenses` from the private `Devolutions/RDM` repository
 (commit `4020053fc3c04876275f9ce0f2880283d13a6d8b`). Its full documentation is the
 `third-party-licenses` skill in that repository. The scripts under `Private/` and the template are
-unchanged; `config/` holds UniGetUI's own entries only.
+unchanged; `config/` holds MejiroGetUI's own entries only.
 
 ## Running it
 
-Build or publish UniGetUI in Release for one runtime, then:
+Build or publish MejiroGetUI in Release for one runtime, then:
 
 ```powershell
 ./scripts/generate-third-party-notices.ps1 -PublishDir <publish folder> -RuntimeIdentifier win-x64 -OutputDir <folder>
 ```
 
-The wrapper reads `UniGetUI.deps.json` from the build folder under `src/UniGetUI.Avalonia/bin`
+The wrapper reads `MejiroGetUI.deps.json` from the build folder under `src/MejiroGetUI.Avalonia/bin`
 (a NativeAOT publish folder has none), the shipped native files from `-PublishDir`, and the
 version from `CoreData.VersionName`. On Windows runtimes it also merges `config/pinget-crates.json`
 and `config/manual-components.windows.json`. It exits with 1 when a component has an error; the
@@ -30,7 +30,7 @@ files are written either way.
   (each runtime gets its own, since their native libraries differ). The step may fail on license
   errors without stopping the release; a missing file does stop it.
 - After a stable release is published, `commit-third-party-notices` opens a pull request that
-  copies the win-x64 files to `src/UniGetUI.Avalonia/ThirdPartyNotices/` when a component changed.
+  copies the win-x64 files to `src/MejiroGetUI.Avalonia/ThirdPartyNotices/` when a component changed.
   It uses `DEVOLUTIONSBOT_TOKEN`, since GitHub runs no checks on pull requests opened with
   `GITHUB_TOKEN`; a re-run updates the same branch and pull request. Development builds ship that
   copy; never commit one generated locally.

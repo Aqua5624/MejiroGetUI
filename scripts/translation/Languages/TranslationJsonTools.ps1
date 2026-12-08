@@ -1,7 +1,7 @@
 Set-StrictMode -Version Latest
 
 $script:TranslationLegacyBoundaryKey = '__LEGACY_TRANSLATION_KEYS_BELOW__'
-$script:TranslationLegacyBoundaryValue = 'Legacy translation keys below are kept for backward compatibility with older UniGetUI builds. Do not translate or remove yet.'
+$script:TranslationLegacyBoundaryValue = 'Legacy translation keys below are kept for backward compatibility with older MejiroGetUI builds. Do not translate or remove yet.'
 
 function Assert-Command {
     param(

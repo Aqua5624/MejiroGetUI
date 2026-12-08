@@ -52,7 +52,7 @@
     </PropertyGroup>
 
     <PropertyGroup Condition="'$(EnableXcodeExtension)' == 'true'">
-        <DefineConstants>$(DefineConstants);UNIGETUI_XCODE_EXTENSION</DefineConstants>
+        <DefineConstants>$(DefineConstants);MEJIROGETUI_XCODE_EXTENSION</DefineConstants>
     </PropertyGroup>
 
     <PropertyGroup Condition="'$(Configuration)' == 'Release'">

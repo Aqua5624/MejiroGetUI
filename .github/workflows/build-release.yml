@@ -157,10 +157,10 @@ jobs:
     permissions:
       contents: read
     env:
-      UNIGETUI_GITHUB_CLIENT_ID: ${{ secrets.UNIGETUI_GITHUB_CLIENT_ID }}
-      UNIGETUI_GITHUB_CLIENT_SECRET: ${{ secrets.UNIGETUI_GITHUB_CLIENT_SECRET }}
-      UNIGETUI_OPENSEARCH_USERNAME: ${{ secrets.UNIGETUI_OPENSEARCH_USERNAME }}
-      UNIGETUI_OPENSEARCH_PASSWORD: ${{ secrets.UNIGETUI_OPENSEARCH_PASSWORD }}
+      MEJIROGETUI_GITHUB_CLIENT_ID: ${{ secrets.MEJIROGETUI_GITHUB_CLIENT_ID }}
+      MEJIROGETUI_GITHUB_CLIENT_SECRET: ${{ secrets.MEJIROGETUI_GITHUB_CLIENT_SECRET }}
+      MEJIROGETUI_OPENSEARCH_USERNAME: ${{ secrets.MEJIROGETUI_OPENSEARCH_USERNAME }}
+      MEJIROGETUI_OPENSEARCH_PASSWORD: ${{ secrets.MEJIROGETUI_OPENSEARCH_PASSWORD }}
     strategy:
       fail-fast: false
       matrix:
@@ -173,12 +173,12 @@ jobs:
       - name: Validate GitHub OAuth secrets
         shell: pwsh
         run: |
-          if ([string]::IsNullOrWhiteSpace($env:UNIGETUI_GITHUB_CLIENT_ID)) {
-            throw "UNIGETUI_GITHUB_CLIENT_ID is not configured for this build environment."
+          if ([string]::IsNullOrWhiteSpace($env:MEJIROGETUI_GITHUB_CLIENT_ID)) {
+            throw "MEJIROGETUI_GITHUB_CLIENT_ID is not configured for this build environment."
           }
 
-          if ([string]::IsNullOrWhiteSpace($env:UNIGETUI_GITHUB_CLIENT_SECRET)) {
-            throw "UNIGETUI_GITHUB_CLIENT_SECRET is not configured for this build environment."
+          if ([string]::IsNullOrWhiteSpace($env:MEJIROGETUI_GITHUB_CLIENT_SECRET)) {
+            throw "MEJIROGETUI_GITHUB_CLIENT_SECRET is not configured for this build environment."
           }
 
           Write-Host "::notice::GitHub OAuth secrets are configured for this build."
@@ -227,7 +227,7 @@ jobs:
 
       - name: Restore dependencies
         working-directory: src
-        run: dotnet restore UniGetUI.Windows.slnx
+        run: dotnet restore MejiroGetUI.Windows.slnx
 
       - name: Run tests
         working-directory: src
@@ -235,11 +235,11 @@ jobs:
         run: |
           dotnet build-server shutdown
           # Retry once to handle flaky tests (e.g. TaskRecyclerTests uses Random)
-          dotnet test UniGetUI.Windows.slnx --no-restore --verbosity q --nologo /p:Platform=x64 /p:UseSharedCompilation=false /m:1
+          dotnet test MejiroGetUI.Windows.slnx --no-restore --verbosity q --nologo /p:Platform=x64 /p:UseSharedCompilation=false /m:1
           if ($LASTEXITCODE -ne 0) {
             Write-Host "::warning::First test run failed, retrying..."
             dotnet build-server shutdown
-            dotnet test UniGetUI.Windows.slnx --no-restore --verbosity q --nologo /p:Platform=x64 /p:UseSharedCompilation=false /m:1
+            dotnet test MejiroGetUI.Windows.slnx --no-restore --verbosity q --nologo /p:Platform=x64 /p:UseSharedCompilation=false /m:1
             if ($LASTEXITCODE -ne 0) { exit 1 }
           }
 
@@ -248,7 +248,7 @@ jobs:
         run: |
           $Platform = '${{ matrix.platform }}'
           $TargetFramework = (
-            dotnet msbuild src/UniGetUI.Avalonia/UniGetUI.Avalonia.csproj `
+            dotnet msbuild src/MejiroGetUI.Avalonia/MejiroGetUI.Avalonia.csproj `
               /nologo `
               -getProperty:TargetFramework `
               /p:Configuration=Release `
@@ -261,7 +261,7 @@ jobs:
             throw "Could not resolve the Avalonia target framework from MSBuild"
           }
 
-          dotnet publish src/UniGetUI.Avalonia/UniGetUI.Avalonia.csproj `
+          dotnet publish src/MejiroGetUI.Avalonia/MejiroGetUI.Avalonia.csproj `
             /noLogo `
             /p:Configuration=Release `
             /p:Platform=$Platform `
@@ -274,27 +274,27 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw "dotnet publish Avalonia failed" }
 
           # Stage binaries
-          $PublishDir = "src/UniGetUI.Avalonia/bin/$Platform/Release/$TargetFramework/win-$Platform/publish"
-          if (Test-Path "unigetui_bin") { Remove-Item "unigetui_bin" -Recurse -Force }
-          New-Item "unigetui_bin" -ItemType Directory | Out-Null
-          Get-ChildItem $PublishDir | Move-Item -Destination "unigetui_bin" -Force
+          $PublishDir = "src/MejiroGetUI.Avalonia/bin/$Platform/Release/$TargetFramework/win-$Platform/publish"
+          if (Test-Path "mejirogetui_bin") { Remove-Item "mejirogetui_bin" -Recurse -Force }
+          New-Item "mejirogetui_bin" -ItemType Directory | Out-Null
+          Get-ChildItem $PublishDir | Move-Item -Destination "mejirogetui_bin" -Force
 
-          if (-not (Test-Path "unigetui_bin/UniGetUI.exe")) {
-            throw "Windows app host was not produced at unigetui_bin/UniGetUI.exe"
+          if (-not (Test-Path "mejirogetui_bin/MejiroGetUI.exe")) {
+            throw "Windows app host was not produced at mejirogetui_bin/MejiroGetUI.exe"
           }
-          if (-not (Test-Path -LiteralPath "unigetui_bin/uniget.exe" -PathType Leaf)) {
-            throw "NativeAOT CLI launcher was not staged for win-$Platform at unigetui_bin/uniget.exe"
+          if (-not (Test-Path -LiteralPath "mejirogetui_bin/uniget.exe" -PathType Leaf)) {
+            throw "NativeAOT CLI launcher was not staged for win-$Platform at mejirogetui_bin/uniget.exe"
           }
 
           # The elevated policy-write helper is authenticated by exact path at runtime, and it must
           # be present here so the code-signing step below signs it and the integrity tree that is
           # generated afterwards covers it.
-          if (-not (Test-Path "unigetui_bin/Assets/Utilities/UniGetUI.PolicyElevator.exe")) {
-            throw "Elevated policy helper was not staged at unigetui_bin/Assets/Utilities/UniGetUI.PolicyElevator.exe"
+          if (-not (Test-Path "mejirogetui_bin/Assets/Utilities/MejiroGetUI.PolicyElevator.exe")) {
+            throw "Elevated policy helper was not staged at mejirogetui_bin/Assets/Utilities/MejiroGetUI.PolicyElevator.exe"
           }
 
           $MaxShippedPdbSizeBytes = 1MB
-          $PdbsToRemove = Get-ChildItem "unigetui_bin" -Filter "*.pdb" -File -Recurse | Where-Object {
+          $PdbsToRemove = Get-ChildItem "mejirogetui_bin" -Filter "*.pdb" -File -Recurse | Where-Object {
             $_.Length -gt $MaxShippedPdbSizeBytes
           }
 
@@ -311,7 +311,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           ./scripts/generate-third-party-notices.ps1 `
-            -PublishDir unigetui_bin `
+            -PublishDir mejirogetui_bin `
             -RuntimeIdentifier 'win-${{ matrix.platform }}' `
             -Version '${{ needs.preflight.outputs.package-version }}'
 
@@ -319,8 +319,8 @@ jobs:
         shell: pwsh
         run: |
           foreach ($File in 'THIRD-PARTY-NOTICES.txt', 'THIRD-PARTY-NOTICES.json') {
-            if (-not (Test-Path -LiteralPath "unigetui_bin/$File" -PathType Leaf)) {
-              throw "$File was not generated into unigetui_bin."
+            if (-not (Test-Path -LiteralPath "mejirogetui_bin/$File" -PathType Leaf)) {
+              throw "$File was not generated into mejirogetui_bin."
             }
           }
 
@@ -331,15 +331,15 @@ jobs:
           name: third-party-notices
           if-no-files-found: error
           path: |
-            unigetui_bin/THIRD-PARTY-NOTICES.txt
-            unigetui_bin/THIRD-PARTY-NOTICES.json
+            mejirogetui_bin/THIRD-PARTY-NOTICES.txt
+            mejirogetui_bin/THIRD-PARTY-NOTICES.json
 
       - name: Code-sign binaries
         if: ${{ fromJSON(needs.preflight.outputs.dry-run) == false }}
         shell: pwsh
         run: |
           $ListPath = Join-Path $PWD "signing-files.txt"
-          $files = Get-ChildItem "unigetui_bin" -Recurse -Include "*.exe", "*.dll" | Where-Object {
+          $files = Get-ChildItem "mejirogetui_bin" -Recurse -Include "*.exe", "*.dll" | Where-Object {
             (Get-AuthenticodeSignature $_.FullName).Status -eq "NotSigned"
           }
           $files.FullName | Set-Content $ListPath
@@ -356,7 +356,7 @@ jobs:
 
           # The helper is the one binary whose signature is checked at runtime by the host before
           # it is elevated, so an unsigned helper must fail the release rather than ship.
-          $HelperPath = Join-Path $PWD "unigetui_bin/Assets/Utilities/UniGetUI.PolicyElevator.exe"
+          $HelperPath = Join-Path $PWD "mejirogetui_bin/Assets/Utilities/MejiroGetUI.PolicyElevator.exe"
           $HelperSignature = Get-AuthenticodeSignature $HelperPath
           if ($HelperSignature.Status -ne "Valid") {
             throw "Elevated policy helper is not validly signed (status: $($HelperSignature.Status))."
@@ -367,23 +367,23 @@ jobs:
         shell: pwsh
         run: |
           $Platform = '${{ matrix.platform }}'
-          $HostPath = Join-Path $PWD "unigetui_bin/UniGetUI.exe"
-          $HelperPath = Join-Path $PWD "unigetui_bin/Assets/Utilities/UniGetUI.PolicyElevator.exe"
+          $HostPath = Join-Path $PWD "mejirogetui_bin/MejiroGetUI.exe"
+          $HelperPath = Join-Path $PWD "mejirogetui_bin/Assets/Utilities/MejiroGetUI.PolicyElevator.exe"
           if (-not (Test-Path -LiteralPath $HostPath -PathType Leaf)) { throw "Windows app host was not staged at $HostPath" }
           if (-not (Test-Path -LiteralPath $HelperPath -PathType Leaf)) { throw "Elevated policy helper was not staged at $HelperPath" }
           # WinVerifyTrust validates PE files without executing them, so the x64 test host can inspect arm64.
-          $env:UNIGETUI_RELEASE_POLICY_ELEVATION_HOST_PATH = $HostPath
-          $env:UNIGETUI_RELEASE_POLICY_ELEVATION_HELPER_PATH = $HelperPath
+          $env:MEJIROGETUI_RELEASE_POLICY_ELEVATION_HOST_PATH = $HostPath
+          $env:MEJIROGETUI_RELEASE_POLICY_ELEVATION_HELPER_PATH = $HelperPath
           Write-Host "Authenticode/SPKI binding validation for win-$Platform staged artifacts."
           $ResultsDirectory = Join-Path $env:RUNNER_TEMP "policy-signer-binding-$Platform"
           if (Test-Path -LiteralPath $ResultsDirectory) {
             Remove-Item -LiteralPath $ResultsDirectory -Recurse -Force
           }
 
-          dotnet test src/UniGetUI.PackageEngine.Tests/UniGetUI.PackageEngine.Tests.csproj `
+          dotnet test src/MejiroGetUI.PackageEngine.Tests/MejiroGetUI.PackageEngine.Tests.csproj `
             --no-build --no-restore --verbosity q --nologo /p:Platform=x64 `
             --framework net10.0-windows10.0.26100.0 `
-            --filter "FullyQualifiedName=UniGetUI.PackageEngine.Tests.PolicyWriteElevation.PolicyElevationTrustPolicyTests.ReleaseArtifacts_AreAuthenticodeBound_WhenProvidedByReleaseWorkflow" `
+            --filter "FullyQualifiedName=MejiroGetUI.PackageEngine.Tests.PolicyWriteElevation.PolicyElevationTrustPolicyTests.ReleaseArtifacts_AreAuthenticodeBound_WhenProvidedByReleaseWorkflow" `
             --results-directory $ResultsDirectory `
             --logger "trx;LogFileName=policy-signer-binding.trx"
           if ($LASTEXITCODE -ne 0) { throw "Staged policy elevation signer binding validation failed for win-$Platform." }
@@ -406,10 +406,10 @@ jobs:
           $OutputDir = Join-Path $PWD "output"
           New-Item $OutputDir -ItemType Directory -ErrorAction SilentlyContinue | Out-Null
 
-          .\scripts\refresh-integrity-tree.ps1 -Path $PWD/unigetui_bin -FailOnUnexpectedFiles
+          .\scripts\refresh-integrity-tree.ps1 -Path $PWD/mejirogetui_bin -FailOnUnexpectedFiles
 
           # Configure Inno Setup to use AzureSignTool
-          $IssPath = "UniGetUI.iss"
+          $IssPath = "MejiroGetUI.iss"
 
           # Build the installer (signing of the installer itself happens in the next step)
           # Temporarily remove SignTool line so ISCC doesn't try to sign during build
@@ -420,7 +420,7 @@ jobs:
             $issContentNoSign = $issContentNoSign -Replace '(?m)^SignedUninstaller=yes', 'SignedUninstaller=no'
             Set-Content $IssPath $issContentNoSign -NoNewline
 
-            $InstallerBaseName = "UniGetUI.Installer.$Platform"
+            $InstallerBaseName = "MejiroGetUI.Installer.$Platform"
             $IsccArgs = @($IssPath, "/F$InstallerBaseName", "/O$OutputDir")
             if ([System.Boolean]::Parse('${{ needs.preflight.outputs.dry-run }}') -eq $false) {
               Write-Host "Using lzma/ultra64 installer compression for release build."
@@ -440,11 +440,11 @@ jobs:
           $Platform = '${{ matrix.platform }}'
           New-Item "output" -ItemType Directory -ErrorAction SilentlyContinue | Out-Null
 
-          .\scripts\refresh-integrity-tree.ps1 -Path $PWD/unigetui_bin -FailOnUnexpectedFiles
+          .\scripts\refresh-integrity-tree.ps1 -Path $PWD/mejirogetui_bin -FailOnUnexpectedFiles
 
           # Zip
-          Compress-Archive -Path "unigetui_bin/*" -DestinationPath "output/UniGetUI.$Platform.zip" -CompressionLevel Optimal
-          Compress-Archive -Path "InstallerExtras/ForceUniGetUIPortable" -DestinationPath "output/UniGetUI.$Platform.zip" -Update
+          Compress-Archive -Path "mejirogetui_bin/*" -DestinationPath "output/MejiroGetUI.$Platform.zip" -CompressionLevel Optimal
+          Compress-Archive -Path "InstallerExtras/ForceMejiroGetUIPortable" -DestinationPath "output/MejiroGetUI.$Platform.zip" -Update
 
           # Installer is created in output during the previous step
 
@@ -453,7 +453,7 @@ jobs:
         run: |
           $Platform = '${{ matrix.platform }}'
           $SizesFile = "output/sizes.$Platform.json"
-          $UncompressedSize = (Get-ChildItem "unigetui_bin" -Recurse -File | Measure-Object -Property Length -Sum).Sum
+          $UncompressedSize = (Get-ChildItem "mejirogetui_bin" -Recurse -File | Measure-Object -Property Length -Sum).Sum
           $Artifacts = Get-ChildItem "output" -File | Where-Object { $_.Name -ne "sizes.$Platform.json" } | ForEach-Object {
             @{ Name = $_.Name; SizeBytes = $_.Length }
           }
@@ -474,7 +474,7 @@ jobs:
         run: |
           $Platform = '${{ matrix.platform }}'
           .\scripts\sign.ps1 `
-            -InstallerPath "output/UniGetUI.Installer.$Platform.exe" `
+            -InstallerPath "output/MejiroGetUI.Installer.$Platform.exe" `
             -AzureTenantId '${{ secrets.AZURE_TENANT_ID }}' `
             -KeyVaultUrl '${{ secrets.CODE_SIGNING_KEYVAULT_URL }}' `
             -ClientId '${{ secrets.CODE_SIGNING_CLIENT_ID }}' `
@@ -485,14 +485,14 @@ jobs:
       - name: Upload artifacts
         uses: actions/upload-artifact@v7
         with:
-          name: UniGetUI-release-${{ matrix.platform }}
+          name: MejiroGetUI-release-${{ matrix.platform }}
           path: output/*
 
       - name: Cleanup
         if: always()
         shell: pwsh
         run: |
-          Remove-Item "unigetui_bin" -Recurse -Force -ErrorAction SilentlyContinue
+          Remove-Item "mejirogetui_bin" -Recurse -Force -ErrorAction SilentlyContinue
 
   build-avalonia:
     name: Build (${{ matrix.name }})
@@ -502,10 +502,10 @@ jobs:
     permissions:
       contents: read
     env:
-      UNIGETUI_GITHUB_CLIENT_ID: ${{ secrets.UNIGETUI_GITHUB_CLIENT_ID }}
-      UNIGETUI_GITHUB_CLIENT_SECRET: ${{ secrets.UNIGETUI_GITHUB_CLIENT_SECRET }}
-      UNIGETUI_OPENSEARCH_USERNAME: ${{ secrets.UNIGETUI_OPENSEARCH_USERNAME }}
-      UNIGETUI_OPENSEARCH_PASSWORD: ${{ secrets.UNIGETUI_OPENSEARCH_PASSWORD }}
+      MEJIROGETUI_GITHUB_CLIENT_ID: ${{ secrets.MEJIROGETUI_GITHUB_CLIENT_ID }}
+      MEJIROGETUI_GITHUB_CLIENT_SECRET: ${{ secrets.MEJIROGETUI_GITHUB_CLIENT_SECRET }}
+      MEJIROGETUI_OPENSEARCH_USERNAME: ${{ secrets.MEJIROGETUI_OPENSEARCH_USERNAME }}
+      MEJIROGETUI_OPENSEARCH_PASSWORD: ${{ secrets.MEJIROGETUI_OPENSEARCH_PASSWORD }}
       SIGNING_IDENTITY: 'Developer ID Application: Devolutions inc.'
     strategy:
       fail-fast: false
@@ -564,7 +564,7 @@ jobs:
 
           SDK_TAG="$(jq -er '.sdk.version' global.json)"
 
-          docker build --pull --build-arg "SDK_TAG=$SDK_TAG" -t unigetui-cross-build - <<'DOCKERFILE'
+          docker build --pull --build-arg "SDK_TAG=$SDK_TAG" -t mejirogetui-cross-build - <<'DOCKERFILE'
           ARG SDK_TAG
           FROM mcr.microsoft.com/dotnet/sdk:${SDK_TAG} AS sdk
 
@@ -584,7 +584,7 @@ jobs:
       - name: Restore dependencies
         if: runner.os != 'Linux'
         working-directory: src
-        run: dotnet restore UniGetUI.Avalonia/UniGetUI.Avalonia.csproj --runtime ${{ matrix.runtime }}
+        run: dotnet restore MejiroGetUI.Avalonia/MejiroGetUI.Avalonia.csproj --runtime ${{ matrix.runtime }}
 
       - name: Publish
         if: runner.os != 'Linux'
@@ -594,7 +594,7 @@ jobs:
           $PublishProfile = '${{ matrix.publish_profile }}'
           $PublishArgs = @(
             'publish',
-            'UniGetUI.Avalonia/UniGetUI.Avalonia.csproj',
+            'MejiroGetUI.Avalonia/MejiroGetUI.Avalonia.csproj',
             '--configuration', 'Release',
             '--runtime', '${{ matrix.runtime }}',
             '--self-contained', 'true',
@@ -619,14 +619,14 @@ jobs:
             --env HOME=/tmp
             --env DOTNET_CLI_HOME=/tmp
             --env NUGET_PACKAGES=/source/.nuget/packages
-            --env UNIGETUI_GITHUB_CLIENT_ID
-            --env UNIGETUI_GITHUB_CLIENT_SECRET
-            --env UNIGETUI_OPENSEARCH_USERNAME
-            --env UNIGETUI_OPENSEARCH_PASSWORD
+            --env MEJIROGETUI_GITHUB_CLIENT_ID
+            --env MEJIROGETUI_GITHUB_CLIENT_SECRET
+            --env MEJIROGETUI_OPENSEARCH_USERNAME
+            --env MEJIROGETUI_OPENSEARCH_PASSWORD
           )
 
           PUBLISH_ARGS=(
-            publish UniGetUI.Avalonia/UniGetUI.Avalonia.csproj
+            publish MejiroGetUI.Avalonia/MejiroGetUI.Avalonia.csproj
             --configuration Release
             --runtime ${{ matrix.runtime }}
             --self-contained true
@@ -636,7 +636,7 @@ jobs:
             /p:LinkerFlavor=lld
           )
 
-          docker run "${DOCKER_ARGS[@]}" unigetui-cross-build dotnet "${PUBLISH_ARGS[@]}"
+          docker run "${DOCKER_ARGS[@]}" mejirogetui-cross-build dotnet "${PUBLISH_ARGS[@]}"
 
       - name: Remove oversized Linux debug symbols
         if: runner.os == 'Linux'
@@ -710,8 +710,8 @@ jobs:
         run: |
           set -euo pipefail
           VERSION='${{ needs.preflight.outputs.macos-version }}'
-          APP_BUNDLE="UniGetUI.app"
-          APP_EXECUTABLE="UniGetUI"
+          APP_BUNDLE="MejiroGetUI.app"
+          APP_EXECUTABLE="MejiroGetUI"
           DRY_RUN='${{ needs.preflight.outputs.dry-run }}'
 
           rm -rf "${APP_BUNDLE}" output
@@ -738,7 +738,7 @@ jobs:
             --minimum-deployment-target 12.0 \
             --errors --warnings
           # Static .icns fallback for macOS < 26 (CFBundleIconFile) and the dmg volume icon.
-          cp scripts/macos/UniGetUI.icns "${APP_BUNDLE}/Contents/Resources/"
+          cp scripts/macos/MejiroGetUI.icns "${APP_BUNDLE}/Contents/Resources/"
 
           if [ "$DRY_RUN" = "false" ]; then
             ENTITLEMENTS="scripts/macos/Entitlements.plist"
@@ -761,38 +761,38 @@ jobs:
 
           # Keep extended attributes: the signatures of the non-code files in Contents/MacOS live there,
           # and the self-updater verifies the whole extracted bundle.
-          /usr/bin/tar -czf "output/UniGetUI.${{ matrix.name }}.tar.gz" "${APP_BUNDLE}"
+          /usr/bin/tar -czf "output/MejiroGetUI.${{ matrix.name }}.tar.gz" "${APP_BUNDLE}"
 
           if [ "$DRY_RUN" = "false" ]; then
-            # Check the archive as the self-updater will (MacAppSignature.Requirement in UniGetUI.Avalonia).
+            # Check the archive as the self-updater will (MacAppSignature.Requirement in MejiroGetUI.Avalonia).
             CHECK_DIR="$(mktemp -d)"
-            /usr/bin/tar -xzf "output/UniGetUI.${{ matrix.name }}.tar.gz" -C "$CHECK_DIR"
+            /usr/bin/tar -xzf "output/MejiroGetUI.${{ matrix.name }}.tar.gz" -C "$CHECK_DIR"
             codesign --verify --deep --strict \
               -R='anchor apple generic and certificate leaf[field.1.2.840.113635.100.6.1.13] exists and (certificate leaf[subject.OU] = "N592S9ASDB")' \
-              "$CHECK_DIR/UniGetUI.app"
+              "$CHECK_DIR/MejiroGetUI.app"
             rm -rf "$CHECK_DIR"
           fi
 
           create-dmg \
-            --volname "UniGetUI" \
-            --volicon "scripts/macos/UniGetUI.icns" \
+            --volname "MejiroGetUI" \
+            --volicon "scripts/macos/MejiroGetUI.icns" \
             --window-pos 200 120 \
             --window-size 600 400 \
             --icon-size 128 \
-            --icon "UniGetUI.app" 150 185 \
-            --hide-extension "UniGetUI.app" \
+            --icon "MejiroGetUI.app" 150 185 \
+            --hide-extension "MejiroGetUI.app" \
             --app-drop-link 450 185 \
-            "output/UniGetUI.${{ matrix.name }}.dmg" \
+            "output/MejiroGetUI.${{ matrix.name }}.dmg" \
             "${APP_BUNDLE}"
 
-          test -f "output/UniGetUI.${{ matrix.name }}.tar.gz"
-          test -f "output/UniGetUI.${{ matrix.name }}.dmg"
+          test -f "output/MejiroGetUI.${{ matrix.name }}.tar.gz"
+          test -f "output/MejiroGetUI.${{ matrix.name }}.dmg"
 
       - name: Sign DMG
         if: ${{ runner.os == 'macOS' && fromJSON(needs.preflight.outputs.dry-run) == false }}
         run: |
           set -euo pipefail
-          DMG="output/UniGetUI.${{ matrix.name }}.dmg"
+          DMG="output/MejiroGetUI.${{ matrix.name }}.dmg"
           codesign --force --timestamp --sign "$SIGNING_IDENTITY" "$DMG"
           codesign --verify --verbose=2 "$DMG"
 
@@ -802,7 +802,7 @@ jobs:
         timeout-minutes: 15
         with:
           apple_password: ${{ secrets.APPLE_BOT_PASSWORD }}
-          package_path: output/UniGetUI.${{ matrix.name }}.dmg
+          package_path: output/MejiroGetUI.${{ matrix.name }}.dmg
 
       - name: Install Linux packaging tools
         if: runner.os == 'Linux'
@@ -834,14 +834,14 @@ jobs:
           New-Item -ItemType Directory -Force -Path output | Out-Null
 
           # .tar.gz
-          & tar -czf "output/UniGetUI.${{ matrix.name }}.tar.gz" -C "bin/${{ matrix.name }}" .
+          & tar -czf "output/MejiroGetUI.${{ matrix.name }}.tar.gz" -C "bin/${{ matrix.name }}" .
           if ($LASTEXITCODE -ne 0) { exit 1 }
 
           # .deb — Ubuntu 18.04+ (glibc 2.27, Debian policy 3.9.6)
           & ./scripts/package-linux.ps1 `
               -PackageType  deb `
               -SourceDir    "bin/${{ matrix.name }}" `
-              -OutputPath   "output/UniGetUI.${{ matrix.name }}.deb" `
+              -OutputPath   "output/MejiroGetUI.${{ matrix.name }}.deb" `
               -Version      $DebVersion `
               -Architecture $DebArch
 
@@ -849,7 +849,7 @@ jobs:
           & ./scripts/package-linux.ps1 `
               -PackageType  rpm `
               -SourceDir    "bin/${{ matrix.name }}" `
-              -OutputPath   "output/UniGetUI.${{ matrix.name }}.rpm" `
+              -OutputPath   "output/MejiroGetUI.${{ matrix.name }}.rpm" `
               -Version      $RpmVersion `
               -Iteration    $RpmIteration `
               -Architecture $RpmArch
@@ -860,7 +860,7 @@ jobs:
           $Name = '${{ matrix.name }}'
           $Runtime = '${{ matrix.runtime }}'
           $SizesFile = "output/sizes.$Name.json"
-          $SourceDir = if ('${{ runner.os }}' -eq 'macOS') { "UniGetUI.app/Contents/MacOS" } else { "bin/$Name" }
+          $SourceDir = if ('${{ runner.os }}' -eq 'macOS') { "MejiroGetUI.app/Contents/MacOS" } else { "bin/$Name" }
           $UncompressedSize = (Get-ChildItem $SourceDir -Recurse -File -ErrorAction SilentlyContinue | Measure-Object -Property Length -Sum).Sum
           $Artifacts = Get-ChildItem "output" -File -ErrorAction SilentlyContinue | Where-Object { $_.Name -ne "sizes.$Name.json" } | ForEach-Object {
             @{ Name = $_.Name; SizeBytes = $_.Length }
@@ -879,7 +879,7 @@ jobs:
       - name: Upload artifacts
         uses: actions/upload-artifact@v7
         with:
-          name: UniGetUI-${{ matrix.name }}
+          name: MejiroGetUI-${{ matrix.name }}
           path: output/*
 
   publish:
@@ -896,19 +896,19 @@ jobs:
         uses: actions/download-artifact@v8
         with:
           path: output
-          pattern: UniGetUI-*
+          pattern: MejiroGetUI-*
 
       - name: Add legacy installer filename
         shell: pwsh
         working-directory: output
         run: |
-          $InstallerFiles = Get-ChildItem -Path . -Recurse -File -Filter "UniGetUI.Installer.x64.exe"
+          $InstallerFiles = Get-ChildItem -Path . -Recurse -File -Filter "MejiroGetUI.Installer.x64.exe"
           if (-not $InstallerFiles) {
-            throw "Could not find UniGetUI.Installer.x64.exe in downloaded artifacts"
+            throw "Could not find MejiroGetUI.Installer.x64.exe in downloaded artifacts"
           }
 
           $InstallerFiles | ForEach-Object {
-            $LegacyInstallerPath = Join-Path $_.DirectoryName "UniGetUI.Installer.exe"
+            $LegacyInstallerPath = Join-Path $_.DirectoryName "MejiroGetUI.Installer.exe"
             Copy-Item -Path $_.FullName -Destination $LegacyInstallerPath -Force
             Write-Host "Created legacy installer alias: $LegacyInstallerPath"
           }
@@ -956,7 +956,7 @@ jobs:
           }
 
           $SizeReportFile = Join-Path $PWD "sizes.md"
-          $Lines = @("# UniGetUI Release Artifact Sizes", "")
+          $Lines = @("# MejiroGetUI Release Artifact Sizes", "")
           $Lines += $Rows | Format-Table -AutoSize | Out-String -Stream | Where-Object { $_.Trim() -ne '' }
           Set-Content -Path $SizeReportFile -Value $Lines -Encoding utf8NoBOM
 
@@ -980,7 +980,7 @@ jobs:
           echo "::endgroup::"
 
           $ReleaseTag = "v$ReleaseVersion"
-          $ReleaseTitle = "UniGetUI v${ReleaseVersion}"
+          $ReleaseTitle = "MejiroGetUI v${ReleaseVersion}"
           $Repository = $Env:GITHUB_REPOSITORY
 
           # De-duplicate by basename: release asset names must be unique (e.g. two sizes.md would 422).
@@ -1025,20 +1025,20 @@ jobs:
           $OneDriveVersion = '${{ needs.preflight.outputs.onedrive-version }}'
 
           $Mappings = @{
-            "output/UniGetUI-release-x64/UniGetUI.Installer.x64.exe" = "Devolutions.UniGetUI.win-x64.$OneDriveVersion.exe"
-            "output/UniGetUI-release-arm64/UniGetUI.Installer.arm64.exe" = "Devolutions.UniGetUI.win-arm64.$OneDriveVersion.exe"
-            "output/UniGetUI-release-x64/UniGetUI.x64.zip" = "Devolutions.UniGetUI.win-x64.$OneDriveVersion.zip"
-            "output/UniGetUI-release-arm64/UniGetUI.arm64.zip" = "Devolutions.UniGetUI.win-arm64.$OneDriveVersion.zip"
-            "output/UniGetUI-macos-x64/UniGetUI.macos-x64.dmg" = "Devolutions.UniGetUI.macos-x64.$OneDriveVersion.dmg"
-            "output/UniGetUI-macos-arm64/UniGetUI.macos-arm64.dmg" = "Devolutions.UniGetUI.macos-arm64.$OneDriveVersion.dmg"
-            "output/UniGetUI-macos-x64/UniGetUI.macos-x64.tar.gz" = "Devolutions.UniGetUI.macos-x64.$OneDriveVersion.tar.gz"
-            "output/UniGetUI-macos-arm64/UniGetUI.macos-arm64.tar.gz" = "Devolutions.UniGetUI.macos-arm64.$OneDriveVersion.tar.gz"
-            "output/UniGetUI-linux-x64/UniGetUI.linux-x64.deb" = "Devolutions.UniGetUI.linux-x64.$OneDriveVersion.deb"
-            "output/UniGetUI-linux-arm64/UniGetUI.linux-arm64.deb" = "Devolutions.UniGetUI.linux-arm64.$OneDriveVersion.deb"
-            "output/UniGetUI-linux-x64/UniGetUI.linux-x64.rpm" = "Devolutions.UniGetUI.linux-x64.$OneDriveVersion.rpm"
-            "output/UniGetUI-linux-arm64/UniGetUI.linux-arm64.rpm" = "Devolutions.UniGetUI.linux-arm64.$OneDriveVersion.rpm"
-            "output/UniGetUI-linux-x64/UniGetUI.linux-x64.tar.gz" = "Devolutions.UniGetUI.linux-x64.$OneDriveVersion.tar.gz"
-            "output/UniGetUI-linux-arm64/UniGetUI.linux-arm64.tar.gz" = "Devolutions.UniGetUI.linux-arm64.$OneDriveVersion.tar.gz"
+            "output/MejiroGetUI-release-x64/MejiroGetUI.Installer.x64.exe" = "Devolutions.MejiroGetUI.win-x64.$OneDriveVersion.exe"
+            "output/MejiroGetUI-release-arm64/MejiroGetUI.Installer.arm64.exe" = "Devolutions.MejiroGetUI.win-arm64.$OneDriveVersion.exe"
+            "output/MejiroGetUI-release-x64/MejiroGetUI.x64.zip" = "Devolutions.MejiroGetUI.win-x64.$OneDriveVersion.zip"
+            "output/MejiroGetUI-release-arm64/MejiroGetUI.arm64.zip" = "Devolutions.MejiroGetUI.win-arm64.$OneDriveVersion.zip"
+            "output/MejiroGetUI-macos-x64/MejiroGetUI.macos-x64.dmg" = "Devolutions.MejiroGetUI.macos-x64.$OneDriveVersion.dmg"
+            "output/MejiroGetUI-macos-arm64/MejiroGetUI.macos-arm64.dmg" = "Devolutions.MejiroGetUI.macos-arm64.$OneDriveVersion.dmg"
+            "output/MejiroGetUI-macos-x64/MejiroGetUI.macos-x64.tar.gz" = "Devolutions.MejiroGetUI.macos-x64.$OneDriveVersion.tar.gz"
+            "output/MejiroGetUI-macos-arm64/MejiroGetUI.macos-arm64.tar.gz" = "Devolutions.MejiroGetUI.macos-arm64.$OneDriveVersion.tar.gz"
+            "output/MejiroGetUI-linux-x64/MejiroGetUI.linux-x64.deb" = "Devolutions.MejiroGetUI.linux-x64.$OneDriveVersion.deb"
+            "output/MejiroGetUI-linux-arm64/MejiroGetUI.linux-arm64.deb" = "Devolutions.MejiroGetUI.linux-arm64.$OneDriveVersion.deb"
+            "output/MejiroGetUI-linux-x64/MejiroGetUI.linux-x64.rpm" = "Devolutions.MejiroGetUI.linux-x64.$OneDriveVersion.rpm"
+            "output/MejiroGetUI-linux-arm64/MejiroGetUI.linux-arm64.rpm" = "Devolutions.MejiroGetUI.linux-arm64.$OneDriveVersion.rpm"
+            "output/MejiroGetUI-linux-x64/MejiroGetUI.linux-x64.tar.gz" = "Devolutions.MejiroGetUI.linux-x64.$OneDriveVersion.tar.gz"
+            "output/MejiroGetUI-linux-arm64/MejiroGetUI.linux-arm64.tar.gz" = "Devolutions.MejiroGetUI.linux-arm64.$OneDriveVersion.tar.gz"
           }
 
           foreach ($entry in $Mappings.GetEnumerator()) {
@@ -1056,9 +1056,9 @@ jobs:
           azure_client_id: ${{ secrets.ONEDRIVE_AUTOMATION_CLIENT_ID }}
           azure_client_secret: ${{ secrets.ONEDRIVE_AUTOMATION_CLIENT_SECRET }}
           conflict_behavior: replace
-          destination_path: /UniGetUI/${{ needs.preflight.outputs.onedrive-version }}
+          destination_path: /MejiroGetUI/${{ needs.preflight.outputs.onedrive-version }}
           remote: releases
-          source_path: Devolutions.UniGetUI.*
+          source_path: Devolutions.MejiroGetUI.*
           working_directory: onedrive-staging
 
   size-report:
@@ -1072,7 +1072,7 @@ jobs:
         uses: actions/download-artifact@v8
         with:
           path: output
-          pattern: UniGetUI-*
+          pattern: MejiroGetUI-*
 
       - name: Generate consolidated size report
         shell: pwsh
@@ -1099,7 +1099,7 @@ jobs:
           }
 
           $SizeReportFile = Join-Path $PWD "sizes.md"
-          $Lines = @("# UniGetUI Release Artifact Sizes", "")
+          $Lines = @("# MejiroGetUI Release Artifact Sizes", "")
           $Lines += $Rows | Format-Table -AutoSize | Out-String -Stream | Where-Object { $_.Trim() -ne '' }
           Set-Content -Path $SizeReportFile -Value $Lines -Encoding utf8NoBOM
 
@@ -1110,7 +1110,7 @@ jobs:
       - name: Upload size report
         uses: actions/upload-artifact@v7
         with:
-          name: UniGetUI-size-report
+          name: MejiroGetUI-size-report
           path: output/sizes.md
 
   commit-third-party-notices:
@@ -1143,7 +1143,7 @@ jobs:
             throw 'DEVOLUTIONSBOT_TOKEN is not available to this job; pull requests opened with GITHUB_TOKEN would never run CI.'
           }
 
-          $Target = 'src/UniGetUI.Avalonia/ThirdPartyNotices'
+          $Target = 'src/MejiroGetUI.Avalonia/ThirdPartyNotices'
           $ReleaseVersion = '${{ needs.preflight.outputs.release-version }}'
 
           function Get-ComponentsKey([string] $Path) {

@@ -1,25 +1,25 @@
-# UniGetUI - Copilot Instructions
+# MejiroGetUI - Copilot Instructions
 
 ## Project Overview
 
-UniGetUI is an Avalonia desktop app (C#/.NET 10) providing a GUI for CLI package managers (WinGet, Scoop, Chocolatey, Pip, Npm, .NET Tool, PowerShell Gallery, Cargo, Vcpkg).
+MejiroGetUI is an Avalonia desktop app (C#/.NET 10) providing a GUI for CLI package managers (WinGet, Scoop, Chocolatey, Pip, Npm, .NET Tool, PowerShell Gallery, Cargo, Vcpkg).
 
 Solution entry points:
-- `src/UniGetUI.Windows.slnx` - official Windows solution; builds the Avalonia app and Windows-specific package-manager integrations
-- `src/UniGetUI.Avalonia.slnx` - cross-platform Avalonia solution
+- `src/MejiroGetUI.Windows.slnx` - official Windows solution; builds the Avalonia app and Windows-specific package-manager integrations
+- `src/MejiroGetUI.Avalonia.slnx` - cross-platform Avalonia solution
 
 ## Architecture
 
 The codebase follows a **layered, modular structure** with ~40 projects:
 
-- **`UniGetUI.Avalonia/`** - Avalonia entry point, AXAML pages, controls, and app shell (`Program.cs`, `Views/MainWindow.axaml`)
+- **`MejiroGetUI.Avalonia/`** - Avalonia entry point, AXAML pages, controls, and app shell (`Program.cs`, `Views/MainWindow.axaml`)
 - **`SharedAssets/`** - shared app icons, symbols, and utility scripts used by packaging
-- **`UniGetUI.Core.*`** - Shared infrastructure: `Logger`, `Settings`, `Tools` (includes `CoreTools.Translate()`), `IconEngine`, `LanguageEngine`
-- **`UniGetUI.PackageEngine.Interfaces`** - Contracts: `IPackageManager`, `IPackage`, `IManagerSource`, `IPackageDetails`
-- **`UniGetUI.PackageEngine.PackageManagerClasses`** - Base implementations: `PackageManager` (abstract), `Package`, helpers (`BasePkgDetailsHelper`, `BasePkgOperationHelper`, `BaseSourceHelper`)
-- **`UniGetUI.PackageEngine.Managers.*`** - Concrete manager implementations (one project per manager: `WinGet`, `Scoop`, `Chocolatey`, `Pip`, `npm`, etc.)
-- **`UniGetUI.PackageEngine.Operations`** - Install/update/uninstall operation orchestration
-- **`UniGetUI.Interface.*`** - Enums, telemetry, background API
+- **`MejiroGetUI.Core.*`** - Shared infrastructure: `Logger`, `Settings`, `Tools` (includes `CoreTools.Translate()`), `IconEngine`, `LanguageEngine`
+- **`MejiroGetUI.PackageEngine.Interfaces`** - Contracts: `IPackageManager`, `IPackage`, `IManagerSource`, `IPackageDetails`
+- **`MejiroGetUI.PackageEngine.PackageManagerClasses`** - Base implementations: `PackageManager` (abstract), `Package`, helpers (`BasePkgDetailsHelper`, `BasePkgOperationHelper`, `BaseSourceHelper`)
+- **`MejiroGetUI.PackageEngine.Managers.*`** - Concrete manager implementations (one project per manager: `WinGet`, `Scoop`, `Chocolatey`, `Pip`, `npm`, etc.)
+- **`MejiroGetUI.PackageEngine.Operations`** - Install/update/uninstall operation orchestration
+- **`MejiroGetUI.Interface.*`** - Enums, telemetry, background API
 
 ## Adding a New Package Manager
 
@@ -36,7 +36,7 @@ Each manager also provides three helper classes (in a `Helpers/` subfolder):
 - `*PkgOperationHelper` extends `BasePkgOperationHelper` - overrides `_getOperationParameters`, `_getOperationResult`
 - `*SourceHelper` extends `BaseSourceHelper` - overrides `GetSources_UnSafe`, `GetAddSourceParameters`, etc.
 
-The constructor sets `Capabilities`, `Properties`, and wires the helpers. See `src/UniGetUI.PackageEngine.Managers.Scoop/Scoop.cs` as a clean reference implementation.
+The constructor sets `Capabilities`, `Properties`, and wires the helpers. See `src/MejiroGetUI.PackageEngine.Managers.Scoop/Scoop.cs` as a clean reference implementation.
 
 ## NuGet-backed managers (.NET Tool, PowerShell, PowerShell 7, Chocolatey)
 
@@ -167,7 +167,7 @@ in the next section.
 
 ## macOS installer packages (.pkg, .dmg and .zip)
 
-`UniGetUI.PackageEngine.Managers.MacPkg` (id `pkg`, macOS only) installs IT-published `.pkg` and
+`MejiroGetUI.PackageEngine.Managers.MacPkg` (id `pkg`, macOS only) installs IT-published `.pkg` and
 `.dmg` files through the Software Catalog; the administrator workflow is in `docs/PKG_FEEDS.md`.
 Its format-agnostic parts live in the shared feed project described in the next section.
 
@@ -176,7 +176,7 @@ Its format-agnostic parts live in the shared feed project described in the next 
   (`CatalogFeeds`, `InstallerFeedSource`), with `Sources.CanBeEdited` false. The catalog page
   then lists every package of that feed in the catalog (`SoftwareCatalogViewModel.ExpandPkgFeedsAsync`).
 - A feed is a `file:` folder whose `.pkg` files are read directly, or an `https:` folder read through
-  the `index.json` that `unigetui pkg-index <folder>` writes (`PkgIndexCommand`, an `IFeedIndexer`).
+  the `index.json` that `mejirogetui pkg-index <folder>` writes (`PkgIndexCommand`, an `IFeedIndexer`).
 - Identity comes from the file itself: for a `.pkg`, `XarArchive` + `PkgMetadata` (the first
   component of a Distribution, else `PackageInfo`, plus its outermost app); for a `.dmg`,
   `DiskImage` mounts it read-only and reads the app at its root. Installed state comes from
@@ -195,11 +195,11 @@ Its format-agnostic parts live in the shared feed project described in the next 
 - A `.dmg` may hold one app or one `.pkg` (`WrapsPackage`, recognized by receipt); a `.zip` holds one
   app, read with `ZipApp` and extracted with `ditto`. `PkgInstaller.PrepareAsync` stages and checks
   every kind and returns the one root command to run.
-- `unigetui pkg-helper` (`PkgHelperCommand`) is an optional root LaunchDaemon on a Unix socket. A
+- `mejirogetui pkg-helper` (`PkgHelperCommand`) is an optional root LaunchDaemon on a Unix socket. A
   client sends only catalog id, package id and version (`PkgHelperClient`); the helper resolves the
   feed itself from the catalog, refuses paths standard users could change (`TrustedPath`), then
   runs the same `PrepareAsync`. Installs fall back to the administrator prompt when it is absent.
-- Behind the prompt, a UniGetUI that standard users cannot replace runs itself as root
+- Behind the prompt, a MejiroGetUI that standard users cannot replace runs itself as root
   (`pkg-helper install-item`, `PkgElevatedInstall`), so staging and checks happen where the user's
   own processes cannot swap the package; only an unprotected build (such as a dev build) checks it
   before the prompt instead.
@@ -208,7 +208,7 @@ Its format-agnostic parts live in the shared feed project described in the next 
 
 ## Installer feeds shared by macOS and Windows
 
-`UniGetUI.PackageEngine.Managers.Generic.InstallerFeeds` holds what does not depend on the file
+`MejiroGetUI.PackageEngine.Managers.Generic.InstallerFeeds` holds what does not depend on the file
 format: the catalog's feed declarations (`CatalogFeeds`), feed locations and index path checks
 (`FeedLocation`), the cached folder/web listing with its last-known fallback (`FeedListing<TItem>`),
 the `index.json` schema (`FeedIndex`), sources (`InstallerFeedSource`, `InstallerFeedSourceHelper`),
@@ -222,7 +222,7 @@ one while its files still hash the same, so a mixed folder is indexed by running
 
 ## Windows installer packages (.exe and .msi)
 
-`UniGetUI.PackageEngine.Managers.WinInstaller` (id `installer`, Windows only) is the Windows
+`MejiroGetUI.PackageEngine.Managers.WinInstaller` (id `installer`, Windows only) is the Windows
 counterpart of `pkg`; the administrator workflow is in `docs/WINDOWS_INSTALLER_FEEDS.md`.
 
 - Identity comes from the file: an `.msi` through msi.dll (`MsiDatabase`: Property table and the
@@ -250,7 +250,7 @@ counterpart of `pkg`; the administrator workflow is in `docs/WINDOWS_INSTALLER_F
   and `.exe` fixtures from `cmd.exe` plus an appended NSIS or Inno header.
   `WinInstallerEndToEndTests` installs, updates and uninstalls real per-user MSI and Inno Setup
   packages (folder and web feeds, and through the operation classes) when
-  `UNIGETUI_INSTALLER_E2E=1`, and per-machine ones behind UAC when it is `elevated`; otherwise
+  `MEJIROGETUI_INSTALLER_E2E=1`, and per-machine ones behind UAC when it is `elevated`; otherwise
   they report as skipped.
 
 ## Version comparison across ecosystems
@@ -276,10 +276,10 @@ usual negative/zero/positive, or `null` when two versions cannot be meaningfully
   below the release and labels compare as text, so `7.7.0-preview.5` < `7.7.0-rc.1` < `7.7.0`.
   It returns `null` wherever Scoop reaches no verdict, including two `nightly` versions, and
   never falls back to the default.
-- **`SemanticVersion`** in `UniGetUI.Core.Tools` - SemVer 2.0 with NuGet's fourth numeric segment
+- **`SemanticVersion`** in `MejiroGetUI.Core.Tools` - SemVer 2.0 with NuGet's fourth numeric segment
   allowed. Used by `BaseNuGet` (so Chocolatey, .NET Tool, Windows PowerShell and PowerShell 7),
   npm, Bun and Cargo.
-- **`PythonVersion`** in `UniGetUI.Core.Tools` - PEP 440, matching Python's packaging library.
+- **`PythonVersion`** in `MejiroGetUI.Core.Tools` - PEP 440, matching Python's packaging library.
   Used by Pip.
 - **`AlpmVersion`** in the Pacman manager project - a port of libalpm's `alpm_pkg_vercmp`
   (epoch, then version and release through rpmvercmp), so `1.0.1-1` is newer than `1.0-2` and an
@@ -327,35 +327,35 @@ version (as an explicit `Version`, which WinGet passes as `--version`).
 Every release ships `THIRD-PARTY-NOTICES.txt` and `.json` next to the binaries, generated from the
 build by `scripts/generate-third-party-notices.ps1` (a copy of RDM's license tool lives in
 `scripts/third-party-licenses/`, see its README). The About page and the TUI About dialog read the
-JSON through `ThirdPartyNotices` in `UniGetUI.Core.Data`; there is no hand-maintained license list.
+JSON through `ThirdPartyNotices` in `MejiroGetUI.Core.Data`; there is no hand-maintained license list.
 
 - A new NuGet package is picked up on its own; content no build output describes (a font, an icon
   set, a file copied without metadata) goes in `config/manual-components*.json`.
 - Bumping `Devolutions.Pinget.Cli.Rust` requires running `Update-PingetCrates.ps1`, or the release
   fails: pinget's Rust crates are listed from a file generated for its exact version.
-- Never commit a notices file generated locally to `src/UniGetUI.Avalonia/ThirdPartyNotices/`; a
+- Never commit a notices file generated locally to `src/MejiroGetUI.Avalonia/ThirdPartyNotices/`; a
   release opens the pull request that updates it.
 
 ## Build & Test
 
 ```shell
 # Restore & test (from src/)
-dotnet restore UniGetUI.Windows.slnx
-dotnet test UniGetUI.Windows.slnx --verbosity q --nologo /p:Platform=x64
+dotnet restore MejiroGetUI.Windows.slnx
+dotnet test MejiroGetUI.Windows.slnx --verbosity q --nologo /p:Platform=x64
 
 # Publish release build
-dotnet publish src/UniGetUI.Avalonia/UniGetUI.Avalonia.csproj /p:Configuration=Release /p:Platform=x64 -p:RuntimeIdentifier=win-x64
+dotnet publish src/MejiroGetUI.Avalonia/MejiroGetUI.Avalonia.csproj /p:Configuration=Release /p:Platform=x64 -p:RuntimeIdentifier=win-x64
 ```
 
 - Target framework: `net10.0-windows10.0.26100.0` (min `10.0.19041`)
-- Build generates secrets via `src/UniGetUI.Avalonia/Infrastructure/generate-secrets.ps1` and integrity tree via `scripts/generate-integrity-tree.ps1`
+- Build generates secrets via `src/MejiroGetUI.Avalonia/Infrastructure/generate-secrets.ps1` and integrity tree via `scripts/generate-integrity-tree.ps1`
 - Self-contained, publish-trimmed (partial), Windows App SDK self-contained
 - Tests use **xUnit** (`[Fact]`, `Assert.*`)
 
 The `.NET Tests` workflow runs the Windows build/tests, the full-trim NativeAOT publish and,
 on Ubuntu, the Linux and macOS self-update tests (`test-linux-self-update`, which the Windows
 job reports as skipped) in parallel jobs. `test-codebase` is the aggregate gate and requires
-all three to succeed. That Ubuntu job also runs `LinuxDesktopEntryTests` from `UniGetUI.Tests`,
+all three to succeed. That Ubuntu job also runs `LinuxDesktopEntryTests` from `MejiroGetUI.Tests`,
 which builds for the portable framework off Windows; a test there that needs a Windows-only
 manager goes under `#if WINDOWS`.
 The test job builds once with two MSBuild nodes and runs the complete suite with
@@ -372,7 +372,7 @@ The PR check (`.github/workflows/dotnet-test.yml`) fails on any whitespace or co
 
 ```shell
 dotnet format whitespace src --folder
-dotnet format style src/UniGetUI.Windows.slnx --no-restore
+dotnet format style src/MejiroGetUI.Windows.slnx --no-restore
 ```
 
 To reproduce the CI gate exactly, add `--verify-no-changes --verbosity minimal` to both commands; they must exit with code 0. Run both — `whitespace` and `style` catch different issues, and passing one does not imply passing the other.
@@ -389,7 +389,7 @@ Release packages are self-contained, fully trimmed NativeAOT binaries on every s
 - Audit all new or changed startup, XAML/view-loading, dependency-injection, serialization, COM/WinRT, P/Invoke, and package-manager code against the publish output, not only a Debug build. Run the relevant NativeAOT publish profile, for example:
 
   ```shell
-  dotnet publish src/UniGetUI.Avalonia/UniGetUI.Avalonia.csproj --configuration Release --runtime win-x64 --self-contained true /p:Platform=x64 /p:PublishProfile=Win-x64-NativeAot
+  dotnet publish src/MejiroGetUI.Avalonia/MejiroGetUI.Avalonia.csproj --configuration Release --runtime win-x64 --self-contained true /p:Platform=x64 /p:PublishProfile=Win-x64-NativeAot
   ```
 
 - When modifying a shared or portable path, retain the same safety guarantees for all checked-in NativeAOT publish profiles: `win-x64`, `win-arm64`, `linux-x64`, `linux-arm64`, `osx-x64`, and `osx-arm64`. Record unsupported runtime-matrix coverage as a gap, never as a pass.
@@ -400,10 +400,10 @@ Use these rules when changing Avalonia diagnostics/devtools behavior:
 
 - Build-time switch is `EnableAvaloniaDiagnostics` in `src/Directory.Build.props`.
 - Default policy: enabled in `Debug`, disabled in `Release`.
-- `src/UniGetUI.Avalonia/UniGetUI.Avalonia.csproj` must condition `AvaloniaUI.DiagnosticsSupport` on `$(EnableAvaloniaDiagnostics)`.
-- Compile-time diagnostics code in `src/UniGetUI.Avalonia/Program.cs` must be gated by `#if AVALONIA_DIAGNOSTICS_ENABLED` (not `#if DEBUG`).
+- `src/MejiroGetUI.Avalonia/MejiroGetUI.Avalonia.csproj` must condition `AvaloniaUI.DiagnosticsSupport` on `$(EnableAvaloniaDiagnostics)`.
+- Compile-time diagnostics code in `src/MejiroGetUI.Avalonia/Program.cs` must be gated by `#if AVALONIA_DIAGNOSTICS_ENABLED` (not `#if DEBUG`).
 - Runtime controls are developer-only and intentionally not listed in `docs/CLI.md`.
-- Runtime precedence in `Program.cs`: CLI flags > `UNIGETUI_AVALONIA_DEVTOOLS` environment variable > `Auto` default.
+- Runtime precedence in `Program.cs`: CLI flags > `MEJIROGETUI_AVALONIA_DEVTOOLS` environment variable > `Auto` default.
 - Accepted runtime env/CLI values for mode parsing: `auto`, `enabled`, `disabled`, `on`, `off`, `true`, `false`, `1`, `0`.
 - `Auto` mode must remain WSL-safe (DevTools disabled by default on WSL).
 - If diagnostics were excluded at build time, runtime toggle requests should log a no-op warning.
@@ -414,7 +414,7 @@ Use these rules when changing Avalonia diagnostics/devtools behavior:
 File-based settings via `Settings.Get(Settings.K.*)` / `Settings.Set(Settings.K.*, value)` and `Settings.GetValue(Settings.K.*)` / `Settings.SetValue(Settings.K.*, value)`. Setting keys are defined in the `Settings.K` enum in `SettingsEngine_Names.cs`. Boolean settings are stored as file existence; string settings as file content.
 
 ### Logging
-Use `Logger.Info()`, `Logger.Warn()`, `Logger.Error()`, `Logger.Debug()`, `Logger.ImportantInfo()` from `UniGetUI.Core.Logging`. Accepts both `string` and `Exception` parameters.
+Use `Logger.Info()`, `Logger.Warn()`, `Logger.Error()`, `Logger.Debug()`, `Logger.ImportantInfo()` from `MejiroGetUI.Core.Logging`. Accepts both `string` and `Exception` parameters.
 
 ### Localization
 Use `CoreTools.Translate("text")` for all user-facing strings. Parameterized: `CoreTools.Translate("{0} packages found", count)`. In XAML, use the `TranslatedTextBlock` control. Translation assets live under `src/Languages/`; do not assume Tolgee-based automation exists in this repository.
@@ -433,26 +433,26 @@ Use `CoreTools.Translate("text")` for all user-facing strings. Parameterized: `C
 
 ## Terminal UI
 
-- `src/UniGetUI.Tui` is the Consolonia terminal front-end library, hosted by the main executable's `tui` command (`unigetui tui` or `uniget tui`). Pages must reach the engine through `TuiEngine` (never `PEInterface` directly), so that `--fake-data` can swap in the fake managers from `FakeData/`.
-- Run it with fake data: `dotnet run --project src/UniGetUI.Avalonia/UniGetUI.Avalonia.csproj -- tui --fake-data`. Nothing real is installed; all state lives in a sandbox.
+- `src/MejiroGetUI.Tui` is the Consolonia terminal front-end library, hosted by the main executable's `tui` command (`mejirogetui tui` or `uniget tui`). Pages must reach the engine through `TuiEngine` (never `PEInterface` directly), so that `--fake-data` can swap in the fake managers from `FakeData/`.
+- Run it with fake data: `dotnet run --project src/MejiroGetUI.Avalonia/MejiroGetUI.Avalonia.csproj -- tui --fake-data`. Nothing real is installed; all state lives in a sandbox.
 - Dialogs are in-window overlays (`Views/Dialogs/TuiModal`), not Avalonia popups. Popups capture input unreliably in Windows console hosts.
 - Colours come from the active theme: use `TuiPalette` brushes (`Theme/TuiPalette.cs`), never `Color.Parse` in a control, so themes and live theme switching reach it.
-- End-to-end tests in `src/UniGetUI.Tui.Tests/E2E` drive the real UI by keystrokes against the fake data set. Add a test for any new page action.
+- End-to-end tests in `src/MejiroGetUI.Tui.Tests/E2E` drive the real UI by keystrokes against the fake data set. Add a test for any new page action.
 
 ## Key Files
 
 | Purpose | Path |
 |---|---|
-| Windows solution | `src/UniGetUI.Windows.slnx` |
-| Cross-platform solution | `src/UniGetUI.Avalonia.slnx` |
+| Windows solution | `src/MejiroGetUI.Windows.slnx` |
+| Cross-platform solution | `src/MejiroGetUI.Avalonia.slnx` |
 | Shared build props | `src/Directory.Build.props` |
 | Version info | `src/SharedAssemblyInfo.cs` |
-| Manager interface | `src/UniGetUI.PackageEngine.Interfaces/IPackageManager.cs` |
-| Base manager class | `src/UniGetUI.PackageEngine.PackageManagerClasses/Manager/PackageManager.cs` |
-| Package class | `src/UniGetUI.PackageEngine.PackageManagerClasses/Packages/Package.cs` |
-| Settings engine | `src/UniGetUI.Core.Settings/SettingsEngine.cs` |
-| Setting keys | `src/UniGetUI.Core.Settings/SettingsEngine_Names.cs` |
-| Logger | `src/UniGetUI.Core.Logger/Logger.cs` |
+| Manager interface | `src/MejiroGetUI.PackageEngine.Interfaces/IPackageManager.cs` |
+| Base manager class | `src/MejiroGetUI.PackageEngine.PackageManagerClasses/Manager/PackageManager.cs` |
+| Package class | `src/MejiroGetUI.PackageEngine.PackageManagerClasses/Packages/Package.cs` |
+| Settings engine | `src/MejiroGetUI.Core.Settings/SettingsEngine.cs` |
+| Setting keys | `src/MejiroGetUI.Core.Settings/SettingsEngine_Names.cs` |
+| Logger | `src/MejiroGetUI.Core.Logger/Logger.cs` |
 | CI test workflow | `.github/workflows/dotnet-test.yml` |
-| Terminal UI (Consolonia) | `src/UniGetUI.Tui/` — see `docs/TUI.md` |
-| Terminal UI tests (E2E, fake data) | `src/UniGetUI.Tui.Tests/` |
+| Terminal UI (Consolonia) | `src/MejiroGetUI.Tui/` — see `docs/TUI.md` |
+| Terminal UI tests (E2E, fake data) | `src/MejiroGetUI.Tui.Tests/` |

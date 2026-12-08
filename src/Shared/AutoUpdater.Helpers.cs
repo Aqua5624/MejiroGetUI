@@ -1,10 +1,10 @@
 using System.Globalization;
 using System.Runtime.InteropServices;
 using Microsoft.Win32;
-using UniGetUI.Core.Logging;
-using UniGetUI.Core.Tools;
+using MejiroGetUI.Core.Logging;
+using MejiroGetUI.Core.Tools;
 
-namespace UniGetUI.Shared;
+namespace MejiroGetUI.Shared;
 
 internal static class AutoUpdaterHelpers
 {

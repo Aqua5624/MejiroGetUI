@@ -20,7 +20,7 @@ try {
     New-Item -Path $languageDir -ItemType Directory -Force | Out-Null
 
     New-Utf8File -Path (Join-Path $sourceDir 'Strings.cs') -Content @'
-using UniGetUI.Core.Tools;
+using MejiroGetUI.Core.Tools;
 
 namespace Sample;
 
@@ -36,16 +36,16 @@ internal static class Strings
 '@
 
     New-Utf8File -Path (Join-Path $sourceDir 'View.xaml') -Content @'
-<Page xmlns:widgets="using:UniGetUI.Interface.Widgets">
+<Page xmlns:widgets="using:MejiroGetUI.Interface.Widgets">
     <widgets:TranslatedTextBlock Text="WinUI label" />
 </Page>
 '@
 
     New-Utf8File -Path (Join-Path $sourceDir 'View.axaml') -Content @'
-<UserControl xmlns:t="clr-namespace:UniGetUI.Avalonia.MarkupExtensions"
-                         xmlns:settings="clr-namespace:UniGetUI.Avalonia.Views.Controls.Settings">
+<UserControl xmlns:t="clr-namespace:MejiroGetUI.Avalonia.MarkupExtensions"
+                         xmlns:settings="clr-namespace:MejiroGetUI.Avalonia.Views.Controls.Settings">
   <StackPanel>
-        <TextBlock Text="{t:Translate About UniGetUI}" />
+        <TextBlock Text="{t:Translate About MejiroGetUI}" />
         <TextBlock Text="{t:Translate Text='A, B, C'}" />
         <settings:TranslatedTextBlock Text="Avalonia header" />
   </StackPanel>
@@ -87,7 +87,7 @@ internal static class Strings
         'Auto translated literal',
         'WinUI label',
         'Avalonia header',
-        'About UniGetUI',
+        'About MejiroGetUI',
         'A, B, C'
     )
 

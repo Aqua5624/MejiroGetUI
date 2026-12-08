@@ -72,7 +72,7 @@ if ($ImplementRunner -and $RunId) {
     if ($job) {
         $groups = [ordered]@{
             'Setup (checkout, .NET, desktop session)' = @('Checkout repository', 'Download the request', 'Prepare the ticket', 'Install .NET', 'Restore NuGet packages', 'Start desktop session')
-            'Base build' = @('Build UniGetUI')
+            'Base build' = @('Build MejiroGetUI')
             'Agent' = @('Install Node.js', 'Install GitHub Copilot CLI', 'Run the agent')
             'Checks and evidence' = @('Check the change', 'Prepare the screenshots')
             'Review' = @('Review the change', 'Choose what to fix')

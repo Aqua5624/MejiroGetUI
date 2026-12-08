@@ -4,7 +4,7 @@
     Validates a generated IntegrityTree.json against the files in a directory.
 
 .DESCRIPTION
-    This mirrors UniGetUI runtime integrity verification and can optionally fail
+    This mirrors MejiroGetUI runtime integrity verification and can optionally fail
     if the directory contains files that are not listed in IntegrityTree.json.
 
 .PARAMETER Path

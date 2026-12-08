@@ -12,7 +12,7 @@ English.PortInst=Perform a portable installation
 English.RegInst=Perform a regular installation
 English.RegStartMmenuIcon=Create a shortcut on the Start menu
 English.RegDesktopIcon=Create a shortcut on the Desktop
-English.PackageBundleName=UniGetUI package bundle
+English.PackageBundleName=MejiroGetUI package bundle
 English.InvalidInstallPath=There is an invalid character in the selected install location. Install location cannot contain special characters. Please input a valid path to continue, such as %1
 English.RemovingOldIcons=Removing old icons...
 ; Unqualified messages are the English fallback for languages not yet translated.
@@ -28,7 +28,7 @@ Armenian.PortInst=Կատարել շարժական տեղադրում
 Armenian.RegInst=Կատարել սովորական տեղադրում
 Armenian.RegStartMmenuIcon=Ստեղծեք դյուրանցում Start ընտրացանկում
 Armenian.RegDesktopIcon=Ստեղծեք դյուրանցում աշխատասեղանի վրա
-Armenian.PackageBundleName=UniGetUI փաթեթի փաթեթ
+Armenian.PackageBundleName=MejiroGetUI փաթեթի փաթեթ
 Armenian.InvalidInstallPath=Ընտրված տեղադրման վայրում կա անվավեր նշան։ Տեղադրման վայրը չի կարող պարունակել հատուկ նշաններ։ Շարունակելու համար մուտքագրեք վավեր ուղի, օրինակ՝ %1
 Armenian.RemovingOldIcons=Հին պատկերակների հեռացում...
 
@@ -39,7 +39,7 @@ BrazilianPortuguese.PortInst=Realizar uma instalação portátil
 BrazilianPortuguese.RegInst=Realizar uma instalação regular
 BrazilianPortuguese.RegStartMmenuIcon=Criar um atalho no menu Iniciar
 BrazilianPortuguese.RegDesktopIcon=Criar um atalho na área de trabalho
-BrazilianPortuguese.PackageBundleName=Coleção de pacotes UniGetUI
+BrazilianPortuguese.PackageBundleName=Coleção de pacotes MejiroGetUI
 BrazilianPortuguese.InvalidInstallPath=Há um caractere inválido no local de instalação selecionado. O local de instalação não pode conter caracteres especiais. Insira um caminho válido para continuar, como %1
 BrazilianPortuguese.RemovingOldIcons=Removendo ícones antigos...
 
@@ -50,7 +50,7 @@ Catalan.PortInst=Feu una instal·lació portàtil
 Catalan.RegInst=Feu una instal·lació regular
 Catalan.RegStartMmenuIcon=Creeu una drecera al menú Inici
 Catalan.RegDesktopIcon=Creeu una drecera a l'Escriptori
-Catalan.PackageBundleName=Col·lecció de paquets de l'UniGetUI
+Catalan.PackageBundleName=Col·lecció de paquets de l'MejiroGetUI
 Catalan.InvalidInstallPath=Hi ha un caràcter no vàlid a la ubicació d'instal·lació seleccionada. La ubicació d'instal·lació no pot contenir caràcters especials. Introduïu un camí vàlid per continuar, com ara %1
 Catalan.RemovingOldIcons=S'estan eliminant les icones antigues...
 
@@ -61,7 +61,7 @@ Corsican.PortInst=Eseguite una installazione portable
 Corsican.RegInst=Eseguite una installazione regulare
 Corsican.RegStartMmenuIcon=Create una scorciatoia nant'à u menu Start
 Corsican.RegDesktopIcon=Create una scorciatoia nant'à u Desktop
-Corsican.PackageBundleName=Raccolta di pacchetti UniGetUI
+Corsican.PackageBundleName=Raccolta di pacchetti MejiroGetUI
 Corsican.InvalidInstallPath=Ci hè un caratteru micca validu in u locu d'installazione selezziunatu. U locu d'installazione ùn pò micca cuntene caratteri speciali. Inserite un percorsu validu per cuntinuà, cum'è %1
 Corsican.RemovingOldIcons=Rimozione di l'icone vechje...
 
@@ -72,7 +72,7 @@ Czech.PortInst=Proveďte přenosnou instalaci
 Czech.RegInst=Proveďte běžnou instalaci
 Czech.RegStartMmenuIcon=Vytvořte zástupce v nabídce Start
 Czech.RegDesktopIcon=Vytvořte zástupce na ploše
-Czech.PackageBundleName=Kolekce balíčků UniGetUI
+Czech.PackageBundleName=Kolekce balíčků MejiroGetUI
 Czech.InvalidInstallPath=Ve vybraném umístění instalace je neplatný znak. Umístění instalace nesmí obsahovat speciální znaky. Chcete-li pokračovat, zadejte platnou cestu, například %1
 Czech.RemovingOldIcons=Odebírání starých ikon...
 
@@ -83,7 +83,7 @@ Danish.PortInst=Udfør en bærbar installation
 Danish.RegInst=Udfør en almindelig installation
 Danish.RegStartMmenuIcon=Opret en genvej på Start-menuen
 Danish.RegDesktopIcon=Opret en genvej på skrivebordet
-Danish.PackageBundleName=Samling af UniGetUI-pakker
+Danish.PackageBundleName=Samling af MejiroGetUI-pakker
 Danish.InvalidInstallPath=Der er et ugyldigt tegn i den valgte installationsplacering. Installationsplaceringen må ikke indeholde specialtegn. Indtast en gyldig sti for at fortsætte, f.eks. %1
 Danish.RemovingOldIcons=Fjerner gamle ikoner...
 
@@ -94,7 +94,7 @@ Dutch.PortInst=Voer een draagbare installatie uit
 Dutch.RegInst=Voer een normale installatie uit
 Dutch.RegStartMmenuIcon=Maak een snelkoppeling in het Startmenu
 Dutch.RegDesktopIcon=Maak een snelkoppeling op het bureaublad
-Dutch.PackageBundleName=Verzameling UniGetUI-pakketten
+Dutch.PackageBundleName=Verzameling MejiroGetUI-pakketten
 Dutch.InvalidInstallPath=Er staat een ongeldig teken in de geselecteerde installatielocatie. De installatielocatie mag geen speciale tekens bevatten. Voer een geldig pad in om door te gaan, zoals %1
 Dutch.RemovingOldIcons=Oude pictogrammen verwijderen...
 
@@ -105,7 +105,7 @@ Finnish.PortInst=Suorita kannettava asennus
 Finnish.RegInst=Suorita tavallinen asennus
 Finnish.RegStartMmenuIcon=Luo pikakuvake Käynnistä-valikkoon
 Finnish.RegDesktopIcon=Luo pikakuvake työpöydälle
-Finnish.PackageBundleName=Kokoelma UniGetUI-paketteja
+Finnish.PackageBundleName=Kokoelma MejiroGetUI-paketteja
 Finnish.InvalidInstallPath=Valitussa asennussijainnissa on virheellinen merkki. Asennussijainti ei voi sisältää erikoismerkkejä. Anna kelvollinen polku jatkaaksesi, esimerkiksi %1
 Finnish.RemovingOldIcons=Poistetaan vanhoja kuvakkeita...
 
@@ -116,7 +116,7 @@ French.PortInst=Effectuer une installation portable
 French.RegInst=Effectuer une installation normale
 French.RegStartMmenuIcon=Créer un raccourci dans le menu Démarrer
 French.RegDesktopIcon=Créer un raccourci sur le bureau
-French.PackageBundleName=Collection de packages UniGetUI
+French.PackageBundleName=Collection de packages MejiroGetUI
 French.InvalidInstallPath=L'emplacement d'installation sélectionné contient un caractère non valide. L'emplacement d'installation ne peut pas contenir de caractères spéciaux. Veuillez saisir un chemin valide pour continuer, par exemple %1
 French.RemovingOldIcons=Suppression des anciennes icônes...
 
@@ -127,7 +127,7 @@ German.PortInst=Führe eine portable Installation durch
 German.RegInst=Führe eine normale Installation durch
 German.RegStartMmenuIcon=Erstelle eine Verknüpfung im Startmenü
 German.RegDesktopIcon=Erstelle eine Verknüpfung auf dem Desktop
-German.PackageBundleName=Sammlung von UniGetUI-Paketen
+German.PackageBundleName=Sammlung von MejiroGetUI-Paketen
 German.InvalidInstallPath=Der ausgewählte Installationsort enthält ein ungültiges Zeichen. Der Installationsort darf keine Sonderzeichen enthalten. Bitte geben Sie einen gültigen Pfad ein, um fortzufahren, z. B. %1
 German.RemovingOldIcons=Alte Symbole werden entfernt...
 
@@ -138,7 +138,7 @@ Hebrew.PortInst=בצע התקנה ניידת
 Hebrew.RegInst=בצע התקנה רגילה
 Hebrew.RegStartMmenuIcon=צור קיצור דרך בתפריט התחל
 Hebrew.RegDesktopIcon=צור קיצור דרך בשולחן העבודה
-Hebrew.PackageBundleName=אוסף חבילות UniGetUI
+Hebrew.PackageBundleName=אוסף חבילות MejiroGetUI
 Hebrew.InvalidInstallPath=יש תו לא חוקי במיקום ההתקנה שנבחר. מיקום ההתקנה אינו יכול להכיל תווים מיוחדים. אנא הזן נתיב חוקי כדי להמשיך, כגון %1
 Hebrew.RemovingOldIcons=מסיר סמלים ישנים...
 
@@ -149,7 +149,7 @@ Hebrew.RemovingOldIcons=מסיר סמלים ישנים...
 ;Icelandic.RegInst=Framkvæma reglulega uppsetningu
 ;Icelandic.RegStartMmenuIcon=Búa til flýtileið á Start valmyndinni
 ;Icelandic.RegDesktopIcon=Búa til flýtileið á skjáborðinu
-;Icelandic.PackageBundleName=Safn af UniGetUI pakka
+;Icelandic.PackageBundleName=Safn af MejiroGetUI pakka
 
 ; Italian
 Italian.InstallType=Tipo installazione
@@ -158,7 +158,7 @@ Italian.PortInst=Esegui installazione portatile
 Italian.RegInst=Esegui installazione normale
 Italian.RegStartMmenuIcon=Crea collegamento programma nel menu Start
 Italian.RegDesktopIcon=Crea collegamento programma sul desktop
-Italian.PackageBundleName=Raccolta pacchetti UniGetUI
+Italian.PackageBundleName=Raccolta pacchetti MejiroGetUI
 Italian.InvalidInstallPath=Il percorso di installazione selezionato contiene un carattere non valido. Il percorso di installazione non può contenere caratteri speciali. Per continuare inserisci un percorso valido, ad esempio '%1'.
 Italian.RemovingOldIcons=Rimozione icone precedenti...
 Italian.LaunchProgram=Esegui %1
@@ -174,7 +174,7 @@ Japanese.PortInst=ポータブル インストールを実行する
 Japanese.RegInst=通常のインストールを実行します
 Japanese.RegStartMmenuIcon=スタート メニューにショートカットを作成する
 Japanese.RegDesktopIcon=デスクトップにショートカットを作成する
-Japanese.PackageBundleName=UniGetUI パッケージのコレクション
+Japanese.PackageBundleName=MejiroGetUI パッケージのコレクション
 Japanese.InvalidInstallPath=選択したインストール場所に無効な文字が含まれています。インストール場所に特殊文字を含めることはできません。続行するには、%1 のような有効なパスを入力してください
 Japanese.RemovingOldIcons=古いアイコンを削除しています...
 
@@ -185,7 +185,7 @@ Korean.PortInst=이동식 설치 수행
 Korean.RegInst=일반 설치 수행
 Korean.RegStartMmenuIcon=시작 메뉴에 바로가기 만들기
 Korean.RegDesktopIcon=바탕화면에 바로가기 생성
-Korean.PackageBundleName=UniGetUI 패키지 컬렉션
+Korean.PackageBundleName=MejiroGetUI 패키지 컬렉션
 Korean.InvalidInstallPath=선택한 설치 위치에 잘못된 문자가 있습니다. 설치 위치에는 특수 문자를 포함할 수 없습니다. 계속하려면 %1과 같은 올바른 경로를 입력하세요
 Korean.RemovingOldIcons=이전 아이콘을 제거하는 중...
 
@@ -196,7 +196,7 @@ Norwegian.PortInst=Utfør en bærbar installasjon
 Norwegian.RegInst=Utfør en vanlig installasjon
 Norwegian.RegStartMmenuIcon=Lag en snarvei på Start-menyen
 Norwegian.RegDesktopIcon=Lag en snarvei på skrivebordet
-Norwegian.PackageBundleName=Samling av UniGetUI-pakker
+Norwegian.PackageBundleName=Samling av MejiroGetUI-pakker
 Norwegian.InvalidInstallPath=Det er et ugyldig tegn i den valgte installasjonsplasseringen. Installasjonsplasseringen kan ikke inneholde spesialtegn. Skriv inn en gyldig bane for å fortsette, for eksempel %1
 Norwegian.RemovingOldIcons=Fjerner gamle ikoner...
 
@@ -207,7 +207,7 @@ Polish.PortInst=Przeprowadź instalację przenośną
 Polish.RegInst=Przeprowadź zwykłą instalację
 Polish.RegStartMmenuIcon=Utwórz skrót w menu Start
 Polish.RegDesktopIcon=Utwórz skrót na pulpicie
-Polish.PackageBundleName=Kolekcja pakietów UniGetUI
+Polish.PackageBundleName=Kolekcja pakietów MejiroGetUI
 Polish.InvalidInstallPath=W wybranej lokalizacji instalacji znajduje się nieprawidłowy znak. Lokalizacja instalacji nie może zawierać znaków specjalnych. Wprowadź prawidłową ścieżkę, aby kontynuować, na przykład %1
 Polish.RemovingOldIcons=Usuwanie starych ikon...
 
@@ -218,7 +218,7 @@ Portuguese.PortInst=Execute uma instalação portátil
 Portuguese.RegInst=Execute uma instalação regular
 Portuguese.RegStartMmenuIcon=Criar um atalho no menu Iniciar
 Portuguese.RegDesktopIcon=Criar um atalho na área de trabalho
-Portuguese.PackageBundleName=Coleção de pacotes UniGetUI
+Portuguese.PackageBundleName=Coleção de pacotes MejiroGetUI
 Portuguese.InvalidInstallPath=Existe um caráter inválido no local de instalação selecionado. O local de instalação não pode conter caracteres especiais. Introduza um caminho válido para continuar, como %1
 Portuguese.RemovingOldIcons=A remover ícones antigos...
 
@@ -229,7 +229,7 @@ Russian.PortInst=Выполнить переносную установку
 Russian.RegInst=Выполнить обычную установку
 Russian.RegStartMmenuIcon=Создать ярлык в меню «Пуск»
 Russian.RegDesktopIcon=Создать ярлык на рабочем столе
-Russian.PackageBundleName=Коллекция пакетов UniGetUI
+Russian.PackageBundleName=Коллекция пакетов MejiroGetUI
 Russian.InvalidInstallPath=В выбранном месте установки содержится недопустимый символ. Путь установки не может содержать специальные символы. Введите допустимый путь, чтобы продолжить, например %1
 Russian.RemovingOldIcons=Удаление старых значков...
 
@@ -240,7 +240,7 @@ Slovenian.PortInst=Izvedite prenosno namestitev
 Slovenian.RegInst=Izvedite običajno namestitev
 Slovenian.RegStartMmenuIcon=Ustvarite bližnjico v meniju Start
 Slovenian.RegDesktopIcon=Ustvarite bližnjico na namizju
-Slovenian.PackageBundleName=Zbirka paketov UniGetUI
+Slovenian.PackageBundleName=Zbirka paketov MejiroGetUI
 Slovenian.InvalidInstallPath=Na izbrani lokaciji namestitve je neveljaven znak. Lokacija namestitve ne sme vsebovati posebnih znakov. Vnesite veljavno pot za nadaljevanje, na primer %1
 Slovenian.RemovingOldIcons=Odstranjevanje starih ikon...
 
@@ -251,7 +251,7 @@ Spanish.PortInst=Realizar una instalación portátil
 Spanish.RegInst=Realizar una instalación regular
 Spanish.RegStartMmenuIcon=Crear un acceso directo en el menú Inicio
 Spanish.RegDesktopIcon=Crear un atajo en el escritorio
-Spanish.PackageBundleName=Coleción de paquetes del UniGetUI
+Spanish.PackageBundleName=Coleción de paquetes del MejiroGetUI
 Spanish.InvalidInstallPath=Hay un carácter no válido en la ubicación de instalación seleccionada. La ubicación de instalación no puede contener caracteres especiales. Introduzca una ruta válida para continuar, como %1
 Spanish.RemovingOldIcons=Eliminando iconos antiguos...
 
@@ -262,7 +262,7 @@ Turkish.PortInst=Taşınabilir bir kurulum gerçekleştirin
 Turkish.RegInst=Normal bir kurulum gerçekleştir
 Turkish.RegStartMmenuIcon=Başlat menüsünde bir kısayol oluştur
 Turkish.RegDesktopIcon=Masaüstünde bir kısayol oluştur
-Turkish.PackageBundleName=UniGetUI paketlerinin toplanması
+Turkish.PackageBundleName=MejiroGetUI paketlerinin toplanması
 Turkish.InvalidInstallPath=Seçilen yükleme konumunda geçersiz bir karakter var. Yükleme konumu özel karakterler içeremez. Devam etmek için geçerli bir yol girin, örneğin %1
 Turkish.RemovingOldIcons=Eski simgeler kaldırılıyor...
 
@@ -273,6 +273,6 @@ Ukrainian.PortInst=Виконати переносне встановлення
 Ukrainian.RegInst=Виконайте звичайну установку
 Ukrainian.RegStartMmenuIcon=Створити ярлик у меню «Пуск».
 Ukrainian.RegDesktopIcon=Створити ярлик на робочому столі
-Ukrainian.PackageBundleName=Колекція пакетів UniGetUI
+Ukrainian.PackageBundleName=Колекція пакетів MejiroGetUI
 Ukrainian.InvalidInstallPath=У вибраному місці встановлення міститься неприпустимий символ. Шлях встановлення не може містити спеціальні символи. Введіть допустимий шлях, щоб продовжити, наприклад %1
 Ukrainian.RemovingOldIcons=Видалення старих значків...

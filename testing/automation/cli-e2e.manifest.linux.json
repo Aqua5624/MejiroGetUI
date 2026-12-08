@@ -2,8 +2,8 @@
   "name": "linux-headless-ipc",
   "daemon": {
     "kind": "avalonia-dll",
-    "project": "UniGetUI.Avalonia\\UniGetUI.Avalonia.csproj",
-    "assemblyName": "UniGetUI"
+    "project": "MejiroGetUI.Avalonia\\MejiroGetUI.Avalonia.csproj",
+    "assemblyName": "MejiroGetUI"
   },
   "transport": {
     "kind": "named-pipe",

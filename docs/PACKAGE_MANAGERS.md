@@ -1,8 +1,8 @@
 # Setting up package managers
 
-UniGetUI is a front end: it drives package managers that are already installed on the computer,
+MejiroGetUI is a front end: it drives package managers that are already installed on the computer,
 and apart from Scoop it does not install them for you. This page explains, for each one, what to
-install, how UniGetUI finds it, and how to check that it works.
+install, how MejiroGetUI finds it, and how to check that it works.
 
 Each manager has its own page, opened from **Package Managers** in the sidebar or from
 **Settings > Package manager preferences**. When a manager is not ready, the status card at the top
@@ -10,29 +10,29 @@ of that page links to its section of this guide. When the manager is also not in
 shows the install command from its section, where there is a one-line one (Scoop has its own
 **Install Scoop** button instead), with **Open in a terminal**: that copies the command to the
 clipboard and opens a terminal with it already typed (Windows PowerShell on Windows, Terminal on
-macOS, the first terminal emulator UniGetUI finds on Linux).
+macOS, the first terminal emulator MejiroGetUI finds on Linux).
 
 ## Before you start
 
-- **A manager that is missing the first time UniGetUI checks for it is turned off.** After
-  installing it, open its page and turn on **Enable {manager}**: UniGetUI looks for it again
+- **A manager that is missing the first time MejiroGetUI checks for it is turned off.** After
+  installing it, open its page and turn on **Enable {manager}**: MejiroGetUI looks for it again
   straight away. A manager that was found before and has since been removed stays on, and its page
   reports that it was not found.
-- **PATH on Windows.** UniGetUI finds most managers by searching `PATH`. On Windows it reads the
+- **PATH on Windows.** MejiroGetUI finds most managers by searching `PATH`. On Windows it reads the
   user and system `PATH` from the registry each time it searches (user entries first), so a manager
-  installed while UniGetUI is open is found when you turn on **Enable {manager}**, without a restart.
-- **PATH on macOS.** At startup, UniGetUI replaces its `PATH` with the one a zsh login shell reports
+  installed while MejiroGetUI is open is found when you turn on **Enable {manager}**, without a restart.
+- **PATH on macOS.** At startup, MejiroGetUI replaces its `PATH` with the one a zsh login shell reports
   (`zsh -l -c "printenv PATH"`). That shell reads `~/.zshenv`, `~/.zprofile` and `~/.zlogin`, but not
   `~/.zshrc`, so a folder added to `PATH` only in `~/.zshrc`, or only in another shell's profile, is
-  not seen. If the shell does not answer within 5 seconds, UniGetUI keeps the `PATH` it was started
-  with. Restart UniGetUI after installing a manager.
-- **PATH on Linux.** UniGetUI uses the `PATH` it was started with. Restart UniGetUI after installing
+  not seen. If the shell does not answer within 5 seconds, MejiroGetUI keeps the `PATH` it was started
+  with. Restart MejiroGetUI after installing a manager.
+- **PATH on Linux.** MejiroGetUI uses the `PATH` it was started with. Restart MejiroGetUI after installing
   a manager.
-- **Extra folders.** For some managers UniGetUI also searches fixed folders that are often missing
+- **Extra folders.** For some managers MejiroGetUI also searches fixed folders that are often missing
   from `PATH`; each section below lists them.
 - **Install commands.** The Windows commands below use WinGet, and most macOS ones use Homebrew.
-  UniGetUI can run without the system WinGet (it falls back to its bundled Pinget), so `winget`
-  may be missing even though UniGetUI works; see [WinGet](#winget) to get it back, or use the
+  MejiroGetUI can run without the system WinGet (it falls back to its bundled Pinget), so `winget`
+  may be missing even though MejiroGetUI works; see [WinGet](#winget) to get it back, or use the
   direct download linked beside each command. Without Homebrew, see [Homebrew](#homebrew) or the same
   links. The status card only offers a command when it can find the program that runs it.
 - **Picking the executable yourself.** Each manager's page lists the executables it found. Choosing
@@ -40,9 +40,9 @@ macOS, the first terminal emulator UniGetUI finds on Linux).
   turn on **Allow changing the paths for package manager executables** under **Settings >
   Administrator rights and other dangerous settings**.
 - **When a manager still is not detected.** Each section ends with a command to run in a terminal.
-  If that command works but UniGetUI still reports the manager as missing, open **More > UniGetUI
+  If that command works but MejiroGetUI still reports the manager as missing, open **More > MejiroGetUI
   Log** in the sidebar: it records whether each manager was found and the errors raised while
-  starting it. **View {manager} logs**, on the manager's page, shows the commands UniGetUI ran with
+  starting it. **View {manager} logs**, on the manager's page, shows the commands MejiroGetUI ran with
   that manager and their output.
 
 | Manager | Windows | macOS | Linux |
@@ -67,8 +67,8 @@ manager: see [WINDOWS_INSTALLER_FEEDS.md](WINDOWS_INSTALLER_FEEDS.md) and [PKG_F
 ## WinGet
 
 **Nothing to install.** WinGet is part of App Installer, which Windows 11 and current versions of
-Windows 10 include and which the Microsoft Store keeps up to date. UniGetUI uses the system WinGet
-when it is found and works; otherwise it uses Pinget, a WinGet client that ships with UniGetUI. On
+Windows 10 include and which the Microsoft Store keeps up to date. MejiroGetUI uses the system WinGet
+when it is found and works; otherwise it uses Pinget, a WinGet client that ships with MejiroGetUI. On
 the WinGet page, **WinGet command-line tool** chooses between them.
 
 If WinGet lists no packages, try **Reset WinGet** on its page. To repair the system copy, update
@@ -80,7 +80,7 @@ Check: `winget --version`
 
 On the Scoop page, turn on **Enable Scoop**, then use **Install Scoop**. It sets the PowerShell
 execution policy to `RemoteSigned` for your user, installs Scoop, `scoop-search`, and Git if Git is
-missing, then restarts UniGetUI.
+missing, then restarts MejiroGetUI.
 
 To install Scoop yourself instead, run this in a PowerShell window that is **not** elevated (Scoop's
 installer refuses to run as administrator unless told to):
@@ -89,18 +89,18 @@ installer refuses to run as administrator unless told to):
 Invoke-RestMethod -Uri https://get.scoop.sh | Invoke-Expression
 ```
 
-UniGetUI also needs `scoop-search` and Git. When Scoop is found but either one is missing, UniGetUI
+MejiroGetUI also needs `scoop-search` and Git. When Scoop is found but either one is missing, MejiroGetUI
 offers to install it when it starts, with `scoop install main/scoop-search` or
 `scoop install main/git`, unless you chose not to be asked again.
 
-UniGetUI finds `scoop.ps1` on `PATH` and runs it with PowerShell 7 when `pwsh.exe` is on `PATH`,
+MejiroGetUI finds `scoop.ps1` on `PATH` and runs it with PowerShell 7 when `pwsh.exe` is on `PATH`,
 or with Windows PowerShell otherwise.
 
 Check: `scoop --version`
 
 ## Chocolatey
 
-UniGetUI no longer ships a copy of Chocolatey; install it once:
+MejiroGetUI no longer ships a copy of Chocolatey; install it once:
 
 ```powershell
 winget install --exact --id Chocolatey.Chocolatey
@@ -108,13 +108,13 @@ winget install --exact --id Chocolatey.Chocolatey
 
 Without WinGet, follow <https://chocolatey.org/install>.
 
-UniGetUI looks for `C:\ProgramData\chocolatey\bin\choco.exe` first, then `choco.exe` on `PATH`.
+MejiroGetUI looks for `C:\ProgramData\chocolatey\bin\choco.exe` first, then `choco.exe` on `PATH`.
 
 Check: `choco --version`
 
 ## PowerShell 5.x
 
-**Nothing to install.** UniGetUI uses Windows PowerShell (`powershell.exe` on `PATH`, else
+**Nothing to install.** MejiroGetUI uses Windows PowerShell (`powershell.exe` on `PATH`, else
 `%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe`) and manages modules from the
 PowerShell Gallery through PowerShellGet (`Install-Module`, `Get-InstalledModule`).
 
@@ -135,7 +135,7 @@ Install PowerShell 7:
 - **Linux:** follow Microsoft's instructions for your distribution:
   <https://learn.microsoft.com/powershell/scripting/install/installing-powershell-on-linux>
 
-UniGetUI finds `pwsh` on `PATH` and manages modules through PSResourceGet (`Install-PSResource`,
+MejiroGetUI finds `pwsh` on `PATH` and manages modules through PSResourceGet (`Install-PSResource`,
 `Get-InstalledPSResource`), which PowerShell 7.4 and later include.
 
 Check: `pwsh -NoProfile -Version`
@@ -149,16 +149,16 @@ Install Python, which includes pip:
 - **macOS:** `brew install python`, or download it from <https://www.python.org/downloads/macos/>
 - **Linux:** use your distribution's packages, for example `python3-pip` on Ubuntu.
 
-UniGetUI always runs `python -m pip` with the Python it selects. On Windows it looks for `python`
+MejiroGetUI always runs `python -m pip` with the Python it selects. On Windows it looks for `python`
 on `PATH`, then for Pythons installed in Program Files, `%LOCALAPPDATA%\Programs\Python` and the
 Python install manager's `%LOCALAPPDATA%\Python`. On macOS and Linux it looks for `python3`, then
 `python`, on `PATH`. If typing `python` in a Windows terminal opens the Microsoft Store or reports
-that the command is not found, UniGetUI ranks that alias below any installed Python. Python's
+that the command is not found, MejiroGetUI ranks that alias below any installed Python. Python's
 documentation covers this case: open Start, search for **Manage app execution aliases**, and check
 the Python entries there (<https://docs.python.org/3/using/windows.html>).
 
 Virtual environments, conda environments and embedded Pythons usually belong to another app, so
-UniGetUI does not manage them unless you check them under **Python environments** in the Pip
+MejiroGetUI does not manage them unless you check them under **Python environments** in the Pip
 settings. Checking one that is not managed by default requires the administrator setting that
 allows changing package manager executables.
 
@@ -173,9 +173,9 @@ Install Node.js, which includes npm:
 - **Windows or macOS without WinGet or Homebrew:** download it from <https://nodejs.org/en/download>
 - **Linux:** use your distribution's packages, or [nvm](https://github.com/nvm-sh/nvm).
 
-On Windows, UniGetUI finds `npm.cmd` on `PATH` and runs npm through Windows PowerShell.
+On Windows, MejiroGetUI finds `npm.cmd` on `PATH` and runs npm through Windows PowerShell.
 
-On macOS and Linux, UniGetUI uses `npm` on `PATH` first. It also finds npm versions installed by nvm
+On macOS and Linux, MejiroGetUI uses `npm` on `PATH` first. It also finds npm versions installed by nvm
 (under `$NVM_DIR/versions/node/`, or `~/.nvm/versions/node/` when `NVM_DIR` is not set), so they
 work even when nvm only sets up `PATH` in `~/.zshrc`. Among those, it prefers nvm's `default`
 version, then the newest one.
@@ -188,7 +188,7 @@ Check: `npm --version`
 - **macOS:** `brew install oven-sh/bun/bun`
 - **Linux, or without WinGet or Homebrew:** follow <https://bun.sh/docs/installation>
 
-UniGetUI finds `bun` on `PATH` (on Windows, `bun.exe`, or the `bun.cmd` wrapper). It searches no
+MejiroGetUI finds `bun` on `PATH` (on Windows, `bun.exe`, or the `bun.cmd` wrapper). It searches no
 other folder, so the folder Bun is installed in must be on `PATH`.
 
 Check: `bun --version`
@@ -203,7 +203,7 @@ Check: `bun --version`
   <https://dotnet.microsoft.com/download>
 - **Linux:** follow <https://learn.microsoft.com/dotnet/core/install/linux>
 
-UniGetUI finds `dotnet` on `PATH`, and treats .NET Tool as missing when `dotnet tool -h` exits with
+MejiroGetUI finds `dotnet` on `PATH`, and treats .NET Tool as missing when `dotnet tool -h` exits with
 an error.
 
 Check: `dotnet tool list --global`
@@ -215,10 +215,10 @@ Install Rust through rustup:
 - **Windows:** `winget install --exact --id Rustlang.Rustup`
 - **macOS, Linux, or Windows without WinGet:** follow <https://rustup.rs>
 
-No Cargo extensions are needed. Older versions of UniGetUI also required `cargo-update` and
+No Cargo extensions are needed. Older versions of MejiroGetUI also required `cargo-update` and
 `cargo-binstall`; current versions search, install and update crates without them.
 
-When UniGetUI installs or updates a crate, it downloads a verified prebuilt binary when the crate
+When MejiroGetUI installs or updates a crate, it downloads a verified prebuilt binary when the crate
 publishes one for your platform. Otherwise it builds the crate with `cargo install --locked`, and it
 always builds when the operation runs as administrator, uses custom Cargo arguments or build
 settings, or comes from a source other than crates.io. Building needs a working linker and any
@@ -226,7 +226,7 @@ native libraries the crate uses; on Windows, Rust's default toolchain gets its l
 Studio or the Visual Studio Build Tools
 (<https://rust-lang.github.io/rustup/installation/windows-msvc.html>).
 
-UniGetUI finds `cargo` on `PATH`, and also in `$CARGO_HOME/bin` (or `~/.cargo/bin` when
+MejiroGetUI finds `cargo` on `PATH`, and also in `$CARGO_HOME/bin` (or `~/.cargo/bin` when
 `CARGO_HOME` is not set), so it works before a new terminal or session has picked up rustup's
 `PATH` change.
 
@@ -241,17 +241,17 @@ git clone https://github.com/microsoft/vcpkg
 ```
 
 Then run `bootstrap-vcpkg.bat` (Windows) or `bootstrap-vcpkg.sh` (macOS, Linux) inside the clone.
-After that, UniGetUI re-runs the bootstrap script itself each time it loads vcpkg.
+After that, MejiroGetUI re-runs the bootstrap script itself each time it loads vcpkg.
 
-UniGetUI needs to know where that folder is. It uses the first of these that is set, and does not
+MejiroGetUI needs to know where that folder is. It uses the first of these that is set, and does not
 move on to the next one when a value is wrong:
 
 1. The folder chosen with **Change vcpkg root location** on the vcpkg page.
 2. The `VCPKG_ROOT` environment variable.
 3. A `vcpkg` on `PATH` whose folder contains a `triplets` folder.
 
-UniGetUI also needs Git to refresh vcpkg's package list. When vcpkg is set up but Git is not on
-`PATH`, UniGetUI offers to install Git when it starts, unless you chose not to be asked again: with
+MejiroGetUI also needs Git to refresh vcpkg's package list. When vcpkg is set up but Git is not on
+`PATH`, MejiroGetUI offers to install Git when it starts, unless you chose not to be asked again: with
 WinGet on Windows, with Homebrew (or the Xcode command-line tools when Homebrew is absent) on macOS,
 and on Linux with the first of `apt-get`, `dnf`, `pacman` or `zypper` it finds.
 
@@ -265,30 +265,30 @@ Install it from <https://brew.sh>:
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 ```
 
-UniGetUI finds `brew` on `PATH`, and also in `/opt/homebrew/bin`, `/usr/local/bin` and
-`/home/linuxbrew/.linuxbrew/bin`. UniGetUI offers casks on macOS only.
+MejiroGetUI finds `brew` on `PATH`, and also in `/opt/homebrew/bin`, `/usr/local/bin` and
+`/home/linuxbrew/.linuxbrew/bin`. MejiroGetUI offers casks on macOS only.
 
 Searches, package details and operations explicitly distinguish formulae from casks, including
 when both have the same name. Updates reported with a tap-qualified name (`owner/tap/name`) are
 matched to the short name Homebrew uses in its installed-package list.
-If macOS denies a cask operation with a permission error, allow UniGetUI under **System Settings >
-Privacy & Security > App Management**, then retry. UniGetUI points this out in the operation error.
+If macOS denies a cask operation with a permission error, allow MejiroGetUI under **System Settings >
+Privacy & Security > App Management**, then retry. MejiroGetUI points this out in the operation error.
 
-Some casks run `sudo` to change or remove apps and files Homebrew cannot write. On macOS, UniGetUI
+Some casks run `sudo` to change or remove apps and files Homebrew cannot write. On macOS, MejiroGetUI
 gives foreground operations a package-named password dialog for this (through `SUDO_ASKPASS`,
 unless one is already set), so enter the password you sign in with when it appears; it gives up
-after five minutes. The dialog passes the password straight to `sudo`, and UniGetUI does not keep
+after five minutes. The dialog passes the password straight to `sudo`, and MejiroGetUI does not keep
 it. Background updates do not open a password dialog. When **Prohibit any kind of elevation** is
 on, no dialog is offered and those operations fail. The operation error says why `sudo` failed:
 no password entered, a wrong password, an account that is not an administrator, or elevation
 prohibited.
 
-When you update several Homebrew packages together, UniGetUI passes compatible packages to one
+When you update several Homebrew packages together, MejiroGetUI passes compatible packages to one
 `brew upgrade` invocation, so `sudo` can normally reuse its short-lived authorization between
 packages. Only updates without package-specific pre/post commands, process-kill hooks, or
 reinstall requirements are batched; formulae, casks and packages with different custom update
 arguments use separate invocations. Packages join only after their pre-operation checks pass.
-If a batch command partially fails, UniGetUI checks which packages remain outdated before
+If a batch command partially fails, MejiroGetUI checks which packages remain outdated before
 reporting per-package results. A cancellation before the shared command starts excludes that
 package, and canceling one active package does not stop the others. If Homebrew has already begun
 the shared command, it may still update a package whose individual operation was canceled; the
@@ -299,7 +299,7 @@ Check: `brew --version`
 
 ## Linux distributions
 
-UniGetUI decides which Linux package managers to offer from the `ID` and `ID_LIKE` lines of
+MejiroGetUI decides which Linux package managers to offer from the `ID` and `ID_LIKE` lines of
 `/etc/os-release`, so a derivative counts as the distribution it names there. If the file cannot be
 read, all of them are offered.
 
@@ -313,13 +313,13 @@ read, all of them are offered.
 ## Apt
 
 Apt is the package manager of Debian, Ubuntu and their derivatives; there is nothing to install.
-UniGetUI finds `apt` on `PATH`, in `/usr/bin` or in `/usr/local/bin`.
+MejiroGetUI finds `apt` on `PATH`, in `/usr/bin` or in `/usr/local/bin`.
 
 Check: `apt --version`
 
 ## Dnf
 
-Dnf is the package manager of Fedora, RHEL and CentOS; there is nothing to install. UniGetUI looks
+Dnf is the package manager of Fedora, RHEL and CentOS; there is nothing to install. MejiroGetUI looks
 for `dnf5` on `PATH` first, then `dnf` on `PATH`, then in `/usr/bin` and `/usr/local/bin`.
 
 Check: `dnf --version`
@@ -327,13 +327,13 @@ Check: `dnf --version`
 ## Pacman
 
 Pacman is the package manager of Arch Linux and its derivatives; there is nothing to install.
-UniGetUI finds `pacman` on `PATH`, in `/usr/bin` or in `/usr/local/bin`.
+MejiroGetUI finds `pacman` on `PATH`, in `/usr/bin` or in `/usr/local/bin`.
 
 Check: `pacman -Q pacman`
 
 ## AUR
 
-UniGetUI reaches the [Arch User Repository](https://aur.archlinux.org/) through an AUR helper:
+MejiroGetUI reaches the [Arch User Repository](https://aur.archlinux.org/) through an AUR helper:
 `paru` or `yay`, whichever it finds first on `PATH`, in `/usr/bin` or in `/usr/local/bin` (paru is
 preferred when both are present; pick the other one under the manager's executable settings).
 Neither is in the official repositories; install one from the AUR itself following
@@ -348,16 +348,16 @@ libalpm update, until the helper is rebuilt). Development packages that paru rep
 `latest-commit` are not offered as updates.
 
 Packages are built as your user, never as root, because `makepkg` refuses to run as root; the
-helper calls UniGetUI's own `sudo` (with its graphical askpass) or `pkexec` only to install the
-built package. For the same reason the AUR manager is unavailable while UniGetUI itself runs as
+helper calls MejiroGetUI's own `sudo` (with its graphical askpass) or `pkexec` only to install the
+built package. For the same reason the AUR manager is unavailable while MejiroGetUI itself runs as
 root, and "Run as administrator" is ignored for AUR packages. Because the helper asks for those
-rights itself, AUR operations are refused while elevation is prohibited in UniGetUI's settings.
+rights itself, AUR operations are refused while elevation is prohibited in MejiroGetUI's settings.
 yay's sudo loop is always turned off, since it runs `sudo -v` without the askpass flag and would
 wait forever for a terminal; paru's is turned off only for an elevator other than sudo, since it
-passes the flags along. UniGetUI passes its own `--sudoflags`, which replaces any `sudoflags` saved
+passes the flags along. MejiroGetUI passes its own `--sudoflags`, which replaces any `sudoflags` saved
 in yay's configuration; paru can only add to the `SudoFlags` of its `paru.conf`, so a value set
-there still reaches the elevator, which breaks operations when UniGetUI elevates with `pkexec`.
-Commands copied from UniGetUI to run in a terminal leave out these elevation options, so the
+there still reaches the elevator, which breaks operations when MejiroGetUI elevates with `pkexec`.
+Commands copied from MejiroGetUI to run in a terminal leave out these elevation options, so the
 helper prompts through its own `sudo` there. PKGBUILD review is skipped, since
 there is no terminal to show it in. A helper that is neither paru nor yay (judged from its
 `--version` output, then its file name) only gets the options both understand.
@@ -370,13 +370,13 @@ Check: `paru --version` or `yay --version`
 ## Snap
 
 If `snap` is not available, install `snapd` following <https://snapcraft.io/docs/installing-snapd>.
-UniGetUI finds `snap` on `PATH`, in `/usr/bin` or in `/usr/local/bin`.
+MejiroGetUI finds `snap` on `PATH`, in `/usr/bin` or in `/usr/local/bin`.
 
 Check: `snap --version`
 
 ## Flatpak
 
-Install `flatpak` and add Flathub following <https://flathub.org/setup>. UniGetUI finds `flatpak` on
+Install `flatpak` and add Flathub following <https://flathub.org/setup>. MejiroGetUI finds `flatpak` on
 `PATH`, in `/usr/bin` or in `/usr/local/bin`.
 
 Check: `flatpak --version`

@@ -1,7 +1,7 @@
 #!/usr/bin/env pwsh
 <#
 .SYNOPSIS
-    Publishes UniGetUI as a NativeAOT self-contained Windows build.
+    Publishes MejiroGetUI as a NativeAOT self-contained Windows build.
 
 .PARAMETER Configuration
     Build configuration. Default: Release.
@@ -27,7 +27,7 @@ param(
 $ErrorActionPreference = 'Stop'
 
 $RepoRoot = Resolve-Path (Join-Path $PSScriptRoot "..")
-$ProjectPath = Join-Path $RepoRoot "src/UniGetUI.Avalonia/UniGetUI.Avalonia.csproj"
+$ProjectPath = Join-Path $RepoRoot "src/MejiroGetUI.Avalonia/MejiroGetUI.Avalonia.csproj"
 
 if (Test-Path $OutputPath) {
     Remove-Item $OutputPath -Recurse -Force

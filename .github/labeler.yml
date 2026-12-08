@@ -3,42 +3,42 @@ changed-files-labels-limit: 3
 winget:
   - changed-files:
       - any-glob-to-any-file:
-          - src/UniGetUI.PackageEngine.Managers.WinGet/**
+          - src/MejiroGetUI.PackageEngine.Managers.WinGet/**
           - src/WindowsPackageManager.Interop/**
 
 scoop:
   - changed-files:
-      - any-glob-to-any-file: src/UniGetUI.PackageEngine.Managers.Scoop/**
+      - any-glob-to-any-file: src/MejiroGetUI.PackageEngine.Managers.Scoop/**
 
 chocolatey:
   - changed-files:
-      - any-glob-to-any-file: src/UniGetUI.PackageEngine.Managers.Chocolatey/**
+      - any-glob-to-any-file: src/MejiroGetUI.PackageEngine.Managers.Chocolatey/**
 
 pip:
   - changed-files:
-      - any-glob-to-any-file: src/UniGetUI.PackageEngine.Managers.Pip/**
+      - any-glob-to-any-file: src/MejiroGetUI.PackageEngine.Managers.Pip/**
 
 npm:
   - changed-files:
-      - any-glob-to-any-file: src/UniGetUI.PackageEngine.Managers.Npm/**
+      - any-glob-to-any-file: src/MejiroGetUI.PackageEngine.Managers.Npm/**
 
 powershell:
   - changed-files:
       - any-glob-to-any-file:
-          - src/UniGetUI.PackageEngine.Managers.PowerShell/**
-          - src/UniGetUI.PackageEngine.Managers.PowerShell7/**
+          - src/MejiroGetUI.PackageEngine.Managers.PowerShell/**
+          - src/MejiroGetUI.PackageEngine.Managers.PowerShell7/**
 
 cargo:
   - changed-files:
-      - any-glob-to-any-file: src/UniGetUI.PackageEngine.Managers.Cargo/**
+      - any-glob-to-any-file: src/MejiroGetUI.PackageEngine.Managers.Cargo/**
 
 dotnet-tool:
   - changed-files:
-      - any-glob-to-any-file: src/UniGetUI.PackageEngine.Managers.Dotnet/**
+      - any-glob-to-any-file: src/MejiroGetUI.PackageEngine.Managers.Dotnet/**
 
 vcpkg:
   - changed-files:
-      - any-glob-to-any-file: src/UniGetUI.PackageEngine.Managers.Vcpkg/**
+      - any-glob-to-any-file: src/MejiroGetUI.PackageEngine.Managers.Vcpkg/**
 
 translations:
   - changed-files:
@@ -48,4 +48,4 @@ translations:
 
 appearance:
   - changed-files:
-      - any-glob-to-any-file: src/UniGetUI.Avalonia/Assets/Styles/**
+      - any-glob-to-any-file: src/MejiroGetUI.Avalonia/Assets/Styles/**

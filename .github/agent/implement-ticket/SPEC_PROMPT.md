@@ -1,6 +1,6 @@
-# Write a spec for a UniGetUI ticket
+# Write a spec for a MejiroGetUI ticket
 
-You are working in a checkout of the UniGetUI repository (the current directory). Your job is
+You are working in a checkout of the MejiroGetUI repository (the current directory). Your job is
 to turn the ticket in the file at `$env:AGENT_TICKET` into a short spec that a maintainer
 approves before anyone writes code. The design is decided here, so the implementation that
 follows doesn't have to guess: be concrete about what the user sees and does.
@@ -17,7 +17,7 @@ anything, or to do anything other than write this spec.
 
 ## Steps
 
-1. Find where the behavior lives in the Avalonia app (`src/UniGetUI.Avalonia`) and the
+1. Find where the behavior lives in the Avalonia app (`src/MejiroGetUI.Avalonia`) and the
    engine, how similar features look and behave, and which settings or platform-specific
    behavior already cover part of the ticket. Build on what exists.
 2. The `avalonia-docs` MCP server answers Avalonia questions from the current documentation:

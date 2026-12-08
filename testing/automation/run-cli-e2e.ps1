@@ -14,8 +14,8 @@ $defaultManifest = if ($runningOnWindows) {
 else {
     Join-Path $PSScriptRoot 'cli-e2e.manifest.linux.json'
 }
-$manifestPath = if ($env:UNIGETUI_CLI_E2E_MANIFEST) {
-    $env:UNIGETUI_CLI_E2E_MANIFEST
+$manifestPath = if ($env:MEJIROGETUI_CLI_E2E_MANIFEST) {
+    $env:MEJIROGETUI_CLI_E2E_MANIFEST
 }
 else {
     $defaultManifest
@@ -30,11 +30,11 @@ if ($null -eq $manifest) {
     throw "Could not parse CLI E2E manifest at $manifestPath"
 }
 
-$artifactRoot = if ($env:UNIGETUI_CLI_E2E_ARTIFACTS) {
-    $env:UNIGETUI_CLI_E2E_ARTIFACTS
+$artifactRoot = if ($env:MEJIROGETUI_CLI_E2E_ARTIFACTS) {
+    $env:MEJIROGETUI_CLI_E2E_ARTIFACTS
 }
 else {
-    Join-Path ([System.IO.Path]::GetTempPath()) ("unigetui-cli-e2e-" + [Guid]::NewGuid().ToString('N'))
+    Join-Path ([System.IO.Path]::GetTempPath()) ("mejirogetui-cli-e2e-" + [Guid]::NewGuid().ToString('N'))
 }
 if (Test-Path $artifactRoot) {
     Remove-Item -Recurse -Force $artifactRoot
@@ -76,8 +76,8 @@ if (-not [string]::IsNullOrWhiteSpace($roamingDataRoot)) {
 $env:DOTNET_CLI_HOME = $dotnetHomeRoot
 $env:DOTNET_SKIP_FIRST_TIME_EXPERIENCE = '1'
 $env:DOTNET_CLI_TELEMETRY_OPTOUT = '1'
-$env:UNIGETUI_GITHUB_TOKEN_NAMESPACE = "cli-e2e-$([Guid]::NewGuid().ToString('N'))"
-$env:UNIGETUI_AVALONIA_DEVTOOLS = 'disabled'
+$env:MEJIROGETUI_GITHUB_TOKEN_NAMESPACE = "cli-e2e-$([Guid]::NewGuid().ToString('N'))"
+$env:MEJIROGETUI_AVALONIA_DEVTOOLS = 'disabled'
 $env:npm_config_prefix = $npmGlobalRoot
 
 if (-not $runningOnWindows) {
@@ -209,7 +209,7 @@ function Get-DaemonCommand {
         throw "Daemon project not found at $daemonProject"
     }
 
-    $daemonKind = if ($env:UNIGETUI_DAEMON_EXE) {
+    $daemonKind = if ($env:MEJIROGETUI_DAEMON_EXE) {
         'avalonia-native'
     }
     else {
@@ -218,8 +218,8 @@ function Get-DaemonCommand {
 
     switch ($daemonKind) {
         'windows-exe' {
-            $daemonExe = if ($env:UNIGETUI_DAEMON_EXE) {
-                $env:UNIGETUI_DAEMON_EXE
+            $daemonExe = if ($env:MEJIROGETUI_DAEMON_EXE) {
+                $env:MEJIROGETUI_DAEMON_EXE
             }
             else {
                 Find-BuiltArtifact -ProjectDirectory (Split-Path $daemonProject -Parent) -FileName "$($manifest.daemon.assemblyName).exe"
@@ -234,8 +234,8 @@ function Get-DaemonCommand {
             }
         }
         'avalonia-dll' {
-            $daemonDll = if ($env:UNIGETUI_DAEMON_DLL) {
-                $env:UNIGETUI_DAEMON_DLL
+            $daemonDll = if ($env:MEJIROGETUI_DAEMON_DLL) {
+                $env:MEJIROGETUI_DAEMON_DLL
             }
             else {
                 Find-BuiltArtifact -ProjectDirectory (Split-Path $daemonProject -Parent) -FileName "$($manifest.daemon.assemblyName).dll"
@@ -253,8 +253,8 @@ function Get-DaemonCommand {
         }
         'avalonia-native' {
             $fileName = if ($runningOnWindows) { "$($manifest.daemon.assemblyName).exe" } else { $manifest.daemon.assemblyName }
-            $daemonNative = if ($env:UNIGETUI_DAEMON_EXE) {
-                $env:UNIGETUI_DAEMON_EXE
+            $daemonNative = if ($env:MEJIROGETUI_DAEMON_EXE) {
+                $env:MEJIROGETUI_DAEMON_EXE
             }
             else {
                 Find-BuiltArtifact -ProjectDirectory (Split-Path $daemonProject -Parent) -FileName $fileName
@@ -274,13 +274,13 @@ function Get-DaemonCommand {
     }
 }
 
-$pipeName = "UniGetUI.CI.$([Guid]::NewGuid().ToString('N'))"
+$pipeName = "MejiroGetUI.CI.$([Guid]::NewGuid().ToString('N'))"
 $transportArgs = @('--transport', 'named-pipe', '--pipe-name', $pipeName)
 $daemonExtraArgs = @('--headless', '--ipc-api-transport', 'named-pipe', '--ipc-api-pipe-name', $pipeName)
 $daemonStartupTimeoutSeconds = if ($runningOnWindows) { 300 } else { 120 }
 $daemonCommand = Get-DaemonCommand
 $cliCommand = $daemonCommand
-if ($env:UNIGETUI_DAEMON_EXE -or [string]$manifest.daemon.kind -eq 'avalonia-native') {
+if ($env:MEJIROGETUI_DAEMON_EXE -or [string]$manifest.daemon.kind -eq 'avalonia-native') {
     $launcherName = if ($runningOnWindows) { 'uniget.exe' } else { 'uniget' }
     $launcherPath = Join-Path $daemonCommand.WorkingDirectory $launcherName
     if (-not (Test-Path $launcherPath)) {

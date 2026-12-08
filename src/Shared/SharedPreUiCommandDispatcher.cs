@@ -1,11 +1,11 @@
 using Microsoft.Win32;
-using UniGetUI.Core.Logging;
-using UniGetUI.Core.SettingsEngine;
-using UniGetUI.Core.SettingsEngine.SecureSettings;
-using UniGetUI.Core.Tools;
-using UniGetUI.Interface;
+using MejiroGetUI.Core.Logging;
+using MejiroGetUI.Core.SettingsEngine;
+using MejiroGetUI.Core.SettingsEngine.SecureSettings;
+using MejiroGetUI.Core.Tools;
+using MejiroGetUI.Interface;
 
-namespace UniGetUI.Shared;
+namespace MejiroGetUI.Shared;
 
 internal readonly record struct SharedPreUiCommandExitCodes(
     int Success,
@@ -41,9 +41,9 @@ internal static class SharedPreUiCommandDispatcher
     internal const string EnableSecureSettingArgument = "--enable-secure-setting";
     internal const string DisableSecureSettingArgument = "--disable-secure-setting";
     internal const string DeleteShortcutsArgument = ShortcutFileRemover.CliArgument;
-    internal const string MigrateWingetUIToUniGetUIArgument = "--migrate-wingetui-to-unigetui";
+    internal const string MigrateWingetUIToMejiroGetUIArgument = "--migrate-wingetui-to-mejirogetui";
     internal const string UninstallWingetUIArgument = "--uninstall-wingetui";
-    internal const string UninstallUniGetUIArgument = "--uninstall-unigetui";
+    internal const string UninstallMejiroGetUIArgument = "--uninstall-mejirogetui";
     internal const string RegisterAutostartArgument = "--register-autostart";
     internal const string AutostartRunSubKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
     internal const string AutostartValueName = "WingetUI";
@@ -51,7 +51,7 @@ internal static class SharedPreUiCommandDispatcher
     private const string EnableSecureSettingForUserArgument = SecureSettings.Args.ENABLE_FOR_USER;
     private const string DisableSecureSettingForUserArgument = SecureSettings.Args.DISABLE_FOR_USER;
 
-    internal const string ProtocolLaunchScheme = "unigetui:";
+    internal const string ProtocolLaunchScheme = "mejirogetui:";
 
     public static string[] IgnoreArgumentsInjectedIntoProtocolLaunch(string[] args)
     {
@@ -130,9 +130,9 @@ internal static class SharedPreUiCommandDispatcher
             return DeleteShortcuts(args, exitCodes);
         }
 
-        if (args.Contains(MigrateWingetUIToUniGetUIArgument))
+        if (args.Contains(MigrateWingetUIToMejiroGetUIArgument))
         {
-            return MigrateWingetUIToUniGetUI();
+            return MigrateWingetUIToMejiroGetUI();
         }
 
         if (args.Contains(RegisterAutostartArgument))
@@ -140,7 +140,7 @@ internal static class SharedPreUiCommandDispatcher
             return RegisterAutostart(exitCodes);
         }
 
-        if (args.Contains(UninstallWingetUIArgument) || args.Contains(UninstallUniGetUIArgument))
+        if (args.Contains(UninstallWingetUIArgument) || args.Contains(UninstallMejiroGetUIArgument))
         {
             return exitCodes.Success;
         }
@@ -392,7 +392,7 @@ internal static class SharedPreUiCommandDispatcher
         }
     }
 
-    public static int MigrateWingetUIToUniGetUI()
+    public static int MigrateWingetUIToMejiroGetUI()
     {
         string desktop = Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory);
         string commonDesktop = Environment.GetFolderPath(
@@ -428,15 +428,15 @@ internal static class SharedPreUiCommandDispatcher
                     {
                         "WingetUI.lnk",
                         "WingetUI .lnk",
-                        "UniGetUI (formerly WingetUI) .lnk",
-                        "UniGetUI (formerly WingetUI).lnk",
+                        "MejiroGetUI (formerly WingetUI) .lnk",
+                        "MejiroGetUI (formerly WingetUI).lnk",
                     }
                 )
                 {
                     try
                     {
                         string oldFile = Path.Join(path, oldWingetUIIcon);
-                        string newFile = Path.Join(destination, "UniGetUI.lnk");
+                        string newFile = Path.Join(destination, "MejiroGetUI.lnk");
                         if (!File.Exists(oldFile))
                         {
                             continue;
