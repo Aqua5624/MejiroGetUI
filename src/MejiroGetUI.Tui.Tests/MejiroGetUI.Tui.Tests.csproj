@@ -6,6 +6,12 @@
         <TargetFrameworks />
         <IsPackable>false</IsPackable>
         <IsTestProject>true</IsTestProject>
+        <!-- Referencing the WinUI host app (below) must not run PRI generation
+             in this project; same settings as MejiroGetUI.Tests. -->
+        <AppxGeneratePriEnabled>false</AppxGeneratePriEnabled>
+        <AppxGeneratePrisForPortableLibrariesEnabled>false</AppxGeneratePrisForPortableLibrariesEnabled>
+        <AppxGetPackagePropertiesEnabled>false</AppxGetPackagePropertiesEnabled>
+        <IncludeProjectPriFile>false</IncludeProjectPriFile>
     </PropertyGroup>
 
     <ItemGroup>
@@ -28,12 +34,12 @@
     </ItemGroup>
 
     <ItemGroup>
-        <!-- Upstream, these references arrived transitively through the host
-             app project. Referencing the WinUI app drags the Windows App SDK
-             PRI-generation targets into this build (MSB4062 on the CI runner),
-             so reference the Tui project directly instead; its own project
-             references cover the Core/PackageEngine surface the tests use. -->
-        <ProjectReference Include="..\MejiroGetUI.Tui\MejiroGetUI.Tui.csproj" />
+        <!-- The tests launch the real host executable (TuiProcessHost looks for
+             MejiroGetUI.exe next to the test assembly) and take their project
+             references transitively through it, as they did through the Avalonia
+             app upstream. The PRI properties above keep the Windows App SDK
+             build targets from failing this non-app project (MSB4062). -->
+        <ProjectReference Include="..\MejiroGetUI\MejiroGetUI.csproj" />
         <PackageReference Include="Consolonia.NUnit" Version="12.0.3.14" />
     </ItemGroup>
 
