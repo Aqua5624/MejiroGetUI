@@ -75,7 +75,7 @@ namespace MejiroGetUI.Interface
             ApplyProxyVariableToProcess();
             _applySubtitleToWindow();
 
-            foreach (var arg in Environment.GetCommandLineArgs())
+            foreach (var arg in CoreData.GetProcessArguments())
             {
                 ParametersToProcess.Enqueue(arg);
             }

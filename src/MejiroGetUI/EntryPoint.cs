@@ -29,29 +29,12 @@ namespace MejiroGetUI
 
                 PersistedEnvironment.Initialize();
 
-                if (SharedPreUiCommandDispatcher.TryHandle(args, SharedPreUiCommandDispatcher.WindowsCliExitCodes) is { } preUiExitCode)
-                {
-                    Environment.ExitCode = preUiExitCode;
-                    return;
-                }
-                else if (IpcCliSyntax.IsIpcCommand(args))
-                {
-                    Environment.ExitCode = CLIHandler.Automation(args);
-                    return;
-                }
-                else if (args.Contains(CLIHandler.HEADLESS))
-                {
-                    Environment.ExitCode = WinUiHeadlessHost.RunAsync(args).GetAwaiter().GetResult();
-                    return;
-                }
-                else if (UpdateInProgressGuard.IsUpdateInProgress())
-                {
-                    // Update is replacing install files; the installer relaunches us when done.
-                    Logger.Warn("An update is replacing install files; aborting UI startup until it completes.");
-                    Environment.ExitCode = 0;
-                    return;
-                }
-                else if (args.Length > 0 && args[0] == "skills")
+                // Command precedence mirrors the Avalonia host: the terminal UI
+                // claims its command before the desktop dispatchers run, because
+                // SharedPreUiCommandDispatcher matches its options anywhere in
+                // the argument list and would otherwise steal the TUI's own
+                // --set-setting-value / --enable-setting / --help handling.
+                if (args.Length > 0 && args[0] == "skills")
                 {
                     WindowsConsoleHost.PrepareCliIO();
                     Environment.ExitCode = SkillsCli.RunAsync(args[1..]).GetAwaiter().GetResult();
@@ -72,6 +55,28 @@ namespace MejiroGetUI
                 {
                     WindowsConsoleHost.PrepareCliIO();
                     Environment.ExitCode = FeedIndexCommand.Run(args[1..], Console.Out, Console.Error, new WinInstallerIndexer());
+                    return;
+                }
+                else if (SharedPreUiCommandDispatcher.TryHandle(args, SharedPreUiCommandDispatcher.WindowsCliExitCodes) is { } preUiExitCode)
+                {
+                    Environment.ExitCode = preUiExitCode;
+                    return;
+                }
+                else if (IpcCliSyntax.IsIpcCommand(args))
+                {
+                    Environment.ExitCode = CLIHandler.Automation(args);
+                    return;
+                }
+                else if (args.Contains(CLIHandler.HEADLESS))
+                {
+                    Environment.ExitCode = WinUiHeadlessHost.RunAsync(args).GetAwaiter().GetResult();
+                    return;
+                }
+                else if (UpdateInProgressGuard.IsUpdateInProgress())
+                {
+                    // Update is replacing install files; the installer relaunches us when done.
+                    Logger.Warn("An update is replacing install files; aborting UI startup until it completes.");
+                    Environment.ExitCode = 0;
                     return;
                 }
                 else
@@ -115,7 +120,7 @@ namespace MejiroGetUI
                 Logger.ImportantInfo($"Runtime: {RuntimeInformation.FrameworkDescription}");
                 Logger.ImportantInfo($"Elevated: {CoreTools.IsAdministrator()}");
                 Logger.ImportantInfo($"Packaged (MSIX): {CoreTools.IsPackagedApp()}");
-                string[] cmdArgs = Environment.GetCommandLineArgs();
+                string[] cmdArgs = CoreData.GetProcessArguments();
                 Logger.ImportantInfo($"Args: {(cmdArgs.Length > 1 ? string.Join(" ", cmdArgs.Skip(1)) : "(none)")}");
 
                 // WinRT single-instance fancy stuff

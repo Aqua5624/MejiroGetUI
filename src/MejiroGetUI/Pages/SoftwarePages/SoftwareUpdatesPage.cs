@@ -400,7 +400,7 @@ namespace MejiroGetUI.Interface.SoftwarePages
                     _ = MainApp.Operations.UpdateAll();
                     await ShowUpgradingPackagesNotification(upgradablePackages);
                 }
-                else if (Environment.GetCommandLineArgs().Contains("--updateapps"))
+                else if (CoreData.GetProcessArguments().Contains("--updateapps"))
                 {
                     _ = MainApp.Operations.UpdateAll();
                     await ShowUpgradingPackagesNotification(upgradablePackages);

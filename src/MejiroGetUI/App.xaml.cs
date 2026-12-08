@@ -176,7 +176,7 @@ namespace MejiroGetUI
                     Logger.Error(" -");
                     Logger.Error(" -");
                     if (
-                        Environment.GetCommandLineArgs().Contains("--report-all-errors")
+                        CoreData.GetProcessArguments().Contains("--report-all-errors")
                         || RaiseExceptionAsFatal
                         || MainWindow is null
                     )
