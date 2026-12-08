@@ -1,5 +1,9 @@
 <Project>
-    <!-- MejiroGetUI.Tui.Tests references the WinUI host app so the built
+    <!-- This file lives in the Tui.Tests project directory, so it applies to
+         this project only (a src-wide Directory.Build.targets would override
+         the targets for the referenced app project too — target conditions do
+         not fall back to the overridden definition).
+         MejiroGetUI.Tui.Tests references the WinUI host app so the built
          MejiroGetUI.exe lands next to the test assembly (TuiProcessHost launches
          it). That also imports the Windows App SDK's MrtCore.PriGen.targets into
          this project, whose packaging targets call Microsoft.Build.AppxPackage
@@ -13,7 +17,7 @@
          _GetDefaultResourceLanguage (only consumed by PRI generation, which is
          disabled in this project). -->
     <Target Name="CopyLocalFilesOutputGroup"
-            Condition="'$(MSBuildProjectName)' == 'MejiroGetUI.Tui.Tests'"
+            
             DependsOnTargets="$(CopyLocalFilesOutputGroupDependsOn)"
             Returns="@(CopyLocalFilesOutputGroupOutput)">
         <ItemGroup>
@@ -38,9 +42,9 @@
     </Target>
 
     <Target Name="GetMrtPackagingOutputs"
-            Condition="'$(MSBuildProjectName)' == 'MejiroGetUI.Tui.Tests'"
+            
             Returns="@(PackagingOutputs)" />
 
     <Target Name="_GetDefaultResourceLanguage"
-            Condition="'$(MSBuildProjectName)' == 'MejiroGetUI.Tui.Tests'" />
+             />
 </Project>
