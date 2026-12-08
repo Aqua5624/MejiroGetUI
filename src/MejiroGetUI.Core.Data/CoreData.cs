@@ -42,7 +42,7 @@ namespace MejiroGetUI.Core.Data
         public const int BuildNumber = 106; // Do not modify this line, use file scripts/set-version.ps1
 
         public const string UserAgentString =
-            $"MejiroGetUI/{VersionName} (https://devolutions.net/unigetui; unigetui@devolutions.net)";
+            $"MejiroGetUI/{VersionName} (https://github.com/Aqua5624/MejiroGetUI)";
 
         public const string AppIdentifier = "Aqua5624.MejiroGetUI";
         public const string MainWindowIdentifier = "Aqua5624.MejiroGetUI.MainInterface";
