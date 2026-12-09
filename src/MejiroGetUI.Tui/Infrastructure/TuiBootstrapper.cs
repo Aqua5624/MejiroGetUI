@@ -134,20 +134,20 @@ internal static class TuiBootstrapper
                 }
             }
 
+            var (found, path) = await CoreTools.WhichAsync("gsudo.exe");
+            if (found)
+            {
+                CoreData.ElevatorPath = path;
+                Logger.Debug($"Using installed gsudo.exe at {path} for elevation.");
+                return;
+            }
+
             string bundled = Path.Join(CoreData.MejiroGetUIExecutableDirectory,
                 "Assets", "Utilities", "gsudo.exe");
             if (File.Exists(bundled))
             {
                 CoreData.ElevatorPath = bundled;
                 Logger.Debug($"Using bundled GSudo at {bundled}.");
-                return;
-            }
-
-            var (found, path) = await CoreTools.WhichAsync("gsudo.exe");
-            if (found)
-            {
-                CoreData.ElevatorPath = path;
-                Logger.Debug($"Using gsudo.exe at {path} for elevation.");
             }
             else
             {

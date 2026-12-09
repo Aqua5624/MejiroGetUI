@@ -141,6 +141,14 @@ namespace MejiroGetUI
                 );
                 CoreData.ElevatorPath = (await CoreTools.WhichAsync("gsudo.exe")).Item2;
 #else
+                var installed = await CoreTools.WhichAsync("gsudo.exe");
+                if (installed.Item1)
+                {
+                    CoreData.ElevatorPath = installed.Item2;
+                    Logger.Debug($"Using installed GSudo at {CoreData.ElevatorPath}");
+                    return;
+                }
+
                 CoreData.ElevatorPath = Path.Join(
                     CoreData.MejiroGetUIExecutableDirectory,
                     "Assets",

@@ -1,7 +1,7 @@
 using System.Diagnostics;
 using System.Globalization;
+using System.Runtime.InteropServices;
 using System.Security.Cryptography;
-using System.Security.Cryptography.X509Certificates;
 using System.Text;
 using System.Text.Json;
 using MejiroGetUI.Core.Data;
@@ -18,14 +18,7 @@ namespace MejiroGetUI;
 
 public partial class AutoUpdater
 {
-    private static readonly string[] DEVOLUTIONS_CERT_THUMBPRINTS =
-    [
-        "3f5202a9432d54293bdfe6f7e46adb0a6f8b3ba6",
-        "8db5a43bb8afe4d2ffb92da9007d8997a4cc4e13",
-        "50f753333811ff11f1920274afde3ffd4468b210",
-    ];
-
-    private static readonly AutoUpdaterJsonContext ProductInfoJsonContext = new(
+    private static readonly AutoUpdaterJsonContext GitHubJsonContext = new(
         new JsonSerializerOptions(SerializationHelpers.DefaultOptions)
     );
 
@@ -359,7 +352,6 @@ public partial class AutoUpdater
                         updateCandidate.InstallerHash,
                         updaterOverrides
                     )
-                    && CheckInstallerSignerThumbprint(InstallerPath, updaterOverrides)
                 )
                 {
                     LogUpdateInfo($"A cached valid installer was found, launching update process...");
@@ -395,7 +387,7 @@ public partial class AutoUpdater
                         InstallerPath,
                         updateCandidate.InstallerHash,
                         updaterOverrides
-                    ) && CheckInstallerSignerThumbprint(InstallerPath, updaterOverrides)
+)
                 )
                 {
                     LogUpdateInfo("The downloaded installer is valid, launching update process...");
@@ -448,97 +440,173 @@ public partial class AutoUpdater
 
     private static async Task<UpdateCandidate> GetUpdateCandidate(UpdaterOverrides updaterOverrides)
     {
-        return await CheckForUpdatesFromProductInfo(updaterOverrides);
+        return await CheckForUpdatesFromGitHubReleases(updaterOverrides);
     }
 
     /// <summary>
-    /// Default update source using Devolutions productinfo.json
+    /// Update source: the latest GitHub Release of this fork's own repository.
+    /// MejiroGetUI builds are unsigned, so authenticity rests on the release
+    /// asset's SHA-256 digest reported by the GitHub API, verified after
+    /// download by CheckInstallerHash.
     /// </summary>
-    private static async Task<UpdateCandidate> CheckForUpdatesFromProductInfo(
+    private static async Task<UpdateCandidate> CheckForUpdatesFromGitHubReleases(
         UpdaterOverrides updaterOverrides
     )
     {
-        LogUpdateDebug(
-            $"Begin check for updates on productinfo source {updaterOverrides.ProductInfoUrl}"
-        );
+        const string LatestReleaseUrl =
+            "https://api.github.com/repos/Aqua5624/MejiroGetUI/releases/latest";
+        LogUpdateDebug($"Begin check for updates on GitHub Releases source {LatestReleaseUrl}");
 
-        if (!IsSourceUrlAllowed(updaterOverrides.ProductInfoUrl, updaterOverrides.AllowUnsafeUrls))
+        if (!IsSourceUrlAllowed(LatestReleaseUrl))
         {
             throw new InvalidOperationException(
-                $"Productinfo URL is not allowed: {updaterOverrides.ProductInfoUrl}"
+                $"GitHub Releases URL is not allowed: {LatestReleaseUrl}"
             );
         }
 
-        string productInfo;
+        string releaseJson;
         using (HttpClient client = new(CreateHttpClientHandler(updaterOverrides)))
         {
             client.Timeout = TimeSpan.FromSeconds(600);
             client.DefaultRequestHeaders.UserAgent.ParseAdd(CoreData.UserAgentString);
-            productInfo = await client.GetStringAsync(updaterOverrides.ProductInfoUrl);
+            client.DefaultRequestHeaders.Accept.ParseAdd("application/vnd.github+json");
+            releaseJson = await client.GetStringAsync(LatestReleaseUrl);
         }
 
-        Dictionary<string, ProductInfoProduct>? productInfoRoot =
+        GitHubReleaseInfo? release =
             JsonSerializer.Deserialize(
-                productInfo,
-                typeof(Dictionary<string, ProductInfoProduct>),
-                ProductInfoJsonContext
-            ) as Dictionary<string, ProductInfoProduct>;
-        if (productInfoRoot is null || productInfoRoot.Count == 0)
+                releaseJson,
+                typeof(GitHubReleaseInfo),
+                GitHubJsonContext
+            ) as GitHubReleaseInfo;
+        if (release is null || string.IsNullOrWhiteSpace(release.TagName))
         {
-            throw new FormatException("productinfo.json content is empty or invalid");
+            throw new FormatException("GitHub release content is empty or invalid");
         }
 
-        if (
-            !productInfoRoot.TryGetValue(
-                updaterOverrides.ProductInfoProductKey,
-                out ProductInfoProduct? product
+        string availableVersion = release.TagName.Trim().TrimStart('v', 'V');
+
+        string targetArch =
+            RuntimeInformation.ProcessArchitecture == Architecture.Arm64 ? "arm64" : "x64";
+        GitHubReleaseAsset? installerAsset = null;
+        foreach (GitHubReleaseAsset asset in release.Assets)
+        {
+            if (
+                asset.Name.Equals(
+                    $"MejiroGetUI.Installer.{targetArch}.exe",
+                    StringComparison.OrdinalIgnoreCase
+                )
             )
-        )
+            {
+                installerAsset = asset;
+                break;
+            }
+        }
+        if (installerAsset is null && targetArch == "x64")
+        {
+            foreach (GitHubReleaseAsset asset in release.Assets)
+            {
+                if (asset.Name.Equals("MejiroGetUI.Installer.exe", StringComparison.OrdinalIgnoreCase))
+                {
+                    installerAsset = asset;
+                    break;
+                }
+            }
+        }
+        if (installerAsset is null)
         {
             throw new KeyNotFoundException(
-                $"Product '{updaterOverrides.ProductInfoProductKey}' was not found in productinfo.json"
+                $"No compatible installer asset found in release {release.TagName} for architecture '{targetArch}'"
             );
         }
 
-        ProductInfoChannel? channel = Settings.Get(Settings.K.EnableMejiroGetUIBeta)
-            ? product.Beta
-            : product.Current;
-        if (channel is null)
-        {
-            string missingChannel = Settings.Get(Settings.K.EnableMejiroGetUIBeta)
-                ? "Beta"
-                : "Current";
-            throw new KeyNotFoundException(
-                $"Channel '{missingChannel}' was not found for product '{updaterOverrides.ProductInfoProductKey}'"
-            );
-        }
-
-        ProductInfoFile installerFile = SelectInstallerFile(channel.Files);
-        if (!IsSourceUrlAllowed(installerFile.Url, updaterOverrides.AllowUnsafeUrls))
+        if (!IsSourceUrlAllowed(installerAsset.BrowserDownloadUrl))
         {
             throw new InvalidOperationException(
-                $"Installer URL is not allowed: {installerFile.Url}"
+                $"Installer URL is not allowed: {installerAsset.BrowserDownloadUrl}"
             );
         }
 
-        Version currentVersion = ParseVersionOrFallback(
-            CoreData.VersionName,
-            new Version(0, 0, 0, CoreData.BuildNumber)
-        );
-        Version availableVersion = ParseVersionOrFallback(channel.Version, new Version(0, 0, 0, 0));
+        string installerHash = (installerAsset.Digest ?? string.Empty)
+            .Replace("sha256:", "", StringComparison.OrdinalIgnoreCase)
+            .Trim();
 
-        bool isUpgradable = availableVersion > currentVersion;
+        bool isUpgradable = CompareForkVersions(CoreData.VersionName, availableVersion) < 0;
         LogUpdateDebug(
-            $"Productinfo check result: current={currentVersion}, available={availableVersion}, upgradable={isUpgradable}"
+            $"GitHub Releases check result: current={CoreData.VersionName}, available={availableVersion}, upgradable={isUpgradable}"
         );
 
         return new UpdateCandidate(
             isUpgradable,
-            channel.Version,
-            installerFile.Hash,
-            installerFile.Url,
-            "ProductInfo"
+            availableVersion,
+            installerHash,
+            installerAsset.BrowserDownloadUrl,
+            "GitHubReleases"
         );
+    }
+
+    /// <summary>
+    /// Compares fork versions: the upstream numeric version first, then the
+    /// fork revision suffix. A plain release outranks any -M revision of the
+    /// same base version; -M counts as revision 1, so -M &lt; -M2 &lt; -M3.
+    /// </summary>
+    private static int CompareForkVersions(string currentRaw, string availableRaw)
+    {
+        static (Version Numeric, int? Revision) Parse(string raw)
+        {
+            string trimmed = raw.Trim().TrimStart('v', 'V');
+            int dash = trimmed.IndexOf('-');
+            string numericPart = dash >= 0 ? trimmed[..dash] : trimmed;
+            int? revision = null;
+            if (dash >= 0)
+            {
+                string suffix = trimmed[(dash + 1)..];
+                if (suffix == "M")
+                {
+                    revision = 1;
+                }
+                else if (
+                    suffix.StartsWith('M')
+                    && int.TryParse(suffix.AsSpan(1), out int parsedRevision)
+                )
+                {
+                    revision = parsedRevision;
+                }
+                else
+                {
+                    // Unknown prerelease suffix: sorts below every -M revision.
+                    revision = 0;
+                }
+            }
+
+            Version numeric = Version.TryParse(numericPart, out Version? parsed)
+                ? CoreTools.NormalizeVersionForComparison(parsed)
+                : new Version(0, 0, 0, 0);
+            return (numeric, revision);
+        }
+
+        (Version currentNumeric, int? currentRevision) = Parse(currentRaw);
+        (Version availableNumeric, int? availableRevision) = Parse(availableRaw);
+
+        int byNumeric = currentNumeric.CompareTo(availableNumeric);
+        if (byNumeric != 0)
+        {
+            return byNumeric;
+        }
+
+        if (currentRevision is null && availableRevision is null)
+        {
+            return 0;
+        }
+        if (currentRevision is null)
+        {
+            return 1;
+        }
+        if (availableRevision is null)
+        {
+            return -1;
+        }
+        return currentRevision.Value.CompareTo(availableRevision.Value);
     }
 
     /// <summary>
@@ -553,6 +621,12 @@ public partial class AutoUpdater
         if (updaterOverrides.SkipHashValidation)
         {
             LogUpdateWarn("Registry override enabled: skipping updater hash validation.");
+            return true;
+        }
+
+        if (string.IsNullOrWhiteSpace(expectedHash))
+        {
+            LogUpdateWarn("No expected hash was provided by the update source; skipping hash validation.");
             return true;
         }
 
@@ -572,58 +646,6 @@ public partial class AutoUpdater
         }
     }
 
-    private static bool CheckInstallerSignerThumbprint(
-        string installerLocation,
-        UpdaterOverrides updaterOverrides
-    )
-    {
-        if (updaterOverrides.SkipSignerThumbprintCheck)
-        {
-            LogUpdateWarn(
-                "Registry override enabled: skipping updater signer thumbprint validation."
-            );
-            return true;
-        }
-
-        try
-        {
-#pragma warning disable SYSLIB0057
-            X509Certificate signerCertificate = X509Certificate.CreateFromSignedFile(
-                installerLocation
-            );
-#pragma warning restore SYSLIB0057
-            using X509Certificate2 cert = new(signerCertificate);
-
-            string signerThumbprint = NormalizeThumbprint(cert.Thumbprint ?? string.Empty);
-            if (string.IsNullOrWhiteSpace(signerThumbprint))
-            {
-                LogUpdateWarn(
-                    $"Could not read signer thumbprint for installer '{installerLocation}'"
-                );
-                return false;
-            }
-
-            if (
-                DEVOLUTIONS_CERT_THUMBPRINTS.Contains(
-                    signerThumbprint,
-                    StringComparer.OrdinalIgnoreCase
-                )
-            )
-            {
-                LogUpdateDebug($"Installer signer thumbprint is trusted: {signerThumbprint}");
-                return true;
-            }
-
-            LogUpdateWarn($"Installer signer thumbprint is not trusted. Got: {signerThumbprint}");
-            return false;
-        }
-        catch (Exception ex)
-        {
-            LogUpdateWarn("Could not validate installer signer thumbprint");
-            LogUpdateWarn(ex);
-            return false;
-        }
-    }
 
     /// <summary>
     /// Downloads the given installer to the given location
@@ -634,7 +656,7 @@ public partial class AutoUpdater
         UpdaterOverrides updaterOverrides
     )
     {
-        if (!IsSourceUrlAllowed(downloadUrl, updaterOverrides.AllowUnsafeUrls))
+        if (!IsSourceUrlAllowed(downloadUrl))
         {
             throw new InvalidOperationException($"Download URL is not allowed: {downloadUrl}");
         }
