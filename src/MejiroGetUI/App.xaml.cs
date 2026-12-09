@@ -118,7 +118,7 @@ namespace MejiroGetUI
                 if (Settings.Get(Settings.K.ProhibitElevation))
                 {
                     Logger.Warn(
-                        "MejiroGetUI Elevator has been disabled since elevation is prohibited!"
+                        "Elevation has been disabled since elevation is prohibited!"
                     );
                 }
 
@@ -137,7 +137,7 @@ namespace MejiroGetUI
 
 #if DEBUG
                 Logger.Warn(
-                    $"Using bundled GSudo at {CoreData.ElevatorPath} since MejiroGetUI Elevator is not available!"
+                    $"Using GSudo from PATH at {CoreData.ElevatorPath} in DEBUG builds"
                 );
                 CoreData.ElevatorPath = (await CoreTools.WhichAsync("gsudo.exe")).Item2;
 #else
@@ -145,9 +145,9 @@ namespace MejiroGetUI
                     CoreData.MejiroGetUIExecutableDirectory,
                     "Assets",
                     "Utilities",
-                    "UniGetUI Elevator.exe"
+                    "gsudo.exe"
                 );
-                Logger.Debug($"Using built-in MejiroGetUI Elevator at {CoreData.ElevatorPath}");
+                Logger.Debug($"Using bundled GSudo at {CoreData.ElevatorPath}");
 #endif
             }
             catch (Exception ex)

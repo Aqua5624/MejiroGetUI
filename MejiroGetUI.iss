@@ -219,8 +219,8 @@ begin
     TaskKillWait('WingetUI.exe');
     TaskKillWait('MejiroGetUI.exe');
     TaskKillWait('MejiroGetUI.Avalonia.exe');
-    // Elevator (gsudo cache) and pinget live in {app} and lock their own files.
-    TaskKillWait('UniGetUI Elevator.exe');
+    // GSudo (elevation cache) and pinget live in {app} and lock their own files.
+    TaskKillWait('gsudo.exe');
     TaskKillWait('pinget.exe');
     // The elevated policy helper is short-lived, but it lives in {app} and can hold a file lock.
     TaskKillWait('MejiroGetUI.PolicyElevator.exe');

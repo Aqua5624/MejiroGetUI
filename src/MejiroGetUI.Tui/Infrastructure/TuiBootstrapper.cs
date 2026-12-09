@@ -135,11 +135,11 @@ internal static class TuiBootstrapper
             }
 
             string bundled = Path.Join(CoreData.MejiroGetUIExecutableDirectory,
-                "Assets", "Utilities", "UniGetUI Elevator.exe");
+                "Assets", "Utilities", "gsudo.exe");
             if (File.Exists(bundled))
             {
                 CoreData.ElevatorPath = bundled;
-                Logger.Debug($"Using built-in MejiroGetUI Elevator at {bundled}.");
+                Logger.Debug($"Using bundled GSudo at {bundled}.");
                 return;
             }
 
@@ -151,7 +151,7 @@ internal static class TuiBootstrapper
             }
             else
             {
-                Logger.Warn("No bundled MejiroGetUI Elevator or 'gsudo.exe' on PATH; elevated operations will fail.");
+                Logger.Warn("No bundled GSudo or 'gsudo.exe' on PATH; elevated operations will fail.");
             }
         }
         catch (Exception ex)

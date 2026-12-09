@@ -1010,7 +1010,7 @@ namespace MejiroGetUI.Core.Tools
 
                 // sudo: -v validates/extends the cached timestamp.
                 // Prepend -A only when the SUDO_ASKPASS helper is configured.
-                // gsudo / MejiroGetUI Elevator.exe: use the gsudo cache protocol.
+                // gsudo: use the gsudo cache protocol.
                 string cacheArgs = elevatorName == "sudo"
                     ? (CoreData.ElevatorArgs.Contains("-A") ? "-Av" : "-v")
                     : "cache on --pid " + Environment.ProcessId + " -d 1";
@@ -1273,7 +1273,7 @@ namespace MejiroGetUI.Core.Tools
             }
 
             // sudo: -K removes all cached timestamps.
-            // gsudo / MejiroGetUI Elevator.exe: use the gsudo cache protocol.
+            // gsudo: use the gsudo cache protocol.
             string resetArgs = elevatorName == "sudo"
                 ? "-K"
                 : "cache off --pid " + Environment.ProcessId;
