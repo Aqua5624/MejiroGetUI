@@ -8,7 +8,7 @@ namespace MejiroGetUI;
 
 public partial class AutoUpdater
 {
-    private const string REGISTRY_PATH = @"Software\Aqua5624\MejiroGetUI";
+    private const string REGISTRY_PATH = @"Software\MejiroGetUI";
 
     private const string REG_SKIP_HASH_VALIDATION = "UpdaterSkipHashValidation";
     private const string REG_DISABLE_TLS_VALIDATION = "UpdaterDisableTlsValidation";
