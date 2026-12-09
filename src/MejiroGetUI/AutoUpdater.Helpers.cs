@@ -13,7 +13,6 @@ public partial class AutoUpdater
     private const string REG_SKIP_HASH_VALIDATION = "UpdaterSkipHashValidation";
     private const string REG_DISABLE_TLS_VALIDATION = "UpdaterDisableTlsValidation";
 
-
     private static HttpClientHandler CreateHttpClientHandler(UpdaterOverrides updaterOverrides)
     {
         HttpClientHandler handler = CoreTools.GenericHttpClientParameters;
@@ -49,10 +48,7 @@ public partial class AutoUpdater
             );
     }
 
-
-
     // Normalize trailing zero components so "2026.1.11" and "2026.1.11.0" compare equal.
-
 
     private static UpdaterOverrides LoadUpdaterOverrides()
     {
@@ -71,8 +67,6 @@ public partial class AutoUpdater
         return new UpdaterOverrides(false, false);
 #endif
     }
-
-
 
 #if DEBUG
     internal static bool GetRegistryBool(RegistryKey? key, string valueName)
@@ -102,6 +96,21 @@ public partial class AutoUpdater
             || normalized.Equals("on", StringComparison.OrdinalIgnoreCase);
     }
 #endif
+
+    // Normalize trailing zero components so "2026.1.11" and "2026.1.11.0" compare equal.
+    internal static bool VersionsMatch(string a, string b)
+    {
+        string sa = a.Trim().TrimStart('v', 'V');
+        string sb = b.Trim().TrimStart('v', 'V');
+
+        if (Version.TryParse(sa, out Version? va) && Version.TryParse(sb, out Version? vb))
+        {
+            return CoreTools.NormalizeVersionForComparison(va)
+                .Equals(CoreTools.NormalizeVersionForComparison(vb));
+        }
+
+        return string.Equals(sa, sb, StringComparison.OrdinalIgnoreCase);
+    }
 
     private sealed record UpdateCandidate(
         bool IsUpgradable,

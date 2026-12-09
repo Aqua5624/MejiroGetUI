@@ -646,7 +646,6 @@ public partial class AutoUpdater
         }
     }
 
-
     /// <summary>
     /// Downloads the given installer to the given location
     /// </summary>
